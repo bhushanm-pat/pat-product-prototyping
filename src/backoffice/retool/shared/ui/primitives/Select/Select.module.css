@@ -1,0 +1,46 @@
+.select {
+  appearance: none;
+  font: inherit;
+  font-size: var(--text-md);
+  height: 34px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 8px center / 12px;
+  color: var(--ink);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.inputMono {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+}
+
+.select:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.select[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-ring);
+}
+
+.select:disabled {
+  background-color: var(--surface-2);
+  color: var(--ink-4);
+  cursor: not-allowed;
+}

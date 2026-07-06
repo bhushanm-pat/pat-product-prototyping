@@ -1,0 +1,8 @@
+.emptyState {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: var(--text-md);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}

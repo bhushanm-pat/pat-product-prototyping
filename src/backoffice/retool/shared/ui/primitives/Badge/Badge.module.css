@@ -1,0 +1,63 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: 999px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badgeMd {
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--text-xs);
+}
+
+.badgeSm {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.01em;
+}
+
+.badgeNeutral {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border-color: var(--border);
+}
+
+.badgeInfo {
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+  border-color: var(--accent-ring);
+}
+
+.badgeWarning {
+  background: var(--warn-weak);
+  color: var(--warn-ink);
+  border-color: var(--warn-border);
+}
+
+.badgeSuccess {
+  background: var(--ok-weak);
+  color: var(--ok-ink);
+  border-color: var(--ok-border);
+}
+
+.badgeDanger {
+  background: var(--danger-weak);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}

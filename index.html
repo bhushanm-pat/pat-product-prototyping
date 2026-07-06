@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Favicon configuration (2025 best practices) -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Chain Offer Mock</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Poppins + Lato fonts (MegaBonanza web uses Poppins, native uses Lato) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Lato:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      All CSS is now loaded through Vite's build system:
+      - src/styles/tailwind.css (global Tailwind + imports scoped styles)
+      - src/playfame/styles/ (scoped to [data-playfame])
+      - src/demo-ui/styles/ (scoped to [data-demo-ui])
+
+      Production PlayFame CSS from public/css/*.css is now scoped and imported via:
+      src/playfame/styles/production/production-scoped.css
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Error portal target: outside React tree for error boundaries to escape container constraints -->
+    <div id="error-portal" data-demo-ui></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

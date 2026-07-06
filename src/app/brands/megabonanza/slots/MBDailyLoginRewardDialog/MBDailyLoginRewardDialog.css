@@ -1,0 +1,563 @@
+/**
+ * MegaBonanza Daily Login Reward view.
+ *
+ * Brand-scoped (renders only inside the MegaBonanza daily-bonus slot). All
+ * colour comes from MegaBonanza tokens or color-mix() over them; layout uses
+ * logical properties and clamp() so it stays correct inside the mock phone
+ * without viewport media queries. Surfaces are layered (gradient + inset
+ * highlight) for depth; greens stay solid (no white-mix) so the rail never
+ * blooms toward lime.
+ */
+
+/* ── Backdrop: deep indigo-navy gradient with a green crown glow ──────────── */
+[data-app] .mbdl__backdrop {
+  background:
+    radial-gradient(
+      120% 56% at 50% -8%,
+      color-mix(in oklch, var(--color-primary-green) 16%, transparent) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      88% 48% at 50% 45%,
+      color-mix(in oklch, var(--color-immersive-surface) 60%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(178deg, var(--color-immersive-bg) 0%, var(--color-immersive-bg-edge) 84%);
+}
+
+[data-app] .mbdl__close {
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inset-inline-end: 0.6rem;
+  z-index: 3;
+  color: var(--color-base-80);
+  background: color-mix(in oklch, var(--color-immersive-surface) 85%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-immersive-surface-border) 60%, transparent);
+  border-radius: 999px;
+}
+
+/* ── Shell ───────────────────────────────────────────────────────────────── */
+[data-app] .mbdl {
+  --mbdl-card-bg: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-base-100) 7%, var(--color-immersive-surface)) 0%,
+    var(--color-immersive-surface) 100%
+  );
+  --mbdl-card-border: color-mix(in oklch, var(--color-immersive-surface-border) 78%, transparent);
+  --mbdl-card-shadow: 0 12px 32px color-mix(in oklch, var(--color-immersive-bg-edge) 75%, transparent);
+  --mbdl-inset-hi: inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 12%, transparent);
+
+  inline-size: 100%;
+  max-inline-size: 27rem;
+  margin-inline: auto;
+  padding: clamp(1.1rem, 4.5vw, 1.5rem) clamp(0.9rem, 4vw, 1.2rem) 1.2rem;
+  color: var(--color-base-95);
+  font-family: var(--font-body, inherit);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 2vw, 0.82rem);
+  text-align: center;
+}
+
+/* ── Headline ────────────────────────────────────────────────────────────── */
+[data-app] .mbdl__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+[data-app] .mbdl__title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.03;
+  letter-spacing: 0.005em;
+  font-size: clamp(1.4rem, 6.4vw, 1.8rem);
+  color: var(--color-base-100);
+}
+
+[data-app] .mbdl__title-accent {
+  color: var(--color-base-100);
+}
+
+/* ── Streak rail (solid greens — no white-mix, no bloom) ─────────────────── */
+[data-app] .mbdl-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  padding-block: 0.3rem 1rem;
+}
+
+[data-app] .mbdl-stepper__connector {
+  flex: 1 1 auto;
+  block-size: 3px;
+  min-inline-size: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-base-100) 12%, transparent);
+}
+
+[data-app] .mbdl-stepper__connector.is-filled {
+  background: var(--color-primary-green);
+}
+
+[data-app] .mbdl-stepper__node {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 2rem;
+  block-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklch, var(--color-base-100) 15%, transparent);
+  background: color-mix(in oklch, var(--color-base-100) 6%, var(--color-immersive-surface));
+  color: var(--color-base-65, var(--color-base-60));
+  font-weight: 700;
+}
+
+[data-app] .mbdl-stepper__node.is-claimed {
+  border-color: transparent;
+  background: var(--color-primary-green);
+  color: var(--color-base-0);
+  box-shadow: inset 0 -2px 5px color-mix(in oklch, var(--color-base-0) 24%, transparent);
+}
+
+[data-app] .mbdl-stepper__node.is-current {
+  border-color: var(--color-primary-green);
+  background: color-mix(in oklch, var(--color-primary-green) 20%, var(--color-base-0));
+  color: var(--color-base-100);
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--color-primary-green) 15%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-primary-green) 36%, transparent);
+}
+
+[data-app] .mbdl-stepper__node.is-mystery {
+  border-color: transparent;
+  background: linear-gradient(160deg, var(--color-accent-primary), var(--color-accent-secondary));
+  color: var(--color-base-0);
+}
+
+[data-app] .mbdl-stepper__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .mbdl-stepper__num {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+[data-app] .mbdl-stepper__node.is-current .mbdl-stepper__num {
+  font-size: 0.95rem;
+}
+
+[data-app] .mbdl-stepper__ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-green);
+  pointer-events: none;
+}
+
+[data-app] .mbdl-stepper__lock {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--color-base-100) 16%, var(--color-base-0));
+  color: var(--color-base-70);
+}
+
+[data-app] .mbdl-stepper__star {
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: -5px;
+  color: var(--color-accent-primary);
+}
+
+[data-app] .mbdl-stepper__label {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-base-60);
+}
+
+[data-app] .mbdl-stepper__node.is-current .mbdl-stepper__label {
+  color: var(--color-primary-green);
+}
+
+[data-app] .mbdl-stepper__node.is-mystery .mbdl-stepper__label {
+  color: var(--color-gold);
+}
+
+/* ── Streak nudge ────────────────────────────────────────────────────────── */
+[data-app] .mbdl__nudge {
+  margin: 0;
+  padding-inline: 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--color-base-60);
+}
+
+/* ── Hero reward ─────────────────────────────────────────────────────────── */
+[data-app] .mbdl-hero {
+  position: relative;
+  margin-block-start: 0.5rem;
+  padding: 1rem 1rem 0.85rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      74% 50% at 50% 46%,
+      color-mix(in oklch, var(--color-primary-green) 15%, transparent) 0%,
+      transparent 70%
+    ),
+    var(--mbdl-card-bg);
+  border: 1px solid var(--mbdl-card-border);
+  box-shadow: var(--mbdl-inset-hi), var(--mbdl-card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+[data-app] .mbdl-hero--bonus {
+  border-color: color-mix(in oklch, var(--color-accent-secondary) 40%, transparent);
+}
+
+[data-app] .mbdl-hero__pill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-base-100) 18%, var(--color-accent-primary)) 0%,
+    var(--color-accent-secondary) 100%
+  );
+  color: var(--color-base-0);
+  font-weight: 800;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 12px color-mix(in oklch, var(--color-accent-secondary) 42%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 42%, transparent);
+}
+
+[data-app] .mbdl-hero__art {
+  position: relative;
+  inline-size: clamp(6.25rem, 32vw, 8.25rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+[data-app] .mbdl-hero__glow {
+  position: absolute;
+  inset: 8%;
+  background: radial-gradient(
+    circle at 50% 56%,
+    color-mix(in oklch, var(--color-primary-green) 26%, transparent) 0%,
+    transparent 62%
+  );
+  filter: blur(7px);
+}
+
+[data-app] .mbdl-hero__img {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px color-mix(in oklch, var(--color-base-0) 52%, transparent));
+}
+
+[data-app] .mbdl-hero__burst {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+[data-app] .mbdl-hero__burst-coin {
+  position: absolute;
+  inline-size: 13px;
+  block-size: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-accent-primary), var(--color-accent-secondary));
+  box-shadow: 0 0 5px color-mix(in oklch, var(--color-gold) 55%, transparent);
+}
+
+[data-app] .mbdl-hero__amount {
+  margin: 0.35rem 0 0;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 5.6vw, 1.7rem);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+[data-app] .mbdl-hero__gc {
+  color: var(--color-base-100);
+}
+
+[data-app] .mbdl-hero__plus {
+  color: var(--color-base-60);
+  font-weight: 700;
+}
+
+[data-app] .mbdl-hero__sc {
+  color: var(--color-primary-green);
+}
+
+[data-app] .mbdl-hero__free {
+  align-self: center;
+  margin-inline-start: 0.12rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 7px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: color-mix(in oklch, var(--color-primary-green) 18%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-primary-green) 38%, transparent);
+  color: var(--color-primary-green);
+}
+
+[data-app] .mbdl-hero__mystery {
+  color: var(--color-gold);
+  font-size: clamp(1.3rem, 5vw, 1.6rem);
+}
+
+[data-app] .mbdl-hero__note {
+  margin: 0.1rem 0 0;
+  font-size: 0.7rem;
+  color: var(--color-base-60);
+}
+
+/* ── Coming up ───────────────────────────────────────────────────────────── */
+[data-app] .mbdl-up {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+[data-app] .mbdl-up__label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-base-50);
+  text-align: start;
+}
+
+[data-app] .mbdl-up__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+
+[data-app] .mbdl-up__card {
+  position: relative;
+  padding: 0.55rem 0.4rem 0.5rem;
+  border-radius: 13px;
+  background: var(--mbdl-card-bg);
+  border: 1px solid var(--mbdl-card-border);
+  box-shadow: var(--mbdl-inset-hi);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  overflow: visible;
+}
+
+[data-app] .mbdl-up__lock {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-start: 0.4rem;
+  color: var(--color-base-50);
+}
+
+[data-app] .mbdl-up__badge {
+  position: absolute;
+  inset-block-start: -0.42rem;
+  inset-inline-end: -0.2rem;
+  padding: 0.1rem 0.36rem;
+  border-radius: 999px;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: var(--color-primary-green);
+  color: var(--color-base-0);
+}
+
+[data-app] .mbdl-up__coin {
+  inline-size: 1.95rem;
+  block-size: 1.95rem;
+  object-fit: contain;
+  margin-block: 0.12rem;
+  filter: drop-shadow(0 2px 5px color-mix(in oklch, var(--color-gold) 25%, transparent));
+}
+
+[data-app] .mbdl-up__day {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-base-90);
+}
+
+[data-app] .mbdl-up__gc {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--color-gold);
+}
+
+[data-app] .mbdl-up__sc {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--color-primary-green);
+}
+
+/* ── Claim / skip / legal ────────────────────────────────────────────────── */
+[data-app] .mbdl__claim {
+  position: relative;
+  overflow: hidden;
+  margin-block-start: 0.45rem;
+  inline-size: 100%;
+  padding-block: 0.88rem;
+  border: none;
+  border-radius: var(--radius-button);
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--color-base-100) 24%, transparent) 0%, transparent 46%),
+    var(--gradient-cta);
+  color: var(--color-cta-text);
+  font-weight: 800;
+  font-size: 1.02rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 24px color-mix(in oklch, var(--color-primary-green) 42%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 45%, transparent);
+}
+
+[data-app] .mbdl__claim-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Premium light-sweep across the CTA (no movement, periodic, subtle). */
+[data-app] .mbdl__claim::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 38%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in oklch, var(--color-base-100) 55%, transparent) 50%,
+    transparent 100%
+  );
+  transform: translateX(-260%) skewX(-18deg);
+  animation: mbdl-claim-shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mbdl-claim-shine {
+  0% {
+    transform: translateX(-260%) skewX(-18deg);
+  }
+
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-app] .mbdl__claim::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+[data-app] .mbdl__claimed {
+  margin-block-start: 0.45rem;
+  inline-size: 100%;
+  padding-block: 0.82rem;
+  border-radius: var(--radius-button);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-primary-green) 15%, var(--color-base-0)) 0%,
+    color-mix(in oklch, var(--color-primary-green) 8%, var(--color-base-0)) 100%
+  );
+  border: 1px solid color-mix(in oklch, var(--color-primary-green) 36%, transparent);
+  color: var(--color-primary-green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+[data-app] .mbdl__claimed-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-block-start: 0.45rem;
+}
+
+[data-app] .mbdl__claimed-actions .mbdl__claimed {
+  margin-block-start: 0;
+}
+
+[data-app] .mbdl__play-now {
+  margin-block-start: 0;
+}
+
+[data-app] .mbdl__claimed-check {
+  font-weight: 900;
+}
+
+[data-app] .mbdl__skip {
+  margin-block-start: 0.05rem;
+  padding: 0.4rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-base-60);
+  font-size: 0.82rem;
+}
+
+[data-app] .mbdl__legal {
+  margin: 0.15rem 0 0;
+  font-size: 0.58rem;
+  line-height: 1.4;
+  color: var(--color-base-50);
+}
+
+[data-app] .mbdl__legal a {
+  color: var(--color-base-70);
+  text-decoration: underline;
+}

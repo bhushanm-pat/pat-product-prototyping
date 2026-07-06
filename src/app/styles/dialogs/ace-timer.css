@@ -1,0 +1,31 @@
+/**
+ * Ace dialog timer parity styles.
+ *
+ * Unifies every ace countdown pill — chain offer, questline, sequential-slim,
+ * and simple-quest dialogs — on the web-ace chain-offer DialogTimer look:
+ * a coral-red brand-accent pill (--color-timer-offer-chain = #fb4b3e) with
+ * white bold non-uppercase text, a full pill radius, and 4px/10px padding.
+ *
+ * Source of truth:
+ *   web-ace/src/features/chain-offers/ui/ChainOffersDialog.module.scss (--chain-countdown-*)
+ *   web-patrianna-features/packages/chain-offers/.../DialogTimer/DialogTimer.module.scss
+ *     border: none; border-radius: 100px; background: var(--brand-accent-primary-100);
+ *     color: #fff; padding: 0.25rem 0.625rem; font-weight: 700.
+ *
+ * Background + white text + 16px size are already supplied by the shared timer
+ * components (bg-timer-offer-chain token + text-white text-[16px]); these rules
+ * only normalize the shape, padding, weight, and case so the three timers match.
+ */
+
+[data-app][data-brand='ace'] .questline-timer,
+[data-app][data-brand='ace'] .chain-offer-timer {
+  padding-block: 0.25rem; /* 4px */
+  padding-inline: 0.625rem; /* 10px */
+  border-radius: 999px;
+}
+
+[data-app][data-brand='ace'] .questline-timer__text,
+[data-app][data-brand='ace'] .chain-offer-timer__text {
+  font-weight: 700;
+  text-transform: none;
+}

@@ -1,0 +1,68 @@
+/**
+ * PostPurchaseUpsell - calm dismissible top-up above bottom nav.
+ */
+
+[data-app] .sn-upsell {
+  position: fixed;
+  inset-block-end: calc(var(--bottom-nav-height, 68px) + 8px);
+  inset-inline: 8px;
+  z-index: calc(var(--z-header) - 1);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--shop-new-card-border-color);
+  border-block-start: 2px solid var(--shop-new-upsell-gold-border);
+  border-radius: 10px;
+  background: var(--shop-new-upsell-surface-bg);
+  box-shadow: var(--shop-new-upsell-shadow);
+}
+
+[data-app][data-brand='jackpota'] .sn-upsell {
+  border-radius: 8px;
+}
+
+[data-app] .sn-upsell__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--shop-new-upsell-dismiss-border);
+  border-radius: var(--radius-pill);
+  background: var(--shop-new-upsell-dismiss-bg);
+  color: var(--color-base-70);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-upsell__text {
+  min-inline-size: 0;
+  color: var(--color-base-90);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+[data-app] .sn-upsell__text strong {
+  color: var(--shop-new-gold);
+  font-weight: 900;
+}
+
+[data-app] .sn-upsell__cta {
+  min-block-size: 42px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--shop-new-buy-radius);
+  background: var(--shop-new-buy-bg);
+  color: var(--shop-new-buy-color);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,0 +1,693 @@
+/* ═══════════════════════════════════════════════════
+   CARD PACK OPEN — Framer Motion variant
+   Narrative: land → strain → rip → cards emerge → reveal
+   ═══════════════════════════════════════════════════ */
+
+.pf-card-pack {
+  /* Rarity palette */
+  --rarity-common-color: var(--color-base-70);
+  --rarity-common-glow: color-mix(in oklch, var(--rarity-common-color) 40%, transparent);
+  --rarity-uncommon-color: var(--color-success);
+  --rarity-uncommon-glow: color-mix(in oklch, var(--rarity-uncommon-color) 40%, transparent);
+  --rarity-rare-color: color-mix(in oklch, var(--color-info) 60%, var(--color-pink-400));
+  --rarity-rare-glow: color-mix(in oklch, var(--rarity-rare-color) 40%, transparent);
+  --rarity-epic-color: var(--color-warning);
+  --rarity-epic-glow: color-mix(in oklch, var(--rarity-epic-color) 45%, transparent);
+  --rarity-legendary-color: var(--color-pink-bright);
+  --rarity-legendary-glow: color-mix(in oklch, var(--rarity-legendary-color) 45%, transparent);
+
+  /* Pack / stage */
+  --seam-color: var(--color-album-pack-glow-strong, var(--color-gold));
+  --gold: var(--color-gold);
+  --flash-color: color-mix(in oklch, var(--color-gold) 20%, var(--color-base-100));
+
+  /* Collect button — uses PlayFame action red */
+
+  position: relative;
+  inline-size: 100%;
+  block-size: 420px;
+  overflow: hidden;
+  contain: layout paint;
+  isolation: isolate;
+}
+
+/* Fullscreen mode — fills parent container (for dialog/overlay use) */
+.pf-card-pack--fullscreen {
+  block-size: 100dvh;
+}
+
+.pf-card-pack__stage {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ─── Pack body ─── */
+
+.pf-card-pack__pack-body {
+  position: relative;
+  z-index: 3;
+  inline-size: 145px;
+  block-size: 218px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-card-pack__pack-image {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+/* ─── Arrival dust — impact particles at pack base ─── */
+
+.pf-card-pack__arrival-dust-container {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% + 34px);
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.pf-card-pack__arrival-dust {
+  position: absolute;
+  inline-size: var(--dust-size, 4px);
+  block-size: var(--dust-size, 4px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ─── Seam light — horizontal at pack tear line ─── */
+
+.pf-card-pack__seam {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% - 42px);
+  translate: -50% -50%;
+  inline-size: 145px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--seam-color);
+  box-shadow:
+    0 0 10px 4px var(--color-album-pack-glow-strong),
+    0 0 24px 10px var(--color-album-pack-shadow);
+  pointer-events: none;
+}
+
+/* ─── Edge sparks — sparkles escaping from seam area ─── */
+
+.pf-card-pack__edge-spark-container {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.pf-card-pack__edge-spark {
+  position: absolute;
+  inline-size: var(--spark-size, 8px);
+  block-size: var(--spark-size, 8px);
+  object-fit: contain;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* ─── Seam cracks — fracture lines from seam ─── */
+
+.pf-card-pack__seam-crack-container {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% - 42px);
+  translate: -50% -50%;
+  inline-size: 145px;
+  block-size: 60px;
+  pointer-events: none;
+}
+
+.pf-card-pack__seam-crack {
+  position: absolute;
+  inline-size: 2px;
+  block-size: var(--crack-len, 18px);
+  background: linear-gradient(to bottom, var(--seam-color), transparent);
+  border-radius: 1px;
+  box-shadow: 0 0 6px 2px var(--color-album-pack-glow-strong);
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   PACK TEAR OPEN
+   ═══════════════════════════════════════════════════ */
+
+.pf-card-pack__tear-container {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 145px;
+  block-size: 218px;
+  pointer-events: none;
+  perspective: 800px;
+}
+
+.pf-card-pack__tear-flap {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px color-mix(in oklch, var(--color-base-0) 50%, transparent));
+  transform-origin: center 30%;
+}
+
+.pf-card-pack__tear-debris {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 30%;
+  inline-size: var(--debris-size, 6px);
+  block-size: var(--debris-size, 6px);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.pf-card-pack__tear-body {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px color-mix(in oklch, var(--color-base-0) 50%, transparent));
+}
+
+/* ─── Tear-line flash — horizontal burst at rip point ─── */
+
+.pf-card-pack__tear-flash {
+  position: absolute;
+  z-index: 6;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% - 42px);
+  translate: -50% -50%;
+  inline-size: 180px;
+  block-size: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, var(--flash-color) 20%, var(--flash-color) 80%, transparent);
+  box-shadow:
+    0 0 20px 8px var(--color-album-pack-glow-strong),
+    0 0 50px 20px var(--color-album-pack-shadow);
+  pointer-events: none;
+}
+
+/* ─── Light spill — upward fan from tear opening ─── */
+
+.pf-card-pack__light-spill {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% - 42px);
+  translate: -50% -100%;
+  inline-size: 100px;
+  block-size: 140px;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklch, var(--seam-color) 60%, transparent),
+    color-mix(in oklch, var(--seam-color) 20%, transparent) 40%,
+    transparent
+  );
+  clip-path: polygon(20% 100%, 50% 0%, 80% 100%);
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+/* ─── Golden confetti ─── */
+
+.pf-card-pack__confetti-container {
+  position: absolute;
+  z-index: 7;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.pf-card-pack__confetti-piece {
+  position: absolute;
+  inline-size: var(--confetti-size, 8px);
+  block-size: var(--confetti-size, 8px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   CARDS — Monopoly Go style
+   ═══════════════════════════════════════════════════ */
+
+.pf-card-pack__cards-container {
+  position: absolute;
+  z-index: 8;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% - 8px);
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.pf-card-pack__land-shimmer {
+  position: absolute;
+  inset-inline-start: calc(50% + var(--shimmer-x, 0px));
+  inset-block-start: calc(50% - 8px + var(--shimmer-y, 0px));
+  translate: -50% -50%;
+  inline-size: 110px;
+  block-size: 110px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--color-gold) 45%, transparent) 0%,
+    color-mix(in oklch, var(--color-gold-medium, var(--color-gold)) 30%, transparent) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.pf-card-pack__card-slot {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+
+/* Perspective wrapper */
+.pf-card-pack__card-perspective {
+  position: relative;
+  perspective: 900px;
+}
+
+/* Flipper — 100×148 px (stars+ribbon overflow beyond this box) */
+.pf-card-pack__card-flipper {
+  position: relative;
+  inline-size: 100px;
+  block-size: 148px;
+}
+
+/* ─── Card faces ─── */
+
+.pf-card-pack__card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: visible;
+}
+
+.pf-card-pack__card-back {
+  z-index: 2;
+}
+
+.pf-card-pack__card-front {
+  z-index: 1;
+  transform: rotateY(180deg);
+}
+
+/* ─── Card frame with rounded corners ─── */
+
+.pf-card-pack__card-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--color-base-100);
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 45%, transparent),
+    inset 0 0 0 1px color-mix(in oklch, var(--color-base-80) 60%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 80%, transparent);
+  overflow: hidden;
+}
+
+/* Rarity tint on frame edge */
+.pf-card-pack__card-frame--rarity-3 {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 45%, transparent),
+    inset 0 0 0 2px color-mix(in oklch, var(--rarity-rare-color) 40%, transparent);
+}
+.pf-card-pack__card-frame--rarity-4 {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 45%, transparent),
+    inset 0 0 0 2px color-mix(in oklch, var(--rarity-epic-color) 50%, transparent);
+}
+.pf-card-pack__card-frame--rarity-5 {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 45%, transparent),
+    inset 0 0 0 2px color-mix(in oklch, var(--rarity-legendary-color) 50%, transparent);
+}
+
+/* ─── Card image area ─── */
+
+.pf-card-pack__card-img-area {
+  flex: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  min-block-size: 0;
+}
+
+.pf-card-pack__card-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Rarity glow on flipped card frame ─── */
+
+.pf-card-pack__card--rarity-1 .pf-card-pack__card-frame {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 40%, transparent),
+    0 0 12px 3px var(--rarity-common-glow),
+    inset 0 0 0 1px color-mix(in oklch, var(--color-base-80) 50%, transparent);
+}
+.pf-card-pack__card--rarity-2 .pf-card-pack__card-frame {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 40%, transparent),
+    0 0 14px 4px var(--rarity-uncommon-glow),
+    inset 0 0 0 1px color-mix(in oklch, var(--color-base-80) 50%, transparent);
+}
+.pf-card-pack__card--rarity-3 .pf-card-pack__card-frame {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 40%, transparent),
+    0 0 18px 6px var(--rarity-rare-glow),
+    inset 0 0 0 2px color-mix(in oklch, var(--rarity-rare-color) 40%, transparent);
+}
+.pf-card-pack__card--rarity-4 .pf-card-pack__card-frame {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 40%, transparent),
+    0 0 20px 8px var(--rarity-epic-glow),
+    inset 0 0 0 2px color-mix(in oklch, var(--rarity-epic-color) 50%, transparent);
+}
+.pf-card-pack__card--rarity-5 .pf-card-pack__card-frame {
+  box-shadow:
+    0 4px 16px color-mix(in oklch, var(--color-base-0) 40%, transparent),
+    0 0 22px 10px var(--rarity-legendary-glow),
+    inset 0 0 0 2px color-mix(in oklch, var(--rarity-legendary-color) 50%, transparent);
+}
+
+/* ─── Stars — 3D gold ─── */
+
+.pf-card-pack__card-stars {
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 0;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px color-mix(in oklch, var(--color-base-0) 55%, transparent))
+    drop-shadow(0 0 6px color-mix(in oklch, var(--color-warning) 35%, transparent));
+}
+
+.pf-card-pack__card-star {
+  inline-size: 22px;
+  block-size: 22px;
+  display: block;
+  margin-inline: -3px;
+  object-fit: contain;
+}
+
+/* ─── Name ribbon ─── */
+
+.pf-card-pack__card-ribbon {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: 108px;
+  min-block-size: 26px;
+  border-radius: 6px;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 8px;
+  box-shadow:
+    0 3px 8px color-mix(in oklch, var(--color-base-0) 45%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 30%, transparent),
+    inset 0 -1px 0 color-mix(in oklch, var(--color-base-0) 20%, transparent);
+}
+
+.pf-card-pack__card-ribbon--multiline {
+  min-block-size: 34px;
+}
+
+.pf-card-pack__card-ribbon-text {
+  display: block;
+  max-inline-size: 100%;
+  color: var(--color-base-100);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-base-0) 45%, transparent);
+}
+
+.pf-card-pack__card-ribbon--multiline .pf-card-pack__card-ribbon-text {
+  font-size: 10.5px;
+  line-height: 1.05;
+}
+
+/* Set-based ribbon color (via --set-base-color custom property) */
+.pf-card-pack__card-ribbon[style*='--set-base-color'] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--set-base-color) 100%, var(--color-base-100) 30%) 0%,
+    var(--set-base-color) 45%,
+    color-mix(in srgb, var(--set-base-color) 100%, var(--color-base-0) 30%) 100%
+  );
+}
+
+/* Fallback: Rarity ribbon colors (used when no set color is provided) */
+.pf-card-pack__card-ribbon--rarity-1 {
+  background: linear-gradient(180deg, oklch(72% 0 0) 0%, oklch(52% 0 0) 45%, oklch(40% 0 0) 100%);
+}
+.pf-card-pack__card-ribbon--rarity-2 {
+  background: var(--gradient-rarity-2);
+}
+.pf-card-pack__card-ribbon--rarity-3 {
+  background: var(--gradient-rarity-3);
+}
+.pf-card-pack__card-ribbon--rarity-4 {
+  background: var(--gradient-rarity-4);
+}
+.pf-card-pack__card-ribbon--rarity-5 {
+  background: var(--gradient-rarity-5);
+}
+
+/* ─── NEW badge — red starburst ─── */
+
+.pf-card-pack__new-badge {
+  position: absolute;
+  z-index: 12;
+  inset-inline-start: -12px;
+  inset-block-end: 25px;
+  inline-size: 42px;
+  block-size: 42px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px color-mix(in oklch, var(--color-base-0) 45%, transparent));
+}
+
+.pf-card-pack__new-badge-star {
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--gradient-badge-new-star);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-card-pack__new-badge-text {
+  color: var(--color-base-100);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 0 1px 1px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   RARITY BURST — multi-layered
+   ═══════════════════════════════════════════════════ */
+
+.pf-card-pack__rarity-burst-wrap {
+  position: absolute;
+  z-index: 7;
+  inset-inline-start: calc(50% + var(--burst-x, 0px));
+  inset-block-start: calc(50% + var(--burst-y, 0px));
+  translate: -50% -50%;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.pf-card-pack__rarity-glow {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 80px;
+  block-size: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--burst-color, var(--gold)) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.pf-card-pack__rarity-flash {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 70px;
+  block-size: 70px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.pf-card-pack__rarity-ring {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 90px;
+  block-size: 90px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.pf-card-pack__rarity-spark {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: var(--spark-size, 6px);
+  block-size: var(--spark-size, 6px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ─── Inspect overlay ─── */
+
+.pf-card-pack__inspect-overlay {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  background: color-mix(in oklch, var(--color-base-0) 60%, transparent);
+}
+
+/* ─── Screen flash ─── */
+
+.pf-card-pack__screen-flash {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pf-card-pack__screen-flash--rarity-4 {
+  background: radial-gradient(circle at center, var(--rarity-epic-glow) 0%, transparent 65%);
+}
+
+.pf-card-pack__screen-flash--rarity-5 {
+  background: radial-gradient(circle at center, var(--rarity-legendary-glow) 0%, transparent 65%);
+}
+
+/* ─── Collect button ─── */
+
+.pf-card-pack__collect-btn {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: calc(50% + 160px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: 10px 34px;
+  border-radius: var(--radius-button);
+  border: 2px solid var(--color-action-border);
+  background: var(--gradient-action);
+  color: var(--color-action-text);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow:
+    0 0 20px 6px oklch(from var(--color-action-glow) l c h / 30%),
+    0 4px 12px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  transition: box-shadow 160ms ease;
+}
+
+.pf-card-pack__collect-btn:hover {
+  border-color: var(--color-action-border);
+  box-shadow:
+    0 0 28px 9px oklch(from var(--color-action-glow) l c h / 45%),
+    0 4px 14px color-mix(in oklch, var(--color-base-0) 35%, transparent);
+}
+
+/* ─── Collect burst ─── */
+
+.pf-card-pack__collect-burst {
+  position: absolute;
+  z-index: 8;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 1px;
+  block-size: 1px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 70px 40px color-mix(in oklch, var(--color-accent-primary) 35%, transparent),
+    0 0 130px 80px color-mix(in oklch, var(--color-accent-secondary) 15%, transparent);
+  pointer-events: none;
+}
+
+/* ─── 5★ anticipation hold (Legendary Ceremony) ─── */
+
+[data-app] .pf-card-pack__card-slot--holding {
+  animation: pf-card-hold-glow 0.9s ease-in forwards;
+}
+
+@keyframes pf-card-hold-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  100% {
+    filter: drop-shadow(0 0 14px var(--color-accent-primary));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-app] .pf-card-pack__card-slot--holding {
+    animation: none;
+  }
+}

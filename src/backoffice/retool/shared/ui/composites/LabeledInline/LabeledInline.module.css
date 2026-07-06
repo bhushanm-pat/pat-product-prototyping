@@ -1,0 +1,98 @@
+.root {
+  display: inline-flex;
+  align-items: stretch;
+  width: max-content;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  height: 32px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-md);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+.body {
+  display: inline-flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Flatten any input / select rendered inside the pill body — the outer
+ * pill chrome handles the border + background so descendant primitives
+ * must not double up on visual chrome. */
+.body input,
+.body select {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  height: 100%;
+  padding: 0 var(--space-md);
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+.body [data-picker-trigger-wrap] {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+.body [data-picker-trigger-button] {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0 var(--space-md);
+  font: inherit;
+}
+
+.body [data-picker-trigger-button]:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.body [data-picker-trigger-button]:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.body select {
+  padding-right: 28px;
+}
+
+.body input::placeholder {
+  color: var(--ink-4);
+}
+
+.body input:focus,
+.body select:focus {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: -2px;
+  box-shadow: none;
+}

@@ -1,0 +1,896 @@
+/**
+ * MBStorefront styles — MegaBonanza "Trading Post" storefront.
+ *
+ * Wild-west world: dark saloon wood page texture, lantern-lit featured
+ * hero, gold-rush package cards where the coin pile is the Tier-1 visual
+ * anchor (§2.4). Color story: gold = the product (GC), lime = value + CTA,
+ * green = Free SC. All hue-bearing values come from MegaBonanza brand
+ * tokens or color-mix of tokens; images are public shop assets.
+ */
+
+.mbsf {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 12px 24px;
+  padding-inline: 8px;
+  background-image: url('/assets/images/megabonanza/shop/trading-post-wood-bg.png');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+}
+
+/* Daily reward strip aligns with the storefront gutter. */
+.mbsf .sn-daily {
+  margin-inline: 0;
+}
+
+/* ─── Masthead ─── */
+
+.mbsf__masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding-block: 4px 2px;
+}
+
+.mbsf__masthead-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-shop-gc-reward-text);
+}
+
+/* Rope-line ornaments framing the trading-post eyebrow. */
+.mbsf__masthead-eyebrow::before,
+.mbsf__masthead-eyebrow::after {
+  content: '';
+  inline-size: 26px;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--color-shop-gc-reward-text) 75%, transparent)
+  );
+}
+
+.mbsf__masthead-eyebrow::after {
+  rotate: 180deg;
+}
+
+.mbsf__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1rem + 1.4cqi, 1.4rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--color-text-primary);
+  text-align: center;
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf__title-highlight {
+  color: var(--color-shop-gc-reward-text);
+}
+
+/* ─── Featured offer — lantern-lit saloon hero ─── */
+
+.mbsf-featured {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--color-shop-gc-reward-text) 38%, transparent);
+  border-radius: var(--radius-xl);
+  background-image: url('/assets/images/megabonanza/shop/featured-saloon-bg.png');
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-shop-gc-reward-text) 22%, transparent),
+    0 10px 26px color-mix(in oklch, var(--color-base-0) 50%, transparent);
+}
+
+.mbsf-featured__band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 9px 0;
+  padding-inline: 14px;
+}
+
+.mbsf-featured__band-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--color-shop-gc-reward-text);
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf-featured__band-save {
+  padding-block: 3px;
+  padding-inline: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--color-shop-tag-bg);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-base-0);
+  box-shadow: 0 2px 6px color-mix(in oklch, var(--color-base-0) 35%, transparent);
+}
+
+.mbsf-featured__body {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  min-block-size: 158px;
+  padding-block: 12px 16px;
+  padding-inline: 14px;
+}
+
+.mbsf-featured__info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-inline-size: 0;
+  /* Text column stays clear of the bottom-right art zone; the big GC
+     number is nowrap and intentionally allowed to run over the art's
+     empty upper area. */
+  max-inline-size: calc(100% - 106px);
+}
+
+.mbsf-featured__gc {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mbsf-featured__gc-amount {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 3.4cqi, 2.15rem);
+  font-weight: 800;
+  line-height: 1.04;
+  color: var(--color-shop-gc-reward-text);
+  text-shadow: var(--shadow-text-soft);
+  white-space: nowrap;
+}
+
+.mbsf-featured__gc-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--color-shop-gc-reward-text) 70%, var(--color-base-80));
+}
+
+.mbsf-featured__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mbsf-featured__sc,
+.mbsf-featured__spins {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 26px;
+  padding-block: 3px;
+  padding-inline: 10px;
+  border: 1px solid color-mix(in oklch, var(--color-shop-sc-reward-text) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-shop-sc-reward-bg) 88%, transparent);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--color-shop-sc-reward-text);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+}
+
+.mbsf-featured__spins-note {
+  display: block;
+  font-weight: 500;
+  color: var(--color-base-60);
+}
+
+.mbsf-featured__once {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-base-70);
+}
+
+/* Production MB shop button: flat green fill, opacity press — no gradients. */
+.mbsf-featured__buy {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  margin-block-start: 6px;
+  min-block-size: 44px;
+  padding-block: 9px;
+  padding-inline: clamp(16px, 5cqi, 24px);
+  border: none;
+  border-radius: 10px;
+  background: var(--gradient-shop-button);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--shop-new-buy-color);
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.mbsf-featured__buy:active {
+  opacity: 0.85;
+}
+
+.mbsf-featured__buy-verb {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.mbsf-featured__old-price {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: color-mix(in oklch, var(--shop-new-buy-color) 72%, transparent);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.mbsf-featured__art {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-end: 4px;
+  inline-size: clamp(122px, 38cqi, 158px);
+  block-size: auto;
+  filter: drop-shadow(0 8px 16px color-mix(in oklch, var(--color-base-0) 50%, transparent));
+  pointer-events: none;
+}
+
+/* ─── Benefits bar ─── */
+
+.mbsf__benefits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  border: 1px solid color-mix(in oklch, var(--color-shop-gc-reward-text) 14%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklch, var(--color-shop-reward-card-bg) 82%, transparent);
+}
+
+.mbsf__benefits-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-base-70);
+}
+
+.mbsf__benefits-items {
+  display: flex;
+  gap: 14px;
+}
+
+.mbsf__benefit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-base-80);
+  white-space: nowrap;
+}
+
+.mbsf__benefit img {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+/* ─── Packages header — wooden signboard strip ─── */
+
+.mbsf__packages-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 4px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  border: 1px solid color-mix(in oklch, var(--color-shop-gc-reward-text) 24%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--color-shop-special-gradient);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--color-shop-gc-reward-text) 18%, transparent);
+}
+
+.mbsf__packages-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-shop-gc-reward-text);
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf__packages-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding-block: 4px;
+  padding-inline: 8px;
+  border: 1px solid color-mix(in oklch, var(--color-shop-tile-border) 30%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-shop-card-bg) 80%, transparent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-base-80);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mbsf__packages-info:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+
+/* ─── Free SC info modal ─── */
+
+.mbsf-free-sc-modal__backdrop {
+  padding-inline: 10px;
+}
+
+.mbsf-free-sc-modal {
+  inline-size: calc(100% - 24px);
+  max-inline-size: 336px;
+  margin-inline: auto;
+  padding-block: 17px 16px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-shop-tile-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+}
+
+.mbsf-free-sc-modal__x {
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}
+
+.mbsf-free-sc-modal__header {
+  align-items: flex-start;
+  padding-inline-end: 28px;
+  text-align: start;
+}
+
+.mbsf-free-sc-modal__eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.mbsf-free-sc-modal__title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.mbsf-free-sc-modal__body {
+  display: grid;
+  gap: 9px;
+  margin-block-start: 12px;
+}
+
+.mbsf-free-sc-modal__body p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  color: var(--color-text-secondary);
+}
+
+.mbsf-free-sc-modal__footer {
+  margin-block-start: 16px;
+}
+
+.mbsf-free-sc-modal__close {
+  inline-size: 100%;
+  min-block-size: 40px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gradient-shop-button);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--shop-new-buy-color);
+  cursor: pointer;
+}
+
+.mbsf-free-sc-modal__close:active {
+  opacity: 0.85;
+}
+
+/* ─── Package grid — gold-rush cards (§1.2: 6 packages, 2x3) ─── */
+
+.mbsf__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 8px;
+  align-items: stretch;
+  margin-block-start: 6px;
+}
+
+.mbsf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding-block: 16px 10px;
+  padding-inline: 10px;
+  border: 1px solid color-mix(in oklch, var(--color-shop-gc-reward-text) 20%, var(--color-border-default));
+  border-radius: var(--radius-lg);
+  background: var(--color-shop-special-gradient);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-shop-gc-reward-text) 16%, transparent),
+    0 6px 16px color-mix(in oklch, var(--color-base-0) 35%, transparent);
+  cursor: pointer;
+  text-align: center;
+}
+
+.mbsf-card--best-value {
+  border: 2px solid var(--color-cyan-400);
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--color-cyan-400) 9%, transparent) 0%, transparent 42%),
+    var(--color-shop-special-gradient);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-cyan-400) 40%, transparent),
+    0 0 28px color-mix(in oklch, var(--color-cyan-400) 52%, transparent);
+}
+
+.mbsf-card--premium {
+  border-color: color-mix(in oklch, var(--color-shop-gc-reward-text) 60%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-shop-gc-reward-text) 30%, transparent),
+    0 0 18px color-mix(in oklch, var(--color-shop-gc-reward-text) 26%, transparent);
+}
+
+/* One flag recipe (MB = flat): flat fill, dark text, plain drop shadow.
+   Accent color varies by meaning; the style never does. */
+.mbsf-card__flag {
+  position: absolute;
+  inset-block-start: -11px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding-block: 4px;
+  padding-inline: 11px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--color-base-0);
+  box-shadow: 0 2px 6px var(--color-black-alpha-30);
+}
+
+.mbsf-card__flag--best {
+  background: var(--color-cyan-400);
+}
+
+.mbsf-card__flag--vip {
+  background: var(--color-shop-gc-reward-text);
+}
+
+.mbsf-card__flag--popular {
+  background: var(--color-shop-tag-bg);
+}
+
+/* Value-ladder size ramp: art grows with the package so size + silhouette
+   read the value together. All boxes are square (assets are 1:1). */
+.mbsf-card__coin {
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px color-mix(in oklch, var(--color-base-0) 45%, transparent));
+}
+
+.mbsf-card__coin--micro {
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+.mbsf-card__coin--small {
+  inline-size: 64px;
+  block-size: 64px;
+}
+
+.mbsf-card__coin--mid {
+  inline-size: 72px;
+  block-size: 72px;
+}
+
+.mbsf-card__coin--standard {
+  inline-size: 82px;
+  block-size: 82px;
+}
+
+.mbsf-card__coin--large {
+  inline-size: 90px;
+  block-size: 90px;
+}
+
+.mbsf-card__coin--premium {
+  inline-size: 98px;
+  block-size: 98px;
+}
+
+.mbsf-card__amounts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-inline-size: 0;
+}
+
+.mbsf-card__gc {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-shop-gc-reward-text);
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf-card__gc-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-base-80);
+}
+
+.mbsf-card__gc-amount {
+  font-size: 1.18rem;
+  white-space: nowrap;
+}
+
+.mbsf-card--best-value .mbsf-card__gc-amount {
+  font-size: 1.26rem;
+}
+
+.mbsf-card__value {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-base-70);
+  white-space: nowrap;
+}
+
+/* Bonus framing (§1.1 understand mappings): the value ladder reads as
+   +19% → +59% → +78% → +98% → +138% without cross-card math. */
+.mbsf-card__value--bonus {
+  font-weight: 800;
+  color: var(--color-shop-amount);
+}
+
+.mbsf-card__sc {
+  min-block-size: 26px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border: 1px solid color-mix(in oklch, var(--color-shop-sc-reward-text) 40%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--color-shop-sc-reward-bg);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-shop-sc-reward-text);
+  white-space: nowrap;
+}
+
+.mbsf-card__sc--empty {
+  visibility: hidden;
+}
+
+/* Production MB shop button: flat green fill, opacity press — no gradients. */
+.mbsf-card__buy {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  inline-size: 100%;
+  min-block-size: 42px;
+  margin-block-start: auto;
+  padding-block: 9px;
+  padding-inline: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gradient-shop-button);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--shop-new-buy-color);
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.mbsf-card__old-price {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: color-mix(in oklch, var(--shop-new-buy-color) 70%, transparent);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.mbsf-card__buy:active {
+  opacity: 0.85;
+}
+
+/* ─── Legal terms ─── */
+
+.mbsf__terms {
+  margin-block-start: 8px;
+}
+
+.mbsf__terms-text {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-base-60);
+  text-align: center;
+}
+
+.mbsf__terms-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--color-base-80);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mbsf__terms-brand {
+  color: var(--color-text-secondary);
+  font-weight: 800;
+}
+
+/* ─── Focus visibility ─── */
+
+.mbsf-card:focus-visible,
+.mbsf-card__buy:focus-visible,
+.mbsf-featured__buy:focus-visible,
+.mbsf__packages-info:focus-visible,
+.mbsf__terms-link:focus-visible {
+  outline: 2px solid var(--color-gc);
+  outline-offset: 2px;
+}
+
+/* ─── Scoped MB bundle tuning — frontier wagons ─── */
+
+.mbsf .sn-bundles {
+  margin-block-start: 18px;
+  padding-block-start: 22px;
+  border-block-start-color: color-mix(in oklch, var(--color-shop-gc-reward-text) 24%, transparent);
+}
+
+.mbsf .sn-bundles::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--color-shop-gc-reward-text) 55%, transparent) 50%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+.mbsf .sn-bundles__header {
+  gap: 3px;
+  margin-block-end: 14px;
+}
+
+.mbsf .sn-bundles__eyebrow {
+  letter-spacing: 0.18em;
+  color: var(--color-shop-gc-reward-text);
+}
+
+.mbsf .sn-bundles__title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.16;
+  color: var(--color-text-primary);
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf .sn-bundles__subtitle {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--color-base-80);
+}
+
+.mbsf .sn-bundle {
+  border: 1px solid color-mix(in oklch, var(--color-shop-gc-reward-text) 24%, var(--color-border-default));
+  border-radius: var(--radius-lg);
+  background: var(--color-shop-special-gradient);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-shop-gc-reward-text) 14%, transparent),
+    0 6px 16px color-mix(in oklch, var(--color-base-0) 35%, transparent);
+}
+
+.mbsf .sn-bundle__header {
+  padding: 16px 14px 12px;
+}
+
+.mbsf .sn-bundle__title {
+  line-height: 1.18;
+  color: var(--color-text-primary);
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf .sn-bundle__gc {
+  line-height: 1.12;
+  color: var(--color-shop-gc-reward-text);
+  text-shadow: var(--shadow-text-soft);
+}
+
+.mbsf .sn-bundle__gc-label {
+  color: var(--color-base-80);
+}
+
+.mbsf .sn-bundle__sc {
+  border-color: color-mix(in oklch, var(--color-shop-sc-reward-text) 40%, transparent);
+  background: var(--color-shop-sc-reward-bg);
+  color: var(--color-shop-sc-reward-text);
+}
+
+.mbsf .sn-bundle__extras-eyebrow {
+  color: color-mix(in oklch, var(--color-shop-gc-reward-text) 75%, var(--color-text-secondary));
+}
+
+/* Center the tile group when a bundle has fewer than three extras; each
+   tile keeps its 3-up width so all bundles read the same rhythm. */
+.mbsf .sn-bundle__extras-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mbsf .sn-bundle__chip {
+  flex: 0 1 calc((100% - 16px) / 3);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-shop-reward-card-bg) 85%, transparent) 0%,
+    color-mix(in oklch, var(--color-shop-card-bg) 80%, transparent) 100%
+  );
+  border-color: color-mix(in oklch, var(--color-shop-gc-reward-text) 18%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--color-shop-gc-reward-text) 10%, transparent);
+}
+
+/* Same flat flag recipe as the package grid — no gradients on MB pills. */
+.mbsf .sn-bundle__badge {
+  border: none;
+  box-shadow: 0 2px 6px var(--color-black-alpha-30);
+}
+
+.mbsf .sn-bundle__badge--best_bundle,
+.mbsf .sn-bundle__badge--premium {
+  background: var(--color-shop-gc-reward-text);
+  color: var(--color-base-0);
+}
+
+/* Hero art (chest / pack) gets a warm lift off the panel. */
+.mbsf .sn-bundle__hero-img {
+  filter: drop-shadow(
+    0 8px 18px
+      color-mix(
+        in oklch,
+        var(--color-shop-gc-reward-text) 30%,
+        color-mix(in oklch, var(--color-base-0) 50%, transparent)
+      )
+  );
+}
+
+.mbsf .sn-bundle__save-amount {
+  line-height: 1.12;
+  color: var(--color-shop-amount);
+}
+
+.mbsf .sn-bundle__save-was,
+.mbsf .sn-bundle__chip-qty,
+.mbsf .sn-bundle__buy-price {
+  line-height: 1.12;
+}
+
+.mbsf .sn-bundle__buy-row {
+  padding: 14px 14px 18px;
+}
+
+/* Production MB shop button: flat green fill — no gradients. */
+.mbsf .sn-bundle__buy {
+  min-inline-size: 124px;
+  border-color: var(--shop-new-cta-border);
+  border-radius: var(--shop-new-buy-radius);
+  color: var(--shop-new-buy-color);
+  background: var(--gradient-shop-button);
+}
+
+/* ─── Narrow phones (Galaxy S24 360, iPhone SE 375) ─── */
+
+@container shop-page (inline-size < 386px) {
+  .mbsf {
+    gap: 10px;
+  }
+
+  /* Keep the value-ladder ramp, scaled ~12% down for narrow phones. */
+  .mbsf-card__coin--micro {
+    inline-size: 50px;
+    block-size: 50px;
+  }
+
+  .mbsf-card__coin--small {
+    inline-size: 56px;
+    block-size: 56px;
+  }
+
+  .mbsf-card__coin--mid {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+
+  .mbsf-card__coin--standard {
+    inline-size: 72px;
+    block-size: 72px;
+  }
+
+  .mbsf-card__coin--large {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+
+  .mbsf-card__coin--premium {
+    inline-size: 86px;
+    block-size: 86px;
+  }
+
+  .mbsf-card__gc-amount {
+    font-size: 1.04rem;
+  }
+
+  .mbsf-card--best-value .mbsf-card__gc-amount {
+    font-size: 1.12rem;
+  }
+
+  .mbsf-card__value {
+    font-size: 0.74rem;
+  }
+}
+
+@container shop-page (inline-size < 320px) {
+  .mbsf__packages-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mbsf__packages-info {
+    font-size: 0.76rem;
+  }
+}
+
+/* ─── Reduced motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .mbsf-card,
+  .mbsf-featured {
+    transition: none;
+  }
+}

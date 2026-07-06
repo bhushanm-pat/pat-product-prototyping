@@ -1,0 +1,135 @@
+{
+  "questlineCode": "daily-challenge-jan-2026",
+  "title": "Daily Challenge",
+  "description": "Complete quests to earn amazing rewards and unlock the grand prize!",
+  "headerImageUrl": "https://storage.googleapis.com/www.playfame.com/images/quest-lines/DAILY_SLOT_QUEST.png",
+  "expiresAt": "2026-01-31T23:59:59Z",
+  "termsUrl": "https://www.playfame.com/promotions/terms",
+  "quests": [
+    {
+      "questCode": "quest-1-spin-master",
+      "title": "Daily Spin Master",
+      "description": "Spin 50 times on any slot game",
+      "status": "completed",
+      "progress": 100,
+      "ranking": 1,
+      "rewards": [
+        {
+          "type": "GC",
+          "amount": 1000,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/GC_desktop.png"
+        },
+        {
+          "type": "BADGE",
+          "amount": 1,
+          "name": "Daily Master",
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/badges/daily_master.png"
+        }
+      ]
+    },
+    {
+      "questCode": "quest-2-big-win",
+      "title": "Big Win Hunter",
+      "description": "Win 10,000 GC in a single spin",
+      "status": "unclaimed",
+      "progress": 100,
+      "ranking": 2,
+      "rewards": [
+        {
+          "type": "GC",
+          "amount": 5000,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/GC_desktop.png"
+        },
+        {
+          "type": "FREE_SPINS",
+          "amount": 10,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/free_spins_desktop.png"
+        }
+      ]
+    },
+    {
+      "questCode": "quest-3-fortune-seeker",
+      "title": "Fortune Seeker",
+      "description": "Play 3 different slot games",
+      "status": "in_progress",
+      "progress": 65,
+      "ranking": 3,
+      "rewards": [
+        {
+          "type": "GC",
+          "amount": 2500,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/GC_desktop.png"
+        },
+        {
+          "type": "RANDOM",
+          "amount": 1,
+          "name": "Mystery Reward",
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/Store_icon_-_65px_height_(1).png"
+        }
+      ]
+    },
+    {
+      "questCode": "quest-4-lucky-streak",
+      "title": "Lucky Streak",
+      "description": "Win 3 times in a row",
+      "status": "locked",
+      "progress": 0,
+      "ranking": 4,
+      "rewards": [
+        {
+          "type": "FREE_SPINS",
+          "amount": 15,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/free_spins_desktop.png"
+        },
+        {
+          "type": "GC",
+          "amount": 3000,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/GC_desktop.png"
+        }
+      ]
+    },
+    {
+      "questCode": "quest-5-grand-challenge",
+      "title": "Grand Challenge",
+      "description": "Reach a 100x multiplier",
+      "status": "locked",
+      "progress": 0,
+      "ranking": 5,
+      "rewards": [
+        {
+          "type": "GC",
+          "amount": 10000,
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/GC_desktop.png"
+        },
+        {
+          "type": "BADGE",
+          "amount": 1,
+          "name": "Grand Master",
+          "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/badges/grand_master.png"
+        }
+      ]
+    }
+  ],
+  "bonusReward": {
+    "progressRequired": 5,
+    "claimed": false,
+    "rewards": [
+      {
+        "type": "GC",
+        "amount": 50000,
+        "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/GC_desktop.png"
+      },
+      {
+        "type": "FREE_SPINS",
+        "amount": 50,
+        "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/chain-offers/free_spins_desktop.png"
+      },
+      {
+        "type": "RANDOM",
+        "amount": 1,
+        "name": "Mega Mystery",
+        "iconUrl": "https://storage.googleapis.com/www.playfame.com/images/Store_icon_-_65px_height_(1).png"
+      }
+    ]
+  }
+}

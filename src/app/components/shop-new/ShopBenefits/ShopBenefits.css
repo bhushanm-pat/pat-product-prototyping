@@ -1,0 +1,61 @@
+/**
+ * ShopBenefits — two-line bordered bar showing package perks
+ *
+ * Centered column: label row, then icon+text items row.
+ * Matches the existing PlayFame shop benefits bar.
+ */
+
+[data-app] .sn-benefits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  margin-inline: 8px;
+  margin-block: 8px 0;
+  border: 1px solid
+    color-mix(in oklch, var(--shop-new-gold) 18%, color-mix(in oklch, var(--color-base-100) 10%, transparent));
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--color-base-10) 72%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .sn-benefits {
+  border-radius: 8px;
+}
+
+[data-app] .sn-benefits__label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--color-base-40);
+  white-space: nowrap;
+}
+
+[data-app] .sn-benefits__items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+
+[data-app] .sn-benefits__item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-app] .sn-benefits__icon {
+  inline-size: 15px;
+  block-size: 15px;
+  flex-shrink: 0;
+  color: var(--shop-new-gold);
+}
+
+[data-app] .sn-benefits__text {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-base-80);
+  white-space: nowrap;
+}

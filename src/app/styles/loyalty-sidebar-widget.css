@@ -1,0 +1,197 @@
+/**
+ * LOYALTY SIDEBAR WIDGET STYLES
+ * Scoped to [data-app] for isolation
+ *
+ * Matches PlayFame production LoyaltySidebar component.
+ * Uses sidebar-background.png as background image.
+ *
+ * @see frontend/patrianna-ui-features/packages/loyalty/src/containers/Sidebar/
+ */
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget {
+  /* Layout */
+  --loyalty-sidebar-gap: 0.6875rem; /* 11px */
+  --loyalty-sidebar-padding: 0.5rem; /* 8px */
+  --loyalty-sidebar-border-radius: 0.5rem; /* 8px */
+
+  /* Colors */
+  --loyalty-sidebar-border-color: var(--color-base-30); /* Brand-colored border */
+  --loyalty-sidebar-text-color: var(--color-text-secondary); /* Light text */
+  --loyalty-sidebar-subtitle-color: var(--color-base-60); /* Lighter text */
+
+  /* Progress Bar */
+  --loyalty-sidebar-progress-height: 1.25rem; /* 20px */
+  --loyalty-sidebar-progress-bg: var(--color-base-10); /* Dark bg */
+  --loyalty-sidebar-progress-fill: var(--color-green-400); /* Lime green */
+
+  /* Level Icons */
+  --loyalty-sidebar-icon-size: 2.75rem; /* 44px */
+}
+
+/* ============================================
+   WIDGET CONTAINER
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--loyalty-sidebar-gap);
+  padding: var(--loyalty-sidebar-padding);
+  border-radius: var(--loyalty-sidebar-border-radius);
+  border: 1px solid var(--loyalty-sidebar-border-color);
+  background-image: url('/images/loyalty/sidebar-background.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  text-decoration: none;
+  width: 100%;
+  text-align: start;
+  transition:
+    transform var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px color-mix(in oklch, var(--color-base-5) 40%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ============================================
+   LEVEL NAME (TOP ROW)
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget__level-name {
+  overflow: hidden;
+  color: var(--loyalty-sidebar-text-color);
+  text-overflow: ellipsis;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ============================================
+   PROGRESS CONTAINER
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget__progress-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: calc(var(--loyalty-sidebar-icon-size) / 2);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget__progress-bar {
+  flex: 1;
+  height: var(--loyalty-sidebar-progress-height);
+  background-color: var(--loyalty-sidebar-progress-bg);
+  border-radius: calc(var(--loyalty-sidebar-progress-height) / 2);
+  overflow: hidden;
+  position: relative;
+}
+
+[data-app] .loyalty-sidebar-widget__progress-fill {
+  width: calc(var(--loyalty-sidebar-progress-value, 0) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--loyalty-sidebar-progress-fill);
+  transition: width 0.3s ease;
+}
+
+/* ============================================
+   LEVEL ICONS
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget__level-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--loyalty-sidebar-icon-size);
+  height: var(--loyalty-sidebar-icon-size);
+}
+
+[data-app] .loyalty-sidebar-widget__level-icon--current {
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+}
+
+[data-app] .loyalty-sidebar-widget__level-icon--next {
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+}
+
+[data-app] .loyalty-sidebar-widget__level-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ============================================
+   XP REMAINING (BOTTOM ROW)
+   ============================================ */
+
+[data-app] .loyalty-sidebar-widget__xp-remaining {
+  min-height: 1.0625rem; /* 17px */
+  text-align: end;
+  font-size: 0.75rem; /* 12px */
+  font-weight: 700;
+  color: var(--loyalty-sidebar-subtitle-color);
+  line-height: 1.4;
+}
+
+/* ============================================
+   MEGABONANZA — gold/leather drawer treatment
+   ============================================ */
+
+/* PF ships a purple sidebar-background.png; MB builds the card from brand
+   tokens instead: dark leather gradient, gold border, visible XP track. */
+[data-app][data-brand='megabonanza'] .loyalty-sidebar-widget {
+  --loyalty-sidebar-border-color: color-mix(
+    in oklch,
+    var(--color-album-accent, var(--color-accent-primary)) 26%,
+    transparent
+  );
+  --loyalty-sidebar-padding: 0.625rem;
+  --loyalty-sidebar-progress-bg: color-mix(
+    in oklch,
+    var(--color-album-accent, var(--color-accent-primary)) 16%,
+    var(--color-surface-base)
+  );
+  --loyalty-sidebar-text-color: var(--color-text-primary);
+  --loyalty-sidebar-subtitle-color: color-mix(in oklch, var(--color-text-primary) 72%, transparent);
+
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 14%, var(--color-surface-card)),
+    var(--color-surface-card) 55%
+  );
+}
+
+[data-app][data-brand='megabonanza'] .loyalty-sidebar-widget__progress-bar {
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 30%, transparent);
+}
+
+/* Eyebrow-style header row: level name reads as the card's title */
+[data-app][data-brand='megabonanza'] .loyalty-sidebar-widget__level-name {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}

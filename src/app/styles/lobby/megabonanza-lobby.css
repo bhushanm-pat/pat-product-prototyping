@@ -1,0 +1,2046 @@
+/**
+ * MegaBonanza Lobby Variant Styles
+ * Scoped to [data-app][data-brand="megabonanza"]
+ *
+ * Aligned to native app layout (not web frontend).
+ * Source: native/megabonanza-app
+ */
+
+/* ===== Main container padding — production _common.scss ===== */
+/* Production: .main-container { padding: 0 24px }
+ * Overrides [data-app] .Layout_isFullWidthContainer .main-container.limited:not(...) { padding:0 } */
+[data-app][data-brand='megabonanza']
+  .Layout_isFullWidthContainer
+  .main-container.limited:not([class*='footerContainer']) {
+  padding: 0 24px;
+}
+
+/* ===== Feature Section — shrink to icon row height (no loyalty/Rive) ===== */
+
+[data-app][data-brand='megabonanza'] {
+  --feature-section-height: 110px;
+}
+
+[data-app][data-brand='megabonanza'] .feature-swimlane {
+  justify-content: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner + .feature-section {
+  margin-bottom: 0;
+  background: var(--color-base-0);
+}
+
+/* Override PF purple gradient behind feature icons → dark neutral for MB */
+[data-app][data-brand='megabonanza'] .feature-background__gradient {
+  background: linear-gradient(var(--color-base-10) 0%, var(--color-base-0) 100%);
+}
+
+/* ===== MB App Header — native AppHeader ===== */
+/* @see native/megabonanza/src/components/Screen/components/AppHeader/styles.ts
+ * height: 62, row, space-between, center, borderBottom 2px base20, bg base0
+ * padding: 16px horizontal, gap: 8px
+ */
+
+/* Web frontend: headerHeightMobile 64px, native: 62px. Using web value. */
+[data-app][data-brand='megabonanza'] .mb-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 64px;
+  gap: 8px;
+  padding: 16px;
+  background-color: var(--color-base-0);
+  border-bottom: 2px solid var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header--solid {
+  background-color: var(--color-base-0);
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__logo-col {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__logo-link {
+  display: flex;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Back button — native HeaderBackButton: 32×32, bg base0, border 1px white, r10 */
+[data-app][data-brand='megabonanza'] .mb-app-header__back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  background-color: var(--color-base-0);
+  border: 1px solid var(--color-base-100);
+  border-radius: 10px;
+  color: var(--color-base-100);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__back-btn:hover {
+  opacity: 0.8;
+}
+
+/* Title text — for inner pages (settings, shop) */
+[data-app][data-brand='megabonanza'] .mb-app-header__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-base-100);
+  white-space: nowrap;
+}
+
+/* Balances — SC + GC in horizontal row (native: flexDirection row, gap 12) */
+[data-app][data-brand='megabonanza'] .mb-app-header__balances {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Each balance: row with gap 6 (native: container gap 6) */
+[data-app][data-brand='megabonanza'] .mb-app-header__balance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Balance text: white for amount */
+[data-app][data-brand='megabonanza'] .mb-app-header__balance--sc {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__balance--gc {
+  color: var(--color-base-100);
+}
+
+/* Type prefix (SC/GC) — native: colors.systemWarning #ffce1a yellow */
+[data-app][data-brand='megabonanza'] .mb-app-header__type-label {
+  color: var(--color-warning);
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__coin-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__amount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right icons group — loyalty + quest-lines entries */
+[data-app][data-brand='megabonanza'] .mb-app-header__right-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* VIP/Loyalty entry */
+[data-app][data-brand='megabonanza'] .mb-app-header__vip-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__vip-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* Quest Lines entry */
+[data-app][data-brand='megabonanza'] .mb-app-header__quest-lines-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-app-header__quest-lines-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Badge on header icons (loyalty level, notification count) */
+[data-app][data-brand='megabonanza'] .mb-app-header__icon-badge {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background-color: var(--color-pink-bright); /* #FC1654 red */
+  color: var(--color-base-100);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 1;
+}
+
+/* ===== MB Category Pills — native CategoriesSlider ===== */
+/* Native: bg #000, pt10 pb4 pl16, horizontal FlatList */
+/* Tile: h40, px16, row centered. Icon 16, mr10. Title 14/500 */
+/* Selected: border 1px #3A3030, borderRadius 16 */
+/* Text: selected #FBAB00 (yellow), unselected #FFF */
+
+[data-app][data-brand='megabonanza'] .mb-category-nav--sticky {
+  position: sticky;
+  top: 64px; /* below the 64px header (web frontend headerHeightMobile) */
+  z-index: var(--z-sticky);
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='megabonanza'] .mb-category-nav--sticky .category-nav__scroll-container {
+  padding: 10px 0 4px 16px;
+}
+
+/* Category pill — native: height 40, px16, row centered, gap 8 */
+/* Unselected: text gray30 (#7e7e7e), icon gray30 */
+/* Selected: border 1px brandAccentPrimary (#ffee33), text/icon brandAccentPrimary
+ * Production native categories.ts: titleSelected = brandAccentPrimary (#ffee33)
+ * Unselected: base20 bg (#333), white text, gray30 (#7e7e7e) icon
+ * @see native/megabonanza/src/theme/theme/categories.ts */
+[data-app][data-brand='megabonanza'] .category-pill--with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  height: 44px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-base-100); /* white text */
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 25px; /* production: 25px */
+  background-color: var(--color-base-20); /* #333 — filled dark bg */
+  transition: border-color 0.2s ease;
+}
+
+[data-app][data-brand='megabonanza'] .category-pill--with-icon.category-pill--selected {
+  border-color: var(--color-warning);
+  color: var(--color-base-100);
+}
+
+/* Kill PF-only pseudo-elements — MB uses border, not underline or decorative blobs */
+[data-app][data-brand='megabonanza'] .category-pill--selected::after,
+[data-app][data-brand='megabonanza'] .category-nav__decorative-bg::after {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .category-pill__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Unselected: muted gray icons */
+[data-app][data-brand='megabonanza'] .category-pill__icon img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) saturate(100%) invert(55%); /* muted gray */
+  opacity: 1;
+}
+
+/* Selected: yellow/gold icons matching the border color (#ffee33) */
+[data-app][data-brand='megabonanza'] .category-pill--selected .category-pill__icon img {
+  filter: brightness(0) saturate(100%) invert(88%) sepia(76%) saturate(600%) hue-rotate(358deg) brightness(104%)
+    contrast(104%);
+}
+
+/* ===== MB Game Tiles — native GameTile ===== */
+/* Native: borderRadius 10, aspect 4:3, paddingBottom 8, marginRight 12 */
+/* Tags: absolute top 4% left 2%, fontSize 7, px2, border 2px, NO skew */
+/* Only 'new' (blue #2a9cff) and 'exclusive' (purple #9b43c1) tags */
+
+[data-app][data-brand='megabonanza'] .game-tile__image {
+  border-radius: 10px;
+}
+
+[data-app][data-brand='megabonanza'] .game-tile__image-container::before {
+  border-radius: 8px;
+}
+
+/* Tags: no skew in MB native, flat with border */
+[data-app][data-brand='megabonanza'] .game-tile__tags {
+  top: 4%;
+  left: 2%;
+}
+
+[data-app][data-brand='megabonanza'] .game-tile__tag {
+  transform: none;
+  font-style: normal;
+  font-weight: 800;
+  font-size: var(--text-xs);
+  padding: 1px 4px;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 0;
+}
+
+[data-app][data-brand='megabonanza'] .game-tile__tag > span {
+  transform: none;
+}
+
+/* NEW tag — blue with border (game.tags.new) */
+[data-app][data-brand='megabonanza'] .game-tile__tag--secondary {
+  background-color: var(--color-tag-new-bg);
+  border-color: var(--color-tag-new-border);
+  color: var(--color-tag-new-fg);
+}
+
+/* EXCLUSIVE tag — purple with border (game.tags.exclusive) */
+[data-app][data-brand='megabonanza'] .game-tile__tag--exclusive {
+  background-color: var(--color-tag-exclusive-bg);
+  border-color: var(--color-tag-exclusive-border);
+  color: var(--color-tag-exclusive-fg);
+}
+
+[data-app][data-brand='megabonanza'] .game-tile__tag--tournament {
+  background-color: var(--color-tag-exclusive-border);
+  border-width: 0;
+  border-radius: 2px;
+  color: var(--color-tag-exclusive-fg);
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 13px;
+  padding-inline: 5px;
+}
+
+/* Primary tag (JACKPOT etc) — use blue like NEW in MB */
+[data-app][data-brand='megabonanza'] .game-tile__tag--primary {
+  background-color: var(--color-tag-new-bg);
+  border-color: var(--color-tag-new-border);
+  color: var(--color-tag-new-fg);
+}
+
+/* ===== MB Swimlane / Game Row — native GameRow + GameSectionTitle ===== */
+/* Native GameRow: root marginTop 16 */
+/* Native GameSectionTitle: title 18/600 white, paddingLeft 4 */
+/* Native "Show All": color yellow (#FBAB00), 600, 16px, plain text (no pill) */
+/* Native scrollContainer: paddingHorizontal 12, marginVertical 12 */
+
+[data-app][data-brand='megabonanza'] .game-row {
+  margin-top: 16px;
+  padding-bottom: 0;
+}
+
+[data-app][data-brand='megabonanza'] .game-row__header {
+  margin: 0;
+  min-height: auto;
+}
+
+/* Production mobile: 20px / 500 white title aligned to tile start */
+[data-app][data-brand='megabonanza'] .game-row__title {
+  font-size: 20px;
+  font-weight: 500;
+  padding-left: 0;
+  line-height: 1.15;
+  color: var(--color-base-100);
+}
+
+/* Production mobile "Show all": plain yellow text, 16px / 500 */
+[data-app][data-brand='megabonanza'] .game-row__link {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-warning);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  height: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='megabonanza'] .game-row__link:hover {
+  background-color: transparent;
+  opacity: 0.8;
+}
+
+/* Production web: CSS grid with fixed-width tiles and scroll snap (not Netflix peek)
+ * @see frontend/b2-megabonanza-ui/src/pageContainers/Home/components/SlotsRow/styles.module.scss
+ * Default: 112px, style-large: 186px, style-small: 80px, style-heading: 80px + featured first
+ * gap: 8px mobile, scroll-snap-type: x mandatory */
+[data-app][data-brand='megabonanza'] .game-row__tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 112px;
+  grid-gap: 8px;
+  padding: 12px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-app][data-brand='megabonanza'] .game-row__tiles::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .game-row__tiles .game-tile {
+  scroll-snap-align: start;
+}
+
+/* style-large: bigger tiles (186px) */
+[data-app][data-brand='megabonanza'] .game-row__tiles.style-large {
+  grid-auto-columns: 186px;
+}
+
+/* style-small: compact tiles (80px) */
+[data-app][data-brand='megabonanza'] .game-row__tiles.style-small {
+  grid-auto-columns: 80px;
+}
+
+/* lines-2: two-row grid */
+[data-app][data-brand='megabonanza'] .game-row__tiles.lines-2 {
+  grid-template-rows: 1fr 1fr;
+}
+
+/* style-heading: featured first tile spanning 2 rows + 2 columns
+ * Production: grid-auto-columns 80px, first child spans col 1/3, row 1/3
+ * So featured tile = 80*2 + 8px gap = 168px wide */
+[data-app][data-brand='megabonanza'] .game-row__tiles.style-heading {
+  grid-template-rows: 1fr 1fr;
+  grid-auto-columns: 80px;
+}
+
+[data-app][data-brand='megabonanza'] .game-row__tiles.style-heading > .game-tile:first-child {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+/* ===== MB Footer — native PageFooter ===== */
+/* Native root: marginTop 20, borderTop 2px gray, z-index 0 */
+/* Native container: paddingHorizontal 16, marginTop 20 */
+/* Native: gradient paddingBottom 54 (footerHeight) */
+
+[data-app][data-brand='megabonanza'] .pf-footer {
+  background-color: var(--color-base-0);
+  padding-bottom: 54px;
+  margin-top: 20px;
+  border-top: 2px solid var(--color-border-default);
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__container {
+  background-color: var(--color-base-0);
+  padding-inline: 16px;
+  margin-top: 20px;
+}
+
+/* LogoFooter — native: Logo 100×80, row layout */
+[data-app][data-brand='megabonanza'] .pf-footer__logo-holder {
+  flex-direction: row;
+  margin-bottom: 12px;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__logo {
+  width: 100px;
+  height: 80px;
+}
+
+/* Native LogoFooter text: marginLeft 24, fontSize 12, lineHeight 22, color textInputPlaceholder */
+[data-app][data-brand='megabonanza'] .pf-footer__copyright {
+  color: var(--color-base-40);
+  font-size: 12px;
+  line-height: 22px;
+  margin-top: 8px;
+  margin-left: 24px;
+  flex: 1;
+}
+
+/* Legal text */
+/* Footer root — production: bg base-5 with footer_bg.svg decorative bg, padding 0 0 24px mobile */
+[data-app][data-brand='megabonanza'] .pf-footer {
+  background: var(--color-base-5) url('/assets/images/megabonanza/footer/footer_bg.svg') center bottom / cover repeat-x;
+  padding-bottom: 24px;
+}
+
+/* Logo holder — production: flex space-between, margin-bottom 40px, gap 30px */
+[data-app][data-brand='megabonanza'] .pf-footer__logo-holder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  gap: 30px;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__copyright {
+  margin-top: 0;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__legal-text {
+  color: color-mix(in oklch, var(--color-base-100) 60%, transparent);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Legal links — production: color var(--primary) = orange, underline on hover */
+[data-app][data-brand='megabonanza'] .pf-footer__legal-link {
+  color: var(--color-accent-secondary); /* var(--primary) = #f57c00 orange */
+}
+
+/* Links section — production: footerTitle 16px/500/white, links as plain text 12px */
+[data-app][data-brand='megabonanza'] .pf-footer__links-header {
+  color: var(--color-base-100);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  margin-bottom: 5px;
+}
+
+/* Link pills → plain text links in MB (production uses <li> text links, not bordered pills) */
+[data-app][data-brand='megabonanza'] .pf-footer__link-pill {
+  border: none;
+  border-radius: 0;
+  height: auto;
+  padding: 0;
+  margin-bottom: 0;
+  margin-inline-end: 12px;
+  background: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__link-pill-text {
+  color: color-mix(in oklch, var(--color-base-100) 60%, transparent);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__link-pill:hover .pf-footer__link-pill-text {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__links-container {
+  gap: 0;
+}
+
+/* Follow Us */
+[data-app][data-brand='megabonanza'] .pf-footer__follow-us-header {
+  color: var(--color-base-100);
+}
+
+/* OnlineSupport — native: bg brownDark, borderRadius 10, py22, centered */
+[data-app][data-brand='megabonanza'] .pf-footer__support {
+  background-color: var(--color-border-default);
+  border-radius: 10px;
+  padding: 22px;
+  border-top: none;
+  border-bottom: none;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__support-header {
+  color: var(--color-base-100);
+  opacity: 0.7;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__support-link {
+  color: var(--color-base-100);
+  font-weight: 500;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__phone-title {
+  color: var(--color-base-100);
+  opacity: 0.7;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__phone-link {
+  color: var(--color-base-100);
+  font-weight: 500;
+}
+
+/* Contact/support section — production: footerContactsHolder bg base-20 card */
+[data-app][data-brand='megabonanza'] .pf-footer__support--mb {
+  background: var(--color-base-20);
+  border-radius: 10px;
+  padding: 15px;
+  border-top: none;
+  border-bottom: none;
+  margin-bottom: 22px;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__support-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Production mobile buttons: border 3px solid var(--secondary) #FC1654, r10, white text */
+[data-app][data-brand='megabonanza'] .pf-footer__support-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 3px solid var(--color-pink-bright); /* var(--secondary) = #FC1654 */
+  border-radius: 10px;
+  color: var(--color-base-100);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='megabonanza'] .pf-footer__support-pill:hover {
+  background-color: color-mix(in oklch, var(--color-pink-bright) 10%, transparent);
+}
+
+/* FooterNotice — production: fontSize 12, color rgba(255,255,255,0.6) */
+[data-app][data-brand='megabonanza'] .pf-footer__notice-text {
+  color: color-mix(in oklch, var(--color-base-100) 60%, transparent);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ===== MB Game Header — native GameScreenHeader/portrait ===== */
+/* Native root: row, space-between, center, px8, bg base0 */
+
+[data-app][data-brand='megabonanza'] .mb-game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 48px;
+  padding: 0 8px;
+  background-color: var(--color-base-0);
+  min-height: 48px;
+  height: 48px;
+  block-size: 48px;
+  overflow: hidden;
+}
+
+/* Native leftContainer: columnGap 8, row, center, flex-start */
+[data-app][data-brand='megabonanza'] .mb-game-header__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+/* Native backButton: 32×32, bg base0, border 1px white, r10, centered */
+[data-app][data-brand='megabonanza'] .mb-game-header__back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px !important;
+  height: 28px;
+  padding: 2px !important;
+  flex-shrink: 0;
+  background-color: var(--color-base-0);
+  border: 1px solid var(--color-base-100);
+  border-radius: 8px;
+  color: var(--color-base-100);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__back-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__logo-link {
+  display: flex;
+  align-items: center;
+}
+
+/* Native Logo: width 60, height 40. Tightened for narrow mock viewport. */
+[data-app][data-brand='megabonanza'] .mb-game-header__logo {
+  width: 44px;
+  height: 30px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__feature-icons {
+  display: flex;
+  align-items: center;
+  flex: 1 1 128px;
+  min-width: 0;
+  height: 48px;
+  gap: 4px;
+  padding-inline: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__feature-icons::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native rightButtonsContainer: row, center, columnGap 8 — tightened for mock */
+[data-app][data-brand='megabonanza'] .mb-game-header__right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px !important;
+  height: 28px;
+  background: transparent;
+  border: none;
+  color: var(--color-base-100);
+  cursor: pointer;
+  padding: 2px !important;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__icon-btn:hover {
+  opacity: 0.8;
+}
+
+/* In-game Loyalty Lounge entry: the same gold rank-disc language as the
+   drawer widget, sized to the header icon row */
+[data-app][data-brand='megabonanza'] .mb-game-header__loyalty-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 999px;
+  background: color-mix(
+    in oklch,
+    var(--color-album-accent, var(--color-accent-primary)) 85%,
+    var(--color-surface-base)
+  );
+  border: 2px solid var(--color-album-accent-bright, var(--color-accent-primary));
+  color: var(--color-surface-base);
+  font-size: 0.6875rem;
+  font-weight: 900;
+  animation: mb-loyalty-rank-pulse 0.9s var(--ease-default, ease-out) 1;
+}
+
+@keyframes mb-loyalty-rank-pulse {
+  0% {
+    box-shadow: 0 0 0 0
+      color-mix(in oklch, var(--color-album-accent-bright, var(--color-accent-primary)) 70%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-app][data-brand='megabonanza'] .mb-game-header__loyalty-rank {
+    animation: none;
+  }
+}
+
+/* Native GetCoins FillButton: h40 w80 r10, gradient CTA */
+[data-app][data-brand='megabonanza'] .mb-game-header__coins-btn {
+  width: 72px;
+  height: 32px;
+  min-width: 72px !important;
+  padding: 0 6px !important;
+  border-radius: 10px;
+  border: none;
+  background: var(--gradient-cta);
+  color: var(--color-base-0);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-game-header__coins-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== MB Jackpot Bottom Bar (In-Game) — native JackpotBottomBar/styles.ts ===== */
+
+/* Info button — native: filled yellow bg, NOT outlined
+ * button: h24 px12 r8 bg yellow (#FBAB00), text black fw700 fs12
+ * iconFill: base60 (#999999)
+ */
+[data-app][data-brand='megabonanza'] .jackpot-bar__info-btn {
+  background-color: var(--color-accent-secondary-75) !important;
+  border: none !important;
+}
+
+[data-app][data-brand='megabonanza'] .jackpot-bar__info-icon {
+  color: var(--color-base-60) !important;
+}
+
+[data-app][data-brand='megabonanza'] .jackpot-bar__info-text {
+  color: var(--color-base-0) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Next button — native: w45 h40 bg hardBackdrop rgba(0,0,0,0.75) */
+[data-app][data-brand='megabonanza'] .jackpot-bar__next-btn {
+  width: 45px !important;
+  background-color: color-mix(in oklch, var(--color-base-0) 75%, transparent) !important;
+}
+
+/* ===== MB Shop Page + Shop Tiles ===== */
+/* Native sources:
+ * - ShopScreen/styles.ts: container bg base0, title white fs24 fw500
+ * - ShopTile/styles.ts: coinsWrapper bg gray0 h90 r10, button h40 maxW100
+ * - SpecialShopTile/styles.ts: root bg gray0 w270 r10
+ * - Theme: gray0=#191919, buttonColor=#C9E900, yellow=#FBAB00
+ *
+ * The web mock uses a card-tile "v2 redesign" (stv2) with PlayFame-specific
+ * purple colors hardcoded in ShopTile.css. These overrides convert them to
+ * MegaBonanza's dark neutral + gold/orange + red action palette.
+ */
+
+/* --- Shop Page layout --- */
+/* Native ShopScreen: bg base0, pt40, pb30, px18 for text */
+[data-app][data-brand='megabonanza'] .shop-page {
+  background-color: var(--color-base-0);
+}
+
+/* --- ShopTile v2 root --- */
+/* Carousel variant: PF purple gradient → MB dark neutral */
+[data-app][data-brand='megabonanza'] .stv2--carousel {
+  background: linear-gradient(180deg, var(--color-base-10) 0%, var(--color-base-5) 100%);
+  border-color: var(--color-accent-secondary); /* #f57c00 orange */
+}
+
+/* VIP variant: PF orange gradient → MB gold-to-dark gradient */
+[data-app][data-brand='megabonanza'] .stv2--vip {
+  border-color: var(--color-shop-tile-border-vip); /* #ffee33 */
+  background: linear-gradient(180deg, var(--color-accent-secondary-25) 0%, var(--color-base-5) 100%);
+}
+
+/* Special variant: PF purple gradient → MB dark with orange border */
+[data-app][data-brand='megabonanza'] .stv2--special {
+  border-color: var(--color-shop-tile-border); /* #f57c00 orange */
+  background: linear-gradient(180deg, var(--color-accent-secondary-25) 0%, var(--color-base-5) 100%);
+}
+
+/* --- Tag header band --- */
+/* PF border-bottom #8f55c9 purple → MB base20 #333333 */
+[data-app][data-brand='megabonanza'] .stv2__tag-header {
+  border-bottom-color: var(--color-base-20);
+}
+
+/* Special tag: PF purple gradient → MB orange gradient */
+[data-app][data-brand='megabonanza'] .stv2__tag-header--special {
+  background: var(--gradient-shop-header); /* gold→orange */
+  border-color: var(--color-shop-tile-border);
+}
+
+/* Non-inStore, non-VIP (carousel): also override border color */
+[data-app][data-brand='megabonanza'] .stv2__tag-header:not(.stv2__tag-header--instore):not(.stv2__tag-header--vip) {
+  border-bottom-color: var(--color-base-30);
+}
+
+/* VIP tag: gold gradient stays but PF border → MB */
+[data-app][data-brand='megabonanza'] .stv2__tag-header--vip {
+  border-color: var(--color-shop-tile-border-vip);
+}
+
+/* Special tag text on MB: dark text on orange/gold bg */
+[data-app][data-brand='megabonanza'] .stv2__tag-header--special .stv2__tag-text {
+  color: var(--color-base-0);
+}
+
+/* --- GC amount text stroke --- */
+/* PF: purple #3b0764 → MB: dark black */
+[data-app][data-brand='megabonanza'] .stv2__gc-amount {
+  -webkit-text-stroke-color: var(--color-base-5);
+}
+
+[data-app][data-brand='megabonanza'] .stv2__gc-amount--vip {
+  -webkit-text-stroke-color: var(--color-accent-secondary-25);
+}
+
+/* --- SC pill --- */
+/* PF color var(--color-accent-primary-75) #3a125d → MB: use shop-label #000000 */
+[data-app][data-brand='megabonanza'] .stv2__sc-pill {
+  color: var(--color-shop-label);
+}
+
+/* --- Free Spins pill --- */
+/* PF cyan gradient → MB gold/orange gradient */
+[data-app][data-brand='megabonanza'] .stv2__fs-pill {
+  background: var(--gradient-shop-fs); /* gold→orange */
+  border-color: var(--color-accent-primary-25);
+  color: var(--color-base-0);
+}
+
+/* --- Buy button border --- */
+/* PF var(--color-pink-500) is already overridden in MB tokens to red */
+
+/* --- Old price --- */
+/* PF #601f2e → MB base40 */
+[data-app][data-brand='megabonanza'] .stv2__old-price {
+  color: var(--color-shop-old-price); /* #666666 */
+}
+
+/* --- ShopNewPage background --- */
+/* PF purple gradient → MB dark neutral */
+[data-app][data-brand='megabonanza'] .shop-new-page {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-base-5) 50%, var(--color-base-0)) 0%,
+    color-mix(in oklch, var(--color-base-5) 34%, var(--color-base-0)) 30%,
+    var(--color-base-0) 100%
+  );
+}
+
+/* --- ShopNew BundleCard --- */
+/* PF purple gradient overlay → MB dark neutral */
+[data-app][data-brand='megabonanza'] .bundle-card--premium {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-base-20) 70%, var(--color-base-0)) 0%,
+    color-mix(in oklch, var(--color-base-20) 50%, var(--color-base-0)) 40%,
+    color-mix(in oklch, var(--color-base-20) 35%, var(--color-base-0)) 100%
+  );
+  border-color: color-mix(in oklch, var(--color-base-40) 45%, transparent);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px color-mix(in oklch, var(--color-base-40) 8%, transparent);
+}
+
+/* ===== MB Profile / Settings Page ===== */
+/* Native sources:
+ * - SettingsScreen/styles.ts: contentWrap px12
+ * - ProfileSection/styles.ts: root mb16 p16 border 2px brownDark (#3A3030), NO background
+ * - PersonalInfoSection/styles.ts: fakeInput bg brownDark h48 px16 r10 row center space-between
+ * - CustomerIDSection/styles.ts: root row center, customerId color subText, buttonContainer r0 borderColor text
+ * - Theme: brownDark=#3A3030, subTextLight=rgba(255,255,255,0.54), text=#fff
+ */
+
+/* --- ProfileSection: border instead of fill --- */
+/* Native: border 2px brownDark, NO backgroundColor */
+[data-app][data-brand='megabonanza'] .profile-section {
+  background-color: transparent;
+  border: 2px solid var(--color-border-default); /* theme.brownDark */
+}
+
+/* --- Personal Info fakeInput: filled rounded instead of bottom-border --- */
+/* Native: bg brownDark, h48, px16, r10 */
+[data-app][data-brand='megabonanza'] .personal-info-section__value {
+  background-color: var(--color-border-default); /* theme.brownDark */
+  border: none;
+  border-radius: 10px;
+  color: color-mix(in oklch, var(--color-base-100) 54%, transparent); /* theme.subTextLight */
+}
+
+/* --- Label text --- */
+/* Native: color subTextLight, fs14 */
+[data-app][data-brand='megabonanza'] .personal-info-section__label {
+  color: color-mix(in oklch, var(--color-base-100) 54%, transparent); /* theme.subTextLight */
+}
+
+/* --- Change password input: filled rounded --- */
+[data-app][data-brand='megabonanza'] .change-password-section__input {
+  background-color: var(--color-border-default); /* theme.brownDark */
+  border: none;
+  border-radius: 10px;
+}
+
+[data-app][data-brand='megabonanza'] .change-password-section__input:focus {
+  outline: 2px solid var(--color-cyan-400); /* lime CTA */
+  outline-offset: -2px;
+}
+
+/* --- Copy button: native has r0 borderColor text (white), no pill shape --- */
+[data-app][data-brand='megabonanza'] .account-id-section__copy-btn {
+  border-color: var(--color-base-100);
+  border-radius: 0;
+  color: var(--color-base-100);
+}
+
+/* --- Toggle switch active: lime instead of cyan --- */
+[data-app][data-brand='megabonanza'] .comm-prefs-item__toggle--active {
+  background-color: var(--color-cyan-400); /* #C9E900 lime CTA */
+}
+
+/* --- Buttons using cyan-bright → lime CTA --- */
+[data-app][data-brand='megabonanza'] .personal-info-section__btn {
+  color: var(--color-cyan-400);
+}
+
+[data-app][data-brand='megabonanza'] .change-password-section__btn {
+  border-color: var(--color-cyan-400);
+  color: var(--color-cyan-400);
+}
+
+[data-app][data-brand='megabonanza'] .comm-prefs-section__save-btn {
+  color: var(--color-cyan-400);
+}
+
+/* --- Disabled comm prefs save button --- */
+/* Native: buttonLabelDisabled — use base40 for MB */
+[data-app][data-brand='megabonanza'] .comm-prefs-section__save-btn:disabled {
+  color: var(--color-base-40);
+}
+
+/* ===== MB Random Reward Dialog — loyalty_wheel theme override ===== */
+/* PF loyalty_wheel uses blue/purple hues. MB overrides to gold/amber matching brand. */
+[data-app][data-brand='megabonanza'] .random-reward-dialog--loyalty_wheel {
+  --rr-backdrop: var(--color-rr-loyalty-backdrop); /* dark amber tint */
+  --rr-accent: var(--color-rr-loyalty-accent); /* #ffb300 gold */
+  --rr-secondary: var(--color-rr-loyalty-secondary); /* dark brown */
+}
+
+/* ===== MB Chain Offer Dialog ===== */
+/* MB native app does NOT have chain offers — these overrides adapt the
+ * PlayFame chain offer dialog to MB's general modal aesthetic:
+ *   - No purple: scrollbar colors → neutral grays
+ *   - Backdrop & timer already handled by MB tokens:
+ *     --color-offer-chain-backdrop: oklch(0% 0 0 / 0.8) (hardBackdrop)
+ *     --color-timer-offer-chain: oklch(47% 0.15 22) (#B93536)
+ *   - --gradient-scrollbar already neutral in MB tokens
+ *
+ * Reference: general MB dialog patterns from
+ *   ForgotPasswordDialog/styles.ts — border 2px brownDark, bg base0
+ *   GCRules/styles.ts — bg gray0 (#191919), border gray05
+ */
+
+/* --- Scrollbar: purple → neutral gray --- */
+/* chain-offer-dialog.css sets a local --scrollbar-color: oklch(38% 0.08 290) (purple).
+ * Override to match MB's --gradient-scrollbar (base30 → base20). */
+[data-app][data-brand='megabonanza'] .chain-offer-dialog__content {
+  --scrollbar-color: var(--color-base-30); /* base30, no chroma */
+}
+
+/* Webkit scrollbar hover/active: purple gradients → neutral */
+[data-app][data-brand='megabonanza'] .chain-offer-dialog__content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-base-40) 0%, var(--color-base-30) 100%);
+}
+
+[data-app][data-brand='megabonanza'] .chain-offer-dialog__content::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, var(--color-base-50) 0%, var(--color-base-40) 100%);
+}
+
+/* ===== MB Jackpot Section — production web Jackpots swimlane ===== */
+/* @see frontend/b2-megabonanza-ui/src/containers/Jackpots/styles.module.scss
+ * @see frontend/b2-megabonanza-ui/src/containers/Jackpots/components/JackpotItem/JackpotItem.module.scss
+ * @see frontend/b2-megabonanza-ui/src/containers/Jackpots/components/JackpotFooter/JackpotFooter.module.scss
+ * @see frontend/b2-megabonanza-ui/src/containers/JackpotBar/components/DropInBadge/styles.module.scss */
+
+/* Root — Jackpots/styles.module.scss .root */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section {
+  margin: 60px 10px 10px;
+  padding-top: 75px;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--color-jp-section-bg) -41.49%,
+    color-mix(in oklch, var(--color-base-20) 72%, var(--color-base-0)) 40.66%
+  );
+  border-radius: 10px;
+  border: 1px solid var(--color-jp-section-border);
+  overflow: visible;
+}
+
+/* Banner image — .img { top: -76px; left: calc(50% - 160px); position: absolute } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__banner-img {
+  position: absolute;
+  top: -76px;
+  left: calc(50% - 160px);
+  width: 320px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Title — .title { color: #FAC21B; font-size: 20px; font-weight: 700 } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__title {
+  color: var(--color-game-details-accent); /* #fac21b iconYellow */
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Grid — JackpotListItem .list { 2-col, gap 10px, height 230px } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-grid {
+  min-width: 310px;
+  height: 230px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 16px;
+}
+
+/* JackpotItem — .item (gradient border-box technique) */
+[data-app][data-brand='megabonanza'] .mb-jp-item {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-surface-alert), var(--color-surface-alert)) padding-box,
+    linear-gradient(180deg, var(--color-base-30) 0%, var(--color-jp-border-gradient-end) 100%) border-box;
+  border-radius: 10px;
+  padding: 5px;
+  text-align: center;
+  position: relative;
+  height: 80px;
+  min-width: 135px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* JackpotItem mega — .megaJackpot { span 2, taller } */
+[data-app][data-brand='megabonanza'] .mb-jp-item--mega {
+  min-width: 280px;
+  height: 145px;
+  grid-column: span 2;
+}
+
+/* Tier image — .titleImg { height: 28px } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__tier-img {
+  width: auto;
+  height: 28px;
+}
+
+/* Mega tier image — .megaJp { height: 38px } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__tier-img--mega {
+  height: 38px;
+}
+
+/* Amount row — .itemAmount { flex center } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__amount-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Coin icon — .coinIcon { 16×16 } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__coin {
+  height: 16px;
+  width: 16px;
+  margin-right: 4px;
+}
+
+/* Mega coin icon — .megaJpIcon { 24×24 } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__coin--mega {
+  height: 24px;
+  width: 24px;
+}
+
+/* Amount text — .amount { 14px 700 } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__amount {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-base-100);
+  display: flex;
+}
+
+/* Mega amount — .megaJpAmount { 24px } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__amount--mega {
+  font-size: 24px;
+}
+
+/* DropIn badge — DropInBadge { color: #FAA21A, 10px 600 } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__drop-in {
+  color: var(--color-prize-gold); /* #faa21a yellow */
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 10px;
+  margin-top: -2px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Last won — .lastWonNumber { color: #FAA21A, 13px 600 } */
+[data-app][data-brand='megabonanza'] .mb-jp-item__last-won {
+  color: var(--color-prize-gold); /* #faa21a yellow */
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Carousel dots — .paginated gliderDots */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 0;
+}
+
+/* Dot — .gliderDot button { 10px round, base-50 } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-base-50);
+  border: none;
+  padding: 0;
+  margin: 4px;
+  cursor: pointer;
+  transition:
+    width 0.2s ease,
+    border-radius 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Active dot — .activeGliderDot { 36px pill, base-100 } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__dot--active {
+  width: 36px;
+  border-radius: 5px;
+  background-color: var(--color-base-100);
+}
+
+/* Footer — JackpotFooter .root { flex row, spaced, 50px } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__footer {
+  height: 50px;
+  margin: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Terms link — .link { 12px 500, info icon ::before, white } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__terms {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  display: block;
+  padding: 8px 8px 8px 20px;
+  position: relative;
+  color: var(--color-base-100);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Info icon — .link::before { info.png 15×15 } */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__terms::before {
+  content: '';
+  display: block;
+  width: 15px;
+  height: 15px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url('https://storage.googleapis.com/www.megabonanza.com/megabonanza-images/jackpots/info.png');
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: brightness(0) invert(1);
+}
+
+/* Opt-in button */
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__optin {
+  width: auto;
+  min-width: auto;
+  min-height: 50px;
+  white-space: nowrap;
+  padding: 8px 16px;
+  line-height: 1;
+  column-gap: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: var(--color-action-text);
+  background: var(--gradient-action);
+}
+
+[data-app][data-brand='megabonanza'] .mb-jackpot-section__optin:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== MB Themes Section — production GameGroupsBlock type="themes" ===== */
+/* @see frontend/b2-megabonanza-ui/src/features/providers-list/config.ts
+ * Production: image tiles from CDN game_themes folder, horizontal scroll
+ * Same layout pattern as providers row */
+
+[data-app][data-brand='megabonanza'] .mb-themes-section {
+  margin-top: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-themes-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-themes-section__title {
+  margin: 0;
+  padding-left: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-themes-section__show-all {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Horizontal scroll container — same as provider-row tiles */
+[data-app][data-brand='megabonanza'] .mb-themes-section__tiles {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-app][data-brand='megabonanza'] .mb-themes-section__tiles::-webkit-scrollbar {
+  display: none;
+}
+
+/* Theme tile — production: SVG tile (171×75) is the complete visual
+ * GameGroupsList listItem: flex-shrink 0, relative, cursor pointer
+ * imgWrapper: display block, position absolute, inset 0
+ * img: min/max width/height 100%, display block, position absolute */
+[data-app][data-brand='megabonanza'] .mb-theme-tile {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  width: 130px;
+  aspect-ratio: 171 / 75;
+  transition: transform 0.1s ease;
+}
+
+[data-app][data-brand='megabonanza'] .mb-theme-tile:active {
+  transform: translateY(2px);
+}
+
+/* SVG image fills the tile — the SVG itself has rounded corners and styling */
+[data-app][data-brand='megabonanza'] .mb-theme-tile__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== GameProvidersRow — production GameGroupsList SVG tiles ===== */
+/* Production: SVG tiles (167×71) from CDN game-providers/, same pattern as themes.
+ * Each SVG is self-contained with dark bg, rounded corners, provider logo.
+ * @see frontend/b2-megabonanza-ui/src/features/providers-list/ */
+
+[data-app][data-brand='megabonanza'] .provider-row {
+  margin-top: 8px;
+}
+
+/* Header row: title + Show all */
+[data-app][data-brand='megabonanza'] .provider-row__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+
+[data-app][data-brand='megabonanza'] .provider-row__header {
+  margin: 0;
+  padding-left: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+[data-app][data-brand='megabonanza'] .provider-row__show-all {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+[data-app][data-brand='megabonanza'] .provider-row__swimlane {
+  overflow: visible;
+}
+
+[data-app][data-brand='megabonanza'] .provider-row__tiles {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-app][data-brand='megabonanza'] .provider-row__tiles::-webkit-scrollbar {
+  display: none;
+}
+
+/* Provider tile — production GameGroupsList listItem */
+[data-app][data-brand='megabonanza'] .provider-row__tile {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  width: 130px;
+  aspect-ratio: 167 / 71;
+  transition: transform 0.1s ease;
+}
+
+[data-app][data-brand='megabonanza'] .provider-row__tile:active {
+  transform: translateY(2px);
+}
+
+/* SVG image fills the tile — SVG itself contains rounded corners and styling */
+[data-app][data-brand='megabonanza'] .provider-row__tile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== MB RAF Swimlane — production ReferFriendSwimlane/SCInviteFriends ===== */
+/* @see frontend/b2-megabonanza-ui/src/containers/ReferFriendSwimlane/SCInviteFriends/styles.module.scss
+ * Mobile styles only — no viewport media queries.
+ * Production vars: --secondary = pink/red CTA, --primary = gold/orange, $subColor6 = dark card bg */
+
+/* Root: large top margin for cowboy overlap */
+[data-app][data-brand='megabonanza'] .mb-raf {
+  color: var(--color-base-100);
+  margin-bottom: 50px;
+  margin-top: 200px;
+  overflow: visible;
+  position: relative;
+}
+
+/* Cowboy image — absolute, overlaps above the card */
+[data-app][data-brand='megabonanza'] .mb-raf__img-holder {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translate(12px, -85%);
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__img-holder img {
+  display: block;
+  width: 100%;
+}
+
+/* Main info card — raf-bg-m.png as background */
+[data-app][data-brand='megabonanza'] .mb-raf__info {
+  background-position: center;
+  background-size: 130% 100%;
+  background-repeat: no-repeat;
+  margin: 0 -12px;
+  padding: 55px 12px 30px;
+  position: relative;
+}
+
+/* "Refer a Friend" label — rotated pink pill with black shadow */
+[data-app][data-brand='megabonanza'] .mb-raf__label {
+  background: var(--color-pink-bright); /* --secondary in production */
+  box-shadow: 5px 5px 0 0 var(--color-base-0);
+  border: 2px solid var(--color-base-0);
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+  padding: 9px 18px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-4deg) translate(20%, -40%);
+  color: var(--color-base-100);
+}
+
+/* Two-column reward info: GC left, SC right */
+[data-app][data-brand='megabonanza'] .mb-raf__info-text-holder {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__info-text {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__info-text img {
+  display: inline-block;
+  height: 30px;
+  margin-right: 10px;
+  object-fit: contain;
+  width: 30px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__info-text strong {
+  color: var(--color-accent-secondary); /* --primary in production = gold/orange */
+  display: block;
+}
+
+/* Stat columns — flex row, no gap, width 25% each, border-right separator */
+[data-app][data-brand='megabonanza'] .mb-raf__stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 16px 0;
+  width: auto;
+  padding: 0;
+  list-style: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__stat-item {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 14px;
+  padding: 5px 7px 2px;
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__stat-item:not(:last-child) {
+  border-right: 2px solid color-mix(in oklch, var(--color-base-100) 20%, transparent);
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__stat-title {
+  font-weight: 500;
+  font-size: inherit;
+  margin: 0;
+  color: var(--color-base-100);
+}
+
+/* Value pill — production: $subColor6 (#CEA462) fill, gradient gold border trick */
+[data-app][data-brand='megabonanza'] .mb-raf__stat-value {
+  background:
+    linear-gradient(var(--color-raf-stat-bg), var(--color-raf-stat-bg)) padding-box,
+    linear-gradient(45deg, oklch(from var(--color-raf-stat-bg) l c h / 0.5), transparent) border-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 23px;
+  margin-top: 8px;
+  width: 65px;
+  text-align: center;
+  color: var(--color-base-100);
+}
+
+/* "Recommend us:" heading */
+[data-app][data-brand='megabonanza'] .mb-raf__recommend-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+/* White copy box — border 3px solid #000, bg white, r10, shadow */
+[data-app][data-brand='megabonanza'] .mb-raf__copy-box {
+  background-color: var(--color-base-100);
+  border: 3px solid var(--color-base-0);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 0 var(--color-base-0);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 2px 2px;
+  margin-bottom: 15px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-raf__copy-buttons {
+  display: flex;
+  gap: 5px;
+  width: auto;
+}
+
+/* Copy/Share buttons */
+[data-app][data-brand='megabonanza'] .mb-raf__copy-btn,
+[data-app][data-brand='megabonanza'] .mb-raf__share-btn {
+  font-size: 14px;
+  line-height: 38px;
+  margin: 0;
+  min-height: auto;
+  min-width: 115px;
+  padding: 0;
+  text-transform: capitalize;
+  font-weight: 700;
+  color: var(--color-action-text);
+  background: var(--gradient-action);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Production hover: box-shadow 0 0 20px #ff008a, outline 3px #ff4f7e solid */
+[data-app][data-brand='megabonanza'] .mb-raf__copy-btn:hover,
+[data-app][data-brand='megabonanza'] .mb-raf__share-btn:hover {
+  box-shadow: 0 0 20px 0 var(--color-raf-hover-glow);
+  outline: 3px var(--color-raf-hover-outline) solid;
+}
+
+/* Link holder — URL text, no bg, black text */
+[data-app][data-brand='megabonanza'] .mb-raf__link-holder {
+  background: transparent;
+  border: none;
+  color: var(--color-base-0);
+  font-weight: 400;
+  font-size: 14px;
+  margin: 0;
+  text-align: center;
+  text-decoration: none;
+  padding: 4px 8px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Terms link — gold/orange color */
+[data-app][data-brand='megabonanza'] .mb-raf__terms-link {
+  color: var(--color-accent-secondary); /* --primary in production */
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+/* ===== MB Hero Banner — simple promo image above feature icons ===== */
+/* @see native/megabonanza/src/screens/HomeScreen/components/HomeBanners/ */
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner {
+  padding: 8px 12px 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__image {
+  width: 100%;
+  min-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+/* Carousel pagination dots — production: centered horizontal dots below banner */
+[data-app][data-brand='megabonanza'] .mb-hero-banner__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0 4px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--color-base-30); /* inactive dot */
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__dot--active {
+  background-color: var(--color-base-100); /* active dot — white */
+}
+
+/* ===== TOWN EVENT HERO SLIDE — live album promo takes the first carousel slot ===== */
+
+/* Matches sibling banner geometry (780x396 art ratio) so slide heights are equal */
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  aspect-ratio: 780 / 396;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: start;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--color-surface-base) 90%, transparent) 0%,
+    color-mix(in oklch, var(--color-surface-base) 62%, transparent) 52%,
+    color-mix(in oklch, var(--color-surface-base) 18%, transparent) 100%
+  );
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-text {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  inline-size: 68%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-live {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-album-accent, var(--color-accent-primary));
+  color: var(--color-surface-base);
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  text-shadow: 0 1px 6px color-mix(in oklch, var(--color-surface-base) 80%, transparent);
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-copy {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: color-mix(in oklch, var(--color-text-primary) 88%, transparent);
+}
+
+[data-app][data-brand='megabonanza'] .mb-hero-banner__event-ends {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-surface-base) 78%, transparent);
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* ===== BIG WIN SWIMLANE — native/megabonanza/src/theme/theme/bigWinSwimlane.ts ===== */
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-section {
+  margin-block: 20px 12px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-section__title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-section__scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-block-end: 4px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-section__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card {
+  flex: 0 0 auto;
+  inline-size: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+/* GC card — brown theme */
+[data-app][data-brand='megabonanza'] .mb-bigwin-card--gc {
+  border-color: var(--color-bigwin-gc-card-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-bigwin-gc-card-gradient-start),
+    var(--color-bigwin-gc-card-gradient-end)
+  );
+}
+
+/* SC card — yellow theme */
+[data-app][data-brand='megabonanza'] .mb-bigwin-card--sc {
+  border-color: var(--color-bigwin-sc-card-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-bigwin-sc-card-gradient-start),
+    var(--color-bigwin-sc-card-gradient-end)
+  );
+}
+
+/* Currency badge */
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__badge--gc {
+  background: var(--color-bigwin-gc-badge-bg);
+  color: var(--color-bigwin-gc-badge-title);
+  border-color: var(--color-bigwin-gc-badge-border);
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__badge--sc {
+  background: var(--color-bigwin-sc-badge-bg);
+  color: var(--color-bigwin-sc-badge-title);
+  border-color: var(--color-bigwin-sc-badge-border);
+}
+
+/* Winner info */
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__winner {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__game {
+  font-size: 0.625rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Amount */
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__amount {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__amount--gc {
+  color: var(--color-bigwin-gc-badge-bg); /* richYellow */
+}
+
+[data-app][data-brand='megabonanza'] .mb-bigwin-card__amount--sc {
+  color: var(--color-bigwin-sc-badge-bg); /* richGreen */
+}
+
+/* ===== FEATURE ICON LABELS — MB badge art is textless; the label is DOM ===== */
+
+[data-app] .home-feature-icon__label {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .home-feature-icon__label {
+  display: block;
+  position: absolute;
+  inset-block-start: -3px;
+
+  /* Stay inside the icon cell: wider overhang made long offer names from
+     adjacent rail items collide into unreadable overlap */
+  inset-inline: -2px;
+  font-size: 0.5625rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: color-mix(in oklch, var(--color-text-primary) 88%, transparent);
+  text-shadow: 0 1px 3px color-mix(in oklch, var(--color-surface-base) 85%, transparent);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== MB ASSET OVERRIDES — purple production art swapped for brand gold ===== */
+
+[data-app][data-brand='megabonanza'] .redeem-option__image--gift {
+  content: url('/assets/images/megabonanza/redeem/gift-cards-gold.webp');
+
+  /* The generated art ships on a dark plate (not transparent like the cash
+     stack) — round it so it reads as a deliberate thumbnail, not a box. */
+  border-radius: 14px;
+}
+
+[data-app][data-brand='megabonanza'] .pf-star-exchange__hero-bg {
+  background-image: url('/assets/images/megabonanza/dialogs/star-exchange-hero.webp');
+}
+
+/* MB page shell already renders the page title + back — hide the prototype's
+   internal duplicate bar (double "My Profile" + double back affordance) */
+[data-app][data-brand='megabonanza'] .new-profile-page-title {
+  display: none;
+}
+
+/* Compliance card: neon focus-green border reads off-palette on MB gold/dark */
+[data-app][data-brand='megabonanza'] .new-profile-compliance-card {
+  border-color: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 55%, transparent);
+}
+
+/* ===== TRAIL PLAN CARD — the organizing index over the meta suite ===== */
+
+[data-app][data-brand='megabonanza'] .mb-trail-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block: 10px 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 40%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 10%, var(--color-surface-card)),
+    var(--color-surface-card)
+  );
+}
+
+[data-app][data-brand='megabonanza'] .mb-trail-plan__title {
+  margin: 0 0 2px;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+/* Equal-height rows — same-type siblings share block-size */
+[data-app][data-brand='megabonanza'] .mb-trail-plan__row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  block-size: 40px;
+  padding-inline: 10px;
+  border: none;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--color-surface-base) 55%, transparent);
+  cursor: pointer;
+  text-align: start;
+}
+
+[data-app][data-brand='megabonanza'] .mb-trail-plan__horizon {
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app][data-brand='megabonanza'] .mb-trail-plan__text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: color-mix(in oklch, var(--color-text-primary) 94%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-app][data-brand='megabonanza'] .mb-trail-plan__go {
+  font-size: 1rem;
+  font-weight: 900;
+  color: color-mix(in oklch, var(--color-text-primary) 70%, transparent);
+}

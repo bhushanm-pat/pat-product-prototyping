@@ -1,0 +1,652 @@
+{
+  "categories": [
+    {
+      "code": "recently-played",
+      "title": "Recently Played",
+      "icon": "clock.svg",
+      "type": "default",
+      "style": "small",
+      "index": 18,
+      "products": [
+        {
+          "code": "oa_black_wolf_2",
+          "title": "Black Wolf 2",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top"]
+        },
+        {
+          "code": "rp_69",
+          "title": "Viking Crusade",
+          "supplierCode": "rubyplay",
+          "tags": ["top"]
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top"]
+        }
+      ]
+    },
+    {
+      "code": "recommend",
+      "title": "Top Games",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "heading",
+      "index": 0,
+      "products": [
+        {
+          "code": "rp_69",
+          "title": "Viking Crusade",
+          "supplierCode": "rubyplay",
+          "tags": ["top"]
+        },
+        {
+          "code": "rp_708",
+          "title": "Immortal Ways Lady Moon",
+          "supplierCode": "rubyplay",
+          "tags": ["top"]
+        },
+        {
+          "code": "rp_711",
+          "title": "J Mania Turkey Chef",
+          "supplierCode": "rubyplay",
+          "tags": ["top"]
+        },
+        {
+          "code": "rp_72",
+          "title": "Diamond Explosion 7s",
+          "supplierCode": "rubyplay",
+          "tags": ["top"]
+        },
+        {
+          "code": "oa_black_wolf_2",
+          "title": "Black Wolf 2",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "TOURNAMENT"]
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top"]
+        },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit More Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top"]
+        },
+        {
+          "code": "pls_royal_coins_2_hold_and_win",
+          "title": "Royal Coins 2: Hold and Win",
+          "supplierCode": "playson",
+          "tags": ["top"]
+        },
+        {
+          "code": "pls_lion_gems_hold_and_win",
+          "title": "Lion Gems: Hold and Win",
+          "supplierCode": "playson",
+          "tags": ["top"]
+        },
+        {
+          "code": "pls_pirate_chest_hold_and_win",
+          "title": "Pirate Chest: Hold and Win",
+          "supplierCode": "playson",
+          "tags": ["top"]
+        },
+        {
+          "code": "pls_diamond_fortunator_hold_and_win",
+          "title": "Diamond Fortunator: Hold and Win",
+          "supplierCode": "playson",
+          "tags": ["top"]
+        }
+      ]
+    },
+    {
+      "code": "new",
+      "title": "New Releases",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "default",
+      "index": 1,
+      "products": [
+        {
+          "code": "PenaltyDuelWithJulioCesar",
+          "title": "Penalty Duel with Julio Cesar",
+          "supplierCode": "pragmaticplay",
+          "tags": ["new"]
+        },
+        {
+          "code": "fug_trinitygoldcoins",
+          "title": "Trinity Gold Coins: Running Wins Series",
+          "supplierCode": "fugaso",
+          "tags": ["new"]
+        },
+        {
+          "code": "rlx.revolver.revolver.trophy_spins_wc_94",
+          "title": "Trophy Spins - World Cup 26",
+          "supplierCode": "revolver",
+          "tags": ["new"]
+        },
+        {
+          "code": "pls_four_pots_riches_super_wheel",
+          "title": "4 Pots Riches: Super Wheel",
+          "supplierCode": "playson",
+          "tags": ["new", "exclusive"]
+        },
+        {
+          "code": "n2_120013",
+          "title": "Piggy Billion",
+          "supplierCode": "n2",
+          "tags": ["new", "exclusive"]
+        },
+        {
+          "code": "GemhallaXtreme",
+          "title": "Gemhalla Xtreme",
+          "supplierCode": "kalamba",
+          "tags": ["new"]
+        }
+      ]
+    },
+    {
+      "code": "jackpot",
+      "title": "Mega Jackpots",
+      "icon": "star.svg",
+      "type": "jackpot",
+      "style": "small",
+      "index": 8,
+      "products": []
+    },
+    {
+      "code": "exclusive",
+      "title": "Exclusive",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 2,
+      "products": [
+        {
+          "code": "pls_4_scarab_coins",
+          "title": "4 Scarab Coins",
+          "supplierCode": "playson",
+          "tags": ["exclusive"]
+        },
+        {
+          "code": "sgm_sg_083_pap_94",
+          "title": "Paddy's Potions",
+          "supplierCode": "spinomenal",
+          "tags": ["exclusive"]
+        },
+        {
+          "code": "pls_royal_coins_2_hold_and_win",
+          "title": "Royal Coins 2",
+          "supplierCode": "playson",
+          "tags": ["exclusive", "HAW"]
+        },
+        {
+          "code": "pls_lion_gems_hold_and_win",
+          "title": "Lion Gems Hold and Win",
+          "supplierCode": "playson",
+          "tags": ["exclusive", "HAW"]
+        }
+      ]
+    },
+    {
+      "code": "paddys-picks",
+      "title": "Paddy's Picks",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "default",
+      "index": 3,
+      "products": [
+        {
+          "code": "SlotMachine_MajesticLeprechaun",
+          "title": "Majestic Leprechaun",
+          "supplierCode": "spinomenal",
+          "tags": ["new", "exclusive"]
+        },
+        {
+          "code": "1x2_9634",
+          "title": "Leprechaun Coins Rainbow Rush",
+          "supplierCode": "1x2gaming",
+          "tags": ["new", "exclusive"]
+        },
+        {
+          "code": "smill_19086",
+          "title": "Piggy Bonus Coins O'Plenty",
+          "supplierCode": "slotmill",
+          "tags": ["new", "exclusive"]
+        },
+        {
+          "code": "n2_102079",
+          "title": "Raptor Doublemax",
+          "supplierCode": "n2",
+          "tags": ["new"]
+        },
+        {
+          "code": "oa_4_fairy_flowers",
+          "title": "4 Fairy Flowers",
+          "supplierCode": "3oaksgaming",
+          "tags": ["new"]
+        },
+        {
+          "code": "BonanzaBillionXtreme",
+          "title": "Bonanza Billion Xtreme",
+          "supplierCode": "bgaming",
+          "tags": ["new"]
+        }
+      ]
+    },
+    {
+      "code": "electric-wins",
+      "title": "Electric Wins",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 4,
+      "products": [
+        {
+          "code": "rp_69",
+          "title": "Viking Crusade",
+          "supplierCode": "rubyplay",
+          "tags": ["exclusive"]
+        },
+        {
+          "code": "rp_72",
+          "title": "Diamond Explosion 7s",
+          "supplierCode": "rubyplay",
+          "tags": []
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "code": "only-on-mb",
+      "title": "Only on Mega Bonanza",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 5,
+      "products": [
+        {
+          "code": "pls_4_scarab_coins",
+          "title": "4 Scarab Coins",
+          "supplierCode": "playson",
+          "tags": ["exclusive"]
+        },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit More Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["exclusive"]
+        },
+        {
+          "code": "rp_711",
+          "title": "J Mania Turkey Chef",
+          "supplierCode": "rubyplay",
+          "tags": ["exclusive"]
+        }
+      ]
+    },
+    {
+      "code": "top-10-state",
+      "title": "Top 10 in Iowa",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 6,
+      "products": [
+        {
+          "code": "oa_black_wolf_2",
+          "title": "Black Wolf 2",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top"]
+        },
+        {
+          "code": "rp_69",
+          "title": "Viking Crusade",
+          "supplierCode": "rubyplay",
+          "tags": ["top"]
+        },
+        {
+          "code": "rp_708",
+          "title": "Immortal Ways Lady Moon",
+          "supplierCode": "rubyplay",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "code": "themes",
+      "title": "Themes",
+      "icon": "star.svg",
+      "type": "themes",
+      "style": "large",
+      "index": 7,
+      "products": []
+    },
+    {
+      "code": "providers",
+      "title": "Providers",
+      "icon": "star.svg",
+      "type": "providers",
+      "style": "small",
+      "index": 9,
+      "products": []
+    },
+    {
+      "code": "live-casino",
+      "title": "Social Live Casino",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "large",
+      "index": 9,
+      "products": [
+        {
+          "code": "blive_launch_main_ssbj_01",
+          "title": "Grand Blackjack",
+          "supplierCode": "blive",
+          "tags": ["live"]
+        },
+        {
+          "code": "blive_launch_rom_gbbj_1",
+          "title": "500x Blackjack",
+          "supplierCode": "blive",
+          "tags": ["live"]
+        },
+        {
+          "code": "blive_launch_rom_sport_crash_1",
+          "title": "Crash Live",
+          "supplierCode": "blive",
+          "tags": ["live"]
+        }
+      ]
+    },
+    {
+      "code": "hold-and-win",
+      "title": "Hold & Win",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 10,
+      "products": [
+        {
+          "code": "pls_royal_coins_2_hold_and_win",
+          "title": "Royal Coins 2",
+          "supplierCode": "playson",
+          "tags": ["HAW"]
+        },
+        {
+          "code": "pls_lion_gems_hold_and_win",
+          "title": "Lion Gems",
+          "supplierCode": "playson",
+          "tags": ["HAW"]
+        },
+        {
+          "code": "pls_pirate_chest_hold_and_win",
+          "title": "Pirate Chest",
+          "supplierCode": "playson",
+          "tags": ["HAW"]
+        },
+        {
+          "code": "pls_diamond_fortunator_hold_and_win",
+          "title": "Diamond Fortunator",
+          "supplierCode": "playson",
+          "tags": ["HAW"]
+        },
+        {
+          "code": "pls_4_scarab_coins",
+          "title": "4 Scarab Coins",
+          "supplierCode": "playson",
+          "tags": ["HAW"]
+        },
+        {
+          "code": "oa_4_fairy_flowers",
+          "title": "4 Fairy Flowers",
+          "supplierCode": "3oaksgaming",
+          "tags": ["HAW"]
+        }
+      ]
+    },
+    {
+      "code": "arcade",
+      "title": "Arcade",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "large",
+      "index": 11,
+      "products": [
+        {
+          "code": "blive_launch_rom_sport_crash_1",
+          "title": "Crash Live",
+          "supplierCode": "blive",
+          "tags": []
+        },
+        {
+          "code": "blive_launch_instant_doors_94",
+          "title": "Instant Doors",
+          "supplierCode": "blive",
+          "tags": []
+        },
+        {
+          "code": "blive_launch_instant_gravity_plinko",
+          "title": "Gravity Plinko",
+          "supplierCode": "blive",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "code": "slingo",
+      "title": "Slingo",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "default",
+      "index": 13,
+      "products": [
+        {
+          "code": "BookOfPanda",
+          "title": "Book of Panda",
+          "supplierCode": "bgaming",
+          "tags": ["megaways"]
+        },
+        {
+          "code": "SweetRushMegaways",
+          "title": "Sweet Rush Megaways",
+          "supplierCode": "bgaming",
+          "tags": ["megaways"]
+        },
+        {
+          "code": "DragonQueenMegaways",
+          "title": "Dragon Queen Megaways",
+          "supplierCode": "bgaming",
+          "tags": ["megaways"]
+        }
+      ]
+    },
+    {
+      "code": "megaways",
+      "title": "Megaways",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 12,
+      "products": [
+        {
+          "code": "BookOfCatsMegaways",
+          "title": "Book of Cats Megaways",
+          "supplierCode": "bgaming",
+          "tags": ["megaways"]
+        },
+        {
+          "code": "conquerbabylon_94",
+          "title": "Conquer Babylon",
+          "supplierCode": "spinomenal",
+          "tags": ["megaways"]
+        },
+        {
+          "code": "BonanzaBillionXtreme",
+          "title": "Bonanza Billion Xtreme",
+          "supplierCode": "bgaming",
+          "tags": ["megaways"]
+        }
+      ]
+    },
+    {
+      "code": "classic-games",
+      "title": "Classic",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 13,
+      "products": [
+        {
+          "code": "pls_fruits_and_jokers_100",
+          "title": "Fruits and Jokers",
+          "supplierCode": "playson",
+          "tags": ["classic"]
+        },
+        {
+          "code": "pls_imperial_fruits_5",
+          "title": "Imperial Fruits 5",
+          "supplierCode": "playson",
+          "tags": ["classic"]
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["classic"]
+        }
+      ]
+    },
+    {
+      "code": "play-the-feature",
+      "title": "Play the Feature",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 14,
+      "products": [
+        {
+          "code": "plt_gpas_gtfbb1_pop",
+          "title": "Gold Trio",
+          "supplierCode": "playtech",
+          "tags": ["feature"]
+        },
+        {
+          "code": "pls_four_pots_riches_super_wheel",
+          "title": "4 Pots Riches: Super Wheel",
+          "supplierCode": "playson",
+          "tags": ["feature"]
+        },
+        {
+          "code": "octo_crack-and-smash-the-piggy-bank",
+          "title": "Crack and Smash the Piggy Bank",
+          "supplierCode": "octoplay",
+          "tags": ["feature"]
+        }
+      ]
+    },
+    {
+      "code": "cascading-n-tumble",
+      "title": "Cascading & Tumble",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 15,
+      "products": [
+        {
+          "code": "octo_3-eternal-drums-rhythm-of-fortune",
+          "title": "3 Eternal Drums: Rhythm of Fortune",
+          "supplierCode": "octoplay",
+          "tags": ["cascading"]
+        },
+        {
+          "code": "fug_trinitygoldlink",
+          "title": "Trinity Gold Link",
+          "supplierCode": "fugaso",
+          "tags": ["cascading"]
+        },
+        {
+          "code": "oa_coin_volcano",
+          "title": "Coin Volcano",
+          "supplierCode": "3oaksgaming",
+          "tags": ["cascading"]
+        }
+      ]
+    },
+    {
+      "code": "unlimited-play",
+      "title": "Unlimited Play",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 16,
+      "products": [
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin Up: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["infinite"]
+        },
+        {
+          "code": "oa_coin_lamp",
+          "title": "Coin Lamp",
+          "supplierCode": "3oaksgaming",
+          "tags": ["infinite"]
+        },
+        {
+          "code": "fug_electrocoinlink",
+          "title": "Electro Coin Link",
+          "supplierCode": "fugaso",
+          "tags": ["infinite"]
+        }
+      ]
+    },
+    {
+      "code": "slots",
+      "title": "Slots",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "small",
+      "index": 17,
+      "products": [
+        {
+          "code": "BookOfCatsMegaways",
+          "title": "Book of Cats Megaways",
+          "supplierCode": "bgaming",
+          "tags": ["slots"]
+        },
+        {
+          "code": "BookOfPanda",
+          "title": "Book of Panda",
+          "supplierCode": "bgaming",
+          "tags": ["slots"]
+        },
+        {
+          "code": "pls_wolf_power_megaways",
+          "title": "Wolf Power Megaways",
+          "supplierCode": "playson",
+          "tags": ["slots"]
+        }
+      ]
+    },
+    {
+      "code": "ref-frnd",
+      "title": "Refer a Friend",
+      "icon": "gift.svg",
+      "type": "ref-frnd",
+      "style": "small",
+      "index": 14,
+      "products": []
+    }
+  ]
+}

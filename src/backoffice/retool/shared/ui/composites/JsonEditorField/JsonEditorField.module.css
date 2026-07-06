@@ -1,0 +1,335 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.mainRow {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+}
+
+.textareaColumn {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+}
+
+/**
+ * Schema column height is driven by the sibling textarea column — never by
+ * its own content. The schema card sits absolutely inside this column with
+ * `inset: 0`, so its intrinsic tall content doesn't contribute to the
+ * flex line's cross size. The row stays sized to the textarea's `rows`
+ * attribute; the card then fills whatever vertical space the column
+ * gets and scrolls internally when the schema tree is taller than that.
+ */
+.schemaColumn {
+  flex: 0 1 320px;
+  min-width: 260px;
+  position: relative;
+  border-inline-start: 1px solid var(--border);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.card[data-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-ring);
+}
+
+.card[data-focus='true']:not([data-invalid='true']) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.statusLabel[data-state='valid'] {
+  color: var(--ok-ink);
+}
+
+.statusLabel[data-state='invalid'] {
+  color: var(--danger-ink);
+}
+
+.statusLabel[data-state='empty'] {
+  color: var(--ink-3);
+}
+
+.statusDetail {
+  font-family: var(--mono);
+  color: var(--ink-3);
+}
+
+.statusError {
+  color: var(--danger-ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+.dot {
+  color: var(--ink-4);
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.textarea {
+  appearance: none;
+  border: 0;
+  outline: none;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--json-editor-font);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  padding: var(--space-md);
+  resize: vertical;
+  min-height: 160px;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  /* Flex child inside `.textareaColumn` — fill the column height so the
+   * sibling schema panel stretches to the same height via
+   * `align-items: stretch` on `.mainRow`. */
+  flex: 1 1 auto;
+}
+
+.textarea:disabled {
+  background: var(--surface-2);
+  color: var(--ink-4);
+  cursor: not-allowed;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  min-width: 0;
+}
+
+.footerLeft,
+.footerRight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.footerRight {
+  justify-content: flex-end;
+}
+
+.error {
+  font-size: var(--text-xs);
+  color: var(--danger-ink);
+  min-height: 16px;
+}
+
+.schemaCard {
+  /* Absolutely positioned inside `.schemaColumn` so its content never
+   * contributes to the flex line's cross size — the textarea is the
+   * sole source of truth for the row height. `inset: 0` pins the card
+   * to the column on all four sides; `.schemaBody` takes the remaining
+   * vertical space and scrolls when the schema tree overflows. */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.schemaHeader {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.schemaBody {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm) 0;
+  /* Take the remaining vertical space and let content scroll inside. The
+   * classic flex-column overflow combo needs both `flex: 1 1 auto` (grow
+   * to fill) and `min-height: 0` (allow shrinking below content height so
+   * overflow-y can kick in). */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.schemaEmpty {
+  padding: var(--space-lg) var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.schemaSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px dashed var(--border);
+}
+
+.schemaSection:last-child {
+  border-bottom: 0;
+}
+
+.schemaSectionTitle {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.schemaSectionDesc {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.schemaTree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.schemaTree .schemaTree {
+  padding-inline-start: var(--space-md);
+  margin-top: var(--space-xs);
+  border-inline-start: 1px dashed var(--border);
+}
+
+.schemaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schemaGroupHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.schemaGroupName {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.schemaField {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schemaFieldRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.schemaFieldName {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.schemaFieldType {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.schemaFieldDesc {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  line-height: 1.4;
+}

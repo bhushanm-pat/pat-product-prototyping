@@ -1,0 +1,29 @@
+.lockable {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.lockNote {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.copyPreview {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-1);
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+}

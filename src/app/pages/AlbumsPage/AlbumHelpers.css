@@ -1,0 +1,89 @@
+/* ═══════════════════════════════════════════════════
+   Album Helpers — Pack Indicator banner + Info modal styling
+   Migrated from inline styles; value-preserving.
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Pack Indicator — floating most-valuable-pack banner button ─── */
+
+[data-app] .pf-album-pack-indicator {
+  position: absolute;
+  z-index: 5;
+  inset-block-end: -8px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-transparent, transparent);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  rotate: 10deg;
+  transform-origin: center bottom;
+}
+
+/* Tight glow behind the pack — elliptical, hugging the pack shape */
+[data-app] .pf-album-pack-indicator__glow {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 55%;
+  translate: -50% -50%;
+  inline-size: 48px;
+  block-size: 58px;
+  border-radius: 30%;
+  background: radial-gradient(
+    ellipse,
+    var(--color-album-pack-glow-strong) 0%,
+    var(--color-album-pack-glow-soft) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+[data-app] .pf-album-pack-indicator__img {
+  position: relative;
+  inline-size: 52px;
+  block-size: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px color-mix(in oklch, var(--color-base-0) 55%, transparent))
+    drop-shadow(0 0 8px var(--color-album-pack-shadow));
+}
+
+[data-app] .pf-album-pack-indicator__count {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: -6px;
+  min-inline-size: 22px;
+  block-size: 22px;
+  border-radius: 11px;
+  background: var(--gradient-action);
+  border: 2.5px solid var(--color-surface-base);
+  color: var(--color-base-0);
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  line-height: 1;
+  rotate: -10deg;
+  box-shadow: 0 2px 6px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+/* ─── Album Info modal — numbered step bullets ─── */
+
+[data-app] .pf-album-info__step-num {
+  inline-size: 24px;
+  block-size: 24px;
+  background: var(--color-album-accent-strong, var(--color-cyan-500));
+  color: var(--color-base-0);
+}
+
+[data-app] .pf-album-info__step-text {
+  color: var(--color-text-secondary);
+}
+
+[data-app] .pf-album-info__got-it {
+  background: var(--color-album-accent-strong, var(--color-cyan-500));
+  color: var(--color-base-0);
+}

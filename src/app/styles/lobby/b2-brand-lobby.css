@@ -1,0 +1,887 @@
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) {
+  --b2-brand-header-height: 64px;
+  --b2-brand-bottom-height: 56px;
+  --b2-brand-page-pad: 14px;
+  --b2-brand-control-radius: 10px;
+  --b2-brand-logo-height: 44px;
+  --b2-brand-logo-max-width: 130px;
+  --feature-section-height: 110px;
+  --feature-icons-container-height: 90px;
+  --feature-icons-item-width: 76px;
+  --feature-icons-item-height: 90px;
+  --home-icon-width: 76px;
+  --home-icon-height: 90px;
+  --home-icon-gap: 0;
+  --home-icon-progress-width: 46px;
+  --home-icon-progress-bottom: 27px;
+  --home-icon-timer-bottom: -4px;
+  --home-icon-timer-height: 18px;
+  --home-icon-timer-min-width: 52px;
+  --home-icon-timer-padding-x: 5px;
+  --home-icon-timer-font-size: 13px;
+}
+
+[data-app][data-brand='spindoo'] {
+  --b2-brand-logo-height: 65px;
+  --b2-brand-logo-max-width: 130px;
+}
+
+[data-app][data-brand='ace'] {
+  --b2-brand-logo-height: 44px;
+  --b2-brand-logo-max-width: 107px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-page {
+  min-height: 100%;
+  background: var(--b2-brand-page-bg);
+  color: var(--color-base-100);
+  font-family: var(--font-family-brand);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .feature-swimlane {
+  justify-content: center;
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .feature-icons-scroll {
+  padding-inline: 10px;
+  scroll-padding-inline: 10px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 40);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: var(--b2-brand-header-height);
+  padding: 0 8px;
+  background: var(--b2-brand-header-bg);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header--lobby {
+  border-bottom: 0;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-app-header--lobby {
+  justify-content: center;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-app-header--lobby .b2-brand-app-header__left {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+[data-app][data-brand='ace'] .b2-brand-app-header {
+  border-bottom: 2px solid var(--color-base-0);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header__logo-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header__logo {
+  display: block;
+  width: auto;
+  max-width: var(--b2-brand-logo-max-width);
+  height: var(--b2-brand-logo-height);
+  object-fit: contain;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header__title {
+  overflow: hidden;
+  color: var(--color-base-100);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-app-header__back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--color-base-100);
+  background: color-mix(in oklch, var(--b2-brand-surface-strong) 72%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__badge,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  color: var(--b2-brand-cta-fg);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  background: var(--b2-brand-cta-bg);
+  border-radius: 999px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero {
+  padding: 12px 0 6px;
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      color-mix(in oklch, var(--b2-brand-banner-accent) 38%, transparent),
+      transparent 35%
+    ),
+    linear-gradient(180deg, var(--b2-brand-header-bg), var(--b2-brand-page-bg));
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__scroll {
+  display: grid;
+  grid-auto-columns: calc(100% - 28px);
+  grid-auto-flow: column;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 0 var(--b2-brand-page-pad);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__scroll::-webkit-scrollbar,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace'])
+  .b2-brand-category-nav__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__card {
+  position: relative;
+  display: grid;
+  min-height: 146px;
+  padding: 18px;
+  overflow: hidden;
+  color: var(--color-base-100);
+  text-decoration: none;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--b2-brand-surface-strong) 84%, transparent),
+      var(--b2-brand-surface)
+    ),
+    var(--b2-brand-surface);
+  border: 1px solid color-mix(in oklch, var(--b2-brand-banner-accent) 40%, transparent);
+  border-radius: var(--brand-radius-card);
+  scroll-snap-align: center;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__card--image {
+  display: block;
+  min-height: auto;
+  padding: 0;
+  aspect-ratio: var(--b2-brand-banner-aspect-ratio, 2 / 1);
+  background: var(--b2-brand-surface);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__card::after {
+  position: absolute;
+  right: -38px;
+  bottom: -48px;
+  width: 140px;
+  height: 140px;
+  content: '';
+  background: color-mix(in oklch, var(--b2-brand-banner-accent) 28%, transparent);
+  border-radius: 999px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__card--image::after {
+  display: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--b2-brand-cta-fg);
+  background: var(--b2-brand-cta-bg);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__eyebrow,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-section-heading__eyebrow,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card-eyebrow,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promo-detail__eyebrow {
+  color: var(--b2-brand-cta-bg);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__title {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 240px;
+  margin-top: 6px;
+  color: color-mix(in oklch, var(--color-base-100) 82%, transparent);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding-top: 8px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__dot {
+  width: 6px;
+  height: 6px;
+  background: color-mix(in oklch, var(--color-base-100) 35%, transparent);
+  border-radius: 999px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-hero__dot--active {
+  width: 18px;
+  background: var(--b2-brand-cta-bg);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-category-nav {
+  position: sticky;
+  top: var(--b2-brand-header-height);
+  z-index: 30;
+  padding: 8px 0;
+  background: color-mix(in oklch, var(--b2-brand-page-bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-category-nav__scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 var(--b2-brand-page-pad);
+  scrollbar-width: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-category-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  color: var(--color-base-100);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  background: var(--b2-brand-surface);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-category-pill--active {
+  color: var(--b2-brand-cta-fg);
+  background: var(--b2-brand-cta-bg);
+  border-color: var(--b2-brand-cta-bg);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-lobby__content,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-page-layout__content {
+  padding-bottom: calc(var(--b2-brand-bottom-height) + 18px);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--b2-brand-bottom-height);
+  padding: 6px 10px;
+  background: var(--b2-brand-header-bg);
+  border-top: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__cash-shop {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  max-width: 210px;
+  min-height: 44px;
+  padding: 4px 5px 4px 7px;
+  background: var(--b2-brand-surface);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__wallet {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__balance,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--color-base-100);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__coin,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__coin {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__nav-btn,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__cta,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__icon-btn,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__coins-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+  color: var(--color-base-100);
+  background: color-mix(in oklch, var(--b2-brand-surface) 82%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__nav-btn {
+  width: 40px;
+  padding: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__icon-img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar__nav-btn--menu {
+  color: var(--spindoo-primary-cta-bg);
+  border-color: color-mix(in oklch, var(--spindoo-primary-cta-bg) 44%, transparent);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar__nav-btn--menu:is(:hover, :focus-visible) {
+  background: color-mix(in oklch, var(--spindoo-primary-cta-bg) 16%, var(--b2-brand-surface));
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar__nav-btn--menu .b2-brand-bottom-bar__icon-img {
+  display: none;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar__nav-btn--menu::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: block;
+  inline-size: 24px;
+  block-size: 3px;
+  content: '';
+  background: currentColor;
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 -7px 0 currentColor,
+    0 7px 0 currentColor;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__nav-btn--active,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__cta,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__coins-btn {
+  color: var(--b2-brand-cta-fg);
+  background: var(--b2-brand-cta-bg);
+  border-color: var(--b2-brand-cta-bg);
+  border-width: var(--b2-brand-cta-border-width, 1px);
+  font-weight: var(--b2-brand-cta-weight, 900);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar__nav-btn--menu.b2-brand-bottom-bar__nav-btn--active {
+  color: var(--spindoo-primary-cta-fg);
+  background: var(--spindoo-primary-cta-bg);
+  border-color: var(--spindoo-primary-cta-bg);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-bottom-bar__cta {
+  min-width: 78px;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 8px;
+  background: var(--b2-brand-header-bg);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__logo-link {
+  display: flex;
+  align-items: center;
+  flex: 0 1 64px;
+  min-width: 44px;
+  overflow: hidden;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__logo {
+  width: auto;
+  max-width: 64px;
+  height: 30px;
+  object-fit: contain;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__feature-icons {
+  display: flex;
+  flex: 1 1 66px;
+  gap: 4px;
+  min-width: 58px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace'])
+  .b2-brand-game-header__feature-icons::-webkit-scrollbar {
+  display: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__icon-btn {
+  width: 28px;
+  min-width: 28px;
+  height: 30px;
+  padding: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-game-header__coins-btn {
+  min-width: 64px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 10px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .game-tile__image-container {
+  aspect-ratio: var(--b2-brand-tile-aspect-ratio);
+  background: var(--b2-brand-surface);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  border-radius: var(--brand-radius-card);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .game-tile__image {
+  border-radius: calc(var(--brand-radius-card) - 2px);
+}
+
+[data-app][data-brand='spindoo'] .game-row__title,
+[data-app][data-brand='spindoo'] .games-category-page__empty-title,
+[data-app][data-brand='ace'] .game-row__title,
+[data-app][data-brand='ace'] .games-category-page__empty-title {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='spindoo'] .game-row__link,
+[data-app][data-brand='ace'] .game-row__link {
+  color: var(--b2-brand-cta-bg);
+  border-color: var(--b2-brand-cta-bg);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar {
+  background: var(--color-base-30);
+  border-top: 2px solid var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-bottom-bar__cash-shop {
+  background: transparent;
+  border: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overscroll-behavior: contain;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear var(--duration-normal, 180ms);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer--open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: color-mix(in oklch, var(--color-base-0) 55%, transparent);
+  border: 0;
+  overscroll-behavior: contain;
+  transition: opacity var(--duration-normal, 180ms) var(--ease-standard, ease);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace'])
+  .b2-brand-drawer--open
+  .b2-brand-drawer__backdrop {
+  opacity: 1;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(320px, 86vw);
+  height: 100%;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--b2-brand-header-bg);
+  border-left: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+  transform: translateX(calc(100% + 2px));
+  transition: transform var(--duration-normal, 180ms) var(--ease-standard, ease);
+  touch-action: pan-y;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__panel {
+  scrollbar-color: var(--spindoo-primary-cta-bg) var(--color-base-30);
+  scrollbar-width: thin;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__panel::-webkit-scrollbar {
+  inline-size: 8px;
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__panel::-webkit-scrollbar-track {
+  background: var(--color-base-30);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__panel::-webkit-scrollbar-thumb {
+  background: var(--spindoo-primary-cta-bg);
+  border: 2px solid var(--color-base-30);
+  border-radius: var(--radius-full);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer--open .b2-brand-drawer__panel {
+  transform: translateX(0);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__header,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__wallet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__logo {
+  width: auto;
+  max-width: 128px;
+  height: 42px;
+  object-fit: contain;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__close {
+  color: var(--color-base-100);
+  background: var(--b2-brand-surface);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__close {
+  color: var(--spindoo-primary-cta-fg);
+  background: var(--spindoo-primary-cta-bg);
+  border: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__wallet {
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--b2-brand-surface);
+  border-radius: var(--brand-radius-card);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__section {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__section-title {
+  margin: 0;
+  color: color-mix(in oklch, var(--color-base-100) 70%, transparent);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 10px;
+  color: var(--color-base-100);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  background: var(--b2-brand-surface);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__link-icon {
+  color: var(--b2-brand-cta-bg);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__link:is(:hover, :focus-visible) {
+  color: var(--spindoo-primary-cta-fg);
+  background: var(--spindoo-primary-cta-bg);
+  border-color: var(--spindoo-primary-cta-bg);
+}
+
+[data-app][data-brand='spindoo'] .b2-brand-drawer__link:is(:hover, :focus-visible) .b2-brand-drawer__link-icon {
+  color: var(--spindoo-primary-cta-fg);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-drawer__support {
+  margin: 14px 2px 0;
+  color: color-mix(in oklch, var(--color-base-100) 68%, transparent);
+  font-size: 12px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-section-heading {
+  padding: 12px 0 8px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-section-heading__title,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promo-detail__title {
+  margin: 0;
+  color: var(--color-base-100);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-page {
+  display: grid;
+  gap: 14px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__section-title {
+  margin: 0 0 10px;
+  color: var(--color-base-100);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__grid {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promo-detail,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  padding: 14px;
+  color: var(--color-base-100);
+  text-align: left;
+  background: var(--b2-brand-surface);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  border-radius: var(--brand-radius-card);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card {
+  height: auto;
+  min-height: 0;
+  align-items: start;
+  justify-items: start;
+  line-height: 1.2;
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card > * {
+  pointer-events: none;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card-title,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel__title {
+  color: var(--color-base-100);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card-image,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promo-detail__image {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: var(--b2-brand-banner-aspect-ratio, 2 / 1);
+  object-fit: cover;
+  border-radius: calc(var(--brand-radius-card) - 2px);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promotions-page__card-copy,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promo-detail__copy,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel__description {
+  margin: 0;
+  color: color-mix(in oklch, var(--color-base-100) 76%, transparent);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-promo-detail__cta {
+  justify-self: start;
+  margin-top: 8px;
+  color: var(--b2-brand-cta-fg);
+  background: var(--b2-brand-cta-bg);
+  border-radius: var(--b2-brand-control-radius);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel__rows {
+  display: grid;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel__label {
+  color: color-mix(in oklch, var(--color-base-100) 68%, transparent);
+}
+
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-panel__value,
+:where([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-page__pill {
+  color: var(--b2-brand-cta-bg);
+  font-weight: 900;
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer {
+  margin-top: 16px;
+  padding-bottom: calc(var(--b2-brand-bottom-height) + 18px);
+  color: var(--color-text-primary);
+  background: var(--b2-brand-page-bg);
+  border-top: 1px solid var(--color-border-default);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__container {
+  background: transparent;
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__links-header,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__follow-us-header,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__support-header {
+  color: var(--color-text-primary);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__copyright,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__legal-text,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__notice-text,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__phone-title,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__phone-link,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__phone-divider {
+  color: var(--color-text-secondary);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__link-pill {
+  border-color: var(--color-border-default);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__link-pill-text {
+  color: var(--color-text-primary);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__legal-link,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__support-link {
+  color: var(--b2-brand-cta-bg);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .pf-footer__support {
+  padding: 14px 12px;
+  background: var(--b2-brand-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--brand-radius-card);
+}

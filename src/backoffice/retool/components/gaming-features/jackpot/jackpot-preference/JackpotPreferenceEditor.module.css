@@ -1,0 +1,125 @@
+.tabPanelStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.fieldGrid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md) var(--space-lg);
+  align-items: start;
+  min-width: 0;
+}
+
+.fieldCluster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+  border-top: 1px dashed var(--border);
+  padding-top: var(--space-lg);
+  min-width: 0;
+}
+
+.tiersSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.tiersToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.tableScroll {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.tiersTable {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tiersTable th {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tiersTable td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  vertical-align: middle;
+}
+
+.tiersTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tiersTable tfoot td {
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.monoCell,
+.numericCell {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.numericCell {
+  text-align: right;
+}
+
+.editableNumericCell {
+  min-width: calc(var(--space-2xl) * 4);
+}
+
+.editableNumericCell input {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.statusCell,
+.actionCell {
+  white-space: nowrap;
+}
+
+.actionCell {
+  text-align: right;
+}
+
+.summaryCell {
+  color: var(--ink);
+}
+
+.emptyCell {
+  padding: var(--space-xl);
+  text-align: center;
+}

@@ -1,0 +1,194 @@
+[data-app] .favorite-hotlist {
+  display: grid;
+  gap: 12px;
+  margin: 12px 14px 4px;
+  padding: 13px;
+  color: var(--color-text-primary);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--color-accent-primary) 18%, transparent),
+      color-mix(in oklch, var(--color-surface-card) 94%, transparent)
+    ),
+    var(--color-surface-card);
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 28%, transparent);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+[data-app] .favorite-hotlist__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-app] .favorite-hotlist__copy {
+  min-width: 0;
+}
+
+[data-app] .favorite-hotlist__eyebrow,
+[data-app] .favorite-hotlist__title,
+[data-app] .favorite-hotlist__text {
+  margin: 0;
+}
+
+[data-app] .favorite-hotlist__eyebrow {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+[data-app] .favorite-hotlist__title {
+  color: var(--color-text-primary);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+[data-app] .favorite-hotlist__text {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+[data-app] .favorite-hotlist__view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  height: 30px;
+  padding: 0 10px;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  background: color-mix(in oklch, var(--color-surface-elevated) 86%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-border-subtle) 72%, transparent);
+  border-radius: 999px;
+}
+
+[data-app] .favorite-hotlist__body {
+  display: grid;
+  grid-template-columns: minmax(104px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-app] .favorite-hotlist__stack {
+  position: relative;
+  display: block;
+  min-width: 104px;
+  height: 82px;
+}
+
+[data-app] .favorite-hotlist__thumb {
+  position: absolute;
+  top: 0;
+  width: 62px;
+  height: 82px;
+  object-fit: cover;
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 32%, var(--color-border-subtle));
+  border-radius: 7px;
+  box-shadow: var(--shadow-card);
+}
+
+[data-app] .favorite-hotlist__thumb:nth-child(1) {
+  left: 0;
+  z-index: 3;
+}
+
+[data-app] .favorite-hotlist__thumb:nth-child(2) {
+  left: 32px;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+[data-app] .favorite-hotlist__thumb:nth-child(3) {
+  left: 64px;
+  z-index: 1;
+  opacity: 0.78;
+}
+
+[data-app] .favorite-hotlist__actions {
+  display: grid;
+  min-width: 116px;
+  gap: 8px;
+}
+
+[data-app] .favorite-hotlist__play,
+[data-app] .favorite-hotlist__fuel {
+  width: 100%;
+  min-width: 116px;
+  height: 34px;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+[data-app] .favorite-hotlist__fuel {
+  color: var(--color-text-primary);
+  background: color-mix(in oklch, var(--color-surface-elevated) 90%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-border-subtle) 76%, transparent);
+}
+
+@media (max-width: 360px) {
+  [data-app] .favorite-hotlist {
+    margin-inline: 10px;
+    padding: 11px;
+  }
+
+  [data-app] .favorite-hotlist__body {
+    grid-template-columns: 96px minmax(104px, auto);
+  }
+
+  [data-app] .favorite-hotlist__stack {
+    min-width: 96px;
+  }
+
+  [data-app] .favorite-hotlist__thumb {
+    width: 56px;
+    height: 76px;
+  }
+
+  [data-app] .favorite-hotlist__thumb:nth-child(2) {
+    left: 28px;
+  }
+
+  [data-app] .favorite-hotlist__thumb:nth-child(3) {
+    left: 56px;
+  }
+}
+
+[data-app][data-brand='jackpota'] .favorite-hotlist__play,
+[data-app][data-brand='jackpota'] .favorite-hotlist__fuel {
+  gap: 0;
+  color: var(--color-base-0);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .favorite-hotlist__fuel {
+  color: var(--color-accent-primary);
+  background: transparent;
+  border: 1px solid var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .favorite-hotlist__play > span,
+[data-app][data-brand='jackpota'] .favorite-hotlist__fuel > span {
+  overflow: visible;
+  line-height: 1.15;
+  text-overflow: clip;
+  white-space: normal;
+}

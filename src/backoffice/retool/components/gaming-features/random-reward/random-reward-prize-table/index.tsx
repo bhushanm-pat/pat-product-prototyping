@@ -1,0 +1,1 @@
+export { PrizeTableEditor } from './PrizeTableEditor'

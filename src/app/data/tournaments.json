@@ -1,0 +1,90 @@
+{
+  "tournaments": [
+    {
+      "code": "24-hour-power-play",
+      "title": "24-Hour Power Play",
+      "icon": "/assets/images/tournaments/tile-header1.webp",
+      "startDate": "2025-01-01T00:00:00Z",
+      "endDate": "DYNAMIC_21_HOURS",
+      "status": "RUNNING",
+      "joined": false,
+      "totalJoins": 822,
+      "currentPlace": null,
+      "currentScore": 0,
+      "config": {
+        "minBetAmount": 0.2,
+        "maxAmountOfRounds": null,
+        "currency": "SC"
+      },
+      "prizes": [
+        { "startPosition": 1, "endPosition": 1, "scAmount": 2000, "gcAmount": 0 },
+        { "startPosition": 2, "endPosition": 2, "scAmount": 1000, "gcAmount": 0 },
+        { "startPosition": 3, "endPosition": 3, "scAmount": 500, "gcAmount": 0 },
+        { "startPosition": 4, "endPosition": 10, "scAmount": 250, "gcAmount": 0 }
+      ],
+      "prizePool": { "sc": 6000, "gc": 0, "freeSpins": 0 },
+      "eligibleGameCodes": ["fruit-frenzy"]
+    },
+    {
+      "code": "new-year-multiplier-rush",
+      "title": "New Year Multiplier Rush",
+      "icon": "/assets/images/tournaments/tile-header2.webp",
+      "startDate": "2025-01-03T00:00:00Z",
+      "endDate": "DYNAMIC_22_HOURS",
+      "status": "RUNNING",
+      "joined": true,
+      "totalJoins": 1176,
+      "currentPlace": 15,
+      "currentScore": 2450,
+      "config": {
+        "minBetAmount": 0.1,
+        "maxAmountOfRounds": null,
+        "currency": "SC"
+      },
+      "prizes": [
+        { "startPosition": 1, "endPosition": 1, "scAmount": 3000, "gcAmount": 5000 },
+        { "startPosition": 2, "endPosition": 5, "scAmount": 1500, "gcAmount": 2500 },
+        { "startPosition": 6, "endPosition": 20, "scAmount": 500, "gcAmount": 500 }
+      ],
+      "prizePool": { "sc": 10000, "gc": 25000, "freeSpins": 50 },
+      "eligibleGameCodes": ["fruit-frenzy"]
+    },
+    {
+      "code": "mega-spin-madness",
+      "title": "Mega Spin Madness",
+      "icon": "/assets/images/tournaments/tile-header3.webp",
+      "startDate": "2025-01-05T00:00:00Z",
+      "endDate": "DYNAMIC_18_HOURS",
+      "status": "RUNNING",
+      "joined": false,
+      "totalJoins": 892,
+      "currentPlace": null,
+      "currentScore": 0,
+      "config": {
+        "minBetAmount": 0.5,
+        "maxAmountOfRounds": 50,
+        "currency": "SC"
+      },
+      "prizes": [
+        { "startPosition": 1, "endPosition": 1, "scAmount": 750, "gcAmount": 2500 },
+        { "startPosition": 2, "endPosition": 3, "scAmount": 400, "gcAmount": 1000 },
+        { "startPosition": 4, "endPosition": 10, "scAmount": 150, "gcAmount": 500 },
+        { "startPosition": 11, "endPosition": 25, "scAmount": 75, "gcAmount": 250 }
+      ],
+      "prizePool": { "sc": 3500, "gc": 15000, "freeSpins": 100 },
+      "eligibleGameCodes": ["fruit-frenzy"]
+    }
+  ],
+  "leaderboard": [
+    { "rank": 1, "displayName": "SlotKing99", "score": 15420, "isYou": false },
+    { "rank": 2, "displayName": "LuckySpinner", "score": 12350, "isYou": false },
+    { "rank": 3, "displayName": "JackpotJenny", "score": 9870, "isYou": false },
+    { "rank": 4, "displayName": "CasinoMaster", "score": 8100, "isYou": false },
+    { "rank": 5, "displayName": "SpinToWin", "score": 7500, "isYou": false },
+    { "rank": 6, "displayName": "GoldenReels", "score": 6800, "isYou": false },
+    { "rank": 7, "displayName": "FortuneHunter", "score": 5950, "isYou": false },
+    { "rank": 8, "displayName": "DiamondDave", "score": 5200, "isYou": false },
+    { "rank": 9, "displayName": "WinningStreak", "score": 4750, "isYou": false },
+    { "rank": 10, "displayName": "BigBetBob", "score": 4200, "isYou": false }
+  ]
+}

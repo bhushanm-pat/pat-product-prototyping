@@ -1,0 +1,17 @@
+/**
+ * DIALOG BASE STYLES
+ * Common styles shared across all dialog components
+ */
+
+/* ============================================
+   DIALOG BASE STYLES
+   ============================================ */
+
+[data-app] dialog {
+  border: none;
+  background: transparent;
+}
+
+[data-app] dialog::backdrop {
+  background: var(--color-dialog-backdrop, color-mix(in oklch, var(--color-base-0) 85%, transparent));
+}

@@ -1,0 +1,209 @@
+/**
+ * CHAIN OFFER DIALOG STYLES
+ * Styles specific to the Chain Offer Dialog component
+ */
+
+/* ============================================
+   CHAIN OFFER DIALOG COMPONENTS
+   ============================================ */
+
+[data-app] .chain-offer-dialog {
+  margin: auto;
+  max-inline-size: var(--container-md);
+  padding: var(--spacing-md);
+  inline-size: 100%;
+  border: none;
+  background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100vh - 40px);
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+[data-app] .chain-offer-dialog__content {
+  --scrollbar-color: var(--color-base-25);
+  --scrollbar-track: var(--color-base-0);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  overflow-y: auto;
+  overflow-x: visible;
+  overscroll-behavior: contain;
+  inline-size: 100%;
+  flex: 1;
+  padding-block-end: 6px;
+  margin-block-end: 10px;
+
+  @supports (scrollbar-color: auto) {
+    scrollbar-color: var(--scrollbar-color) var(--scrollbar-track);
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    &::-webkit-scrollbar {
+      background: var(--scrollbar-track);
+      inline-size: 12px;
+      border-radius: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--gradient-scrollbar);
+      border-radius: 6px;
+      border: 2px solid var(--scrollbar-track);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--color-base-25) 0%, var(--color-base-20) 100%);
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+      background: linear-gradient(180deg, var(--color-base-30) 0%, var(--color-base-25) 100%);
+    }
+
+    &::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+      border-radius: 6px;
+    }
+  }
+}
+
+[data-app] .chain-offer-dialog__footer {
+  text-align: center;
+  margin-block-start: 0;
+}
+
+[data-app] .chain-offer-dialog__terms-link {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-normal);
+  text-decoration: none;
+}
+
+/* Chain Offer Map Item */
+[data-app] .chain-offer-map-item-wrapper {
+  order: var(--offer-step-order);
+  border-radius: var(--radius-md);
+  inline-size: 100%;
+  aspect-ratio: 450 / 158;
+  overflow: visible;
+  box-shadow: 0 4px 4px 0 color-mix(in oklch, var(--color-base-0) 25%, transparent);
+  flex: 0 0 auto;
+  position: relative;
+}
+
+[data-app] .chain-offer-map-item {
+  background-image: var(--offer-step-background-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--radius-md);
+}
+
+[data-app] .chain-offer-map-item--claimed {
+  filter: brightness(60%);
+  pointer-events: none;
+}
+
+[data-app] .chain-offer-map-item__offers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-block-size: 61%;
+}
+
+[data-app] .chain-offer-map-item__button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 39%;
+}
+
+@container card (max-width: 25.875rem) {
+  [data-app] .chain-offer-map-item__button-container {
+    min-block-size: 43%;
+  }
+}
+
+[data-app] .chain-offer-map-item__divider {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+  inline-size: 100%;
+  inset-block-end: -1.6rem;
+  z-index: 10;
+}
+
+[data-app] .chain-offer-map-item__divider-image {
+  object-fit: contain;
+  max-inline-size: 60px;
+  max-block-size: 40px;
+  block-size: auto;
+  inline-size: auto;
+}
+
+/* Chain Offer Rewards */
+[data-app] .chain-offer-rewards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+
+[data-app] .chain-offer-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+[data-app] .chain-offer-reward__icon {
+  display: block;
+  inline-size: auto;
+  max-block-size: 30px;
+}
+
+[data-app] .chain-offer-reward__icon-fallback {
+  font-size: 32px;
+  inline-size: 48px;
+  block-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .chain-offer-reward__amount {
+  color: var(--color-base-100);
+  text-align: center;
+  text-shadow: var(--shadow-text-soft);
+  font-weight: var(--font-bold);
+  line-height: 1;
+  font-size: var(--text-sm);
+}
+
+[data-app] .chain-offer-reward--gc .chain-offer-reward__amount {
+  color: var(--color-gold);
+  text-shadow: var(--shadow-text);
+}
+
+[data-app] .chain-offer-reward--sc .chain-offer-reward__amount {
+  color: var(--color-green-400);
+}
+
+[data-app] .chain-offer-reward--fs .chain-offer-reward__amount,
+[data-app] .chain-offer-reward--xp .chain-offer-reward__amount {
+  color: var(--color-base-95);
+}

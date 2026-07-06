@@ -1,0 +1,5 @@
+export { LuckyDropLab } from '@/demo-ui/components/sections/prototype-lab/LuckyDropLab'
+export { PlayPaceLab } from '@/demo-ui/components/sections/prototype-lab/PlayPaceLab'
+export { ProfileShowcaseLab } from '@/demo-ui/components/sections/prototype-lab/ProfileShowcaseLab'
+export { ReentryLab } from '@/demo-ui/components/sections/prototype-lab/ReentryLab'
+export { ReturnTicketLab } from '@/demo-ui/components/sections/prototype-lab/ReturnTicketLab'

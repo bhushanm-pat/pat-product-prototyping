@@ -1,0 +1,452 @@
+/**
+ * Figma Wheel Lights Animation Styles
+ * 
+ * Carnival-style alternating bulb animations.
+ * Uses CSS custom properties for dynamic colors.
+ */
+
+/* Lights Circle Container */
+.lightsCircle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 6;
+  contain: layout style paint;
+}
+
+.lightsContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bulb Wrapper */
+.bulbWrapper {
+  position: absolute;
+  will-change: transform;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+}
+
+/* Glow Effects */
+.glowOuter {
+  position: absolute;
+  width: calc(20px * var(--bulb-scale, 1));
+  height: calc(20px * var(--bulb-scale, 1));
+  background: radial-gradient(
+    circle,
+    var(--bulb-on-glow50, color-mix(in oklch, var(--color-accent-primary) 50%, transparent)) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.glowInner {
+  position: absolute;
+  width: calc(14px * var(--bulb-scale, 1));
+  height: calc(14px * var(--bulb-scale, 1));
+  background: radial-gradient(
+    circle,
+    var(--bulb-on-glow70, color-mix(in oklch, var(--color-accent-primary) 70%, transparent)) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Bulb */
+.bulb {
+  position: absolute;
+  width: calc(12px * var(--bulb-scale, 1));
+  height: calc(12px * var(--bulb-scale, 1));
+  background-color: var(--bulb-off, var(--color-base-30));
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 15%, transparent);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  will-change: transform, background-color, box-shadow;
+}
+
+/* Filament inside bulb */
+.filament {
+  position: absolute;
+  width: calc(3px * var(--bulb-scale, 1));
+  height: calc(3px * var(--bulb-scale, 1));
+  background: color-mix(in oklch, var(--color-base-100) 90%, transparent);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Glass shine effect */
+.glassShine {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, color-mix(in oklch, var(--color-base-100) 35%, transparent) 0%, transparent 50%);
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* ========================================
+   CARNIVAL ANIMATIONS - IDLE STATE
+   ======================================== */
+
+/* Even bulbs - Animation keyframes */
+@keyframes carnivalBulbEven {
+  0%,
+  42% {
+    background: radial-gradient(circle at 40% 40%, var(--bulb-on), color-mix(in srgb, var(--bulb-on) 85%, transparent));
+    box-shadow:
+      0 0 4px var(--bulb-on-glow70),
+      0 0 6px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.12) rotate(1.5deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 35%, transparent);
+  }
+  43% {
+    background: color-mix(in srgb, var(--bulb-on) 70%, var(--bulb-off));
+    box-shadow: 0 0 2px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.06) rotate(0.75deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 22%, transparent);
+  }
+  44%,
+  92% {
+    background: var(--bulb-off);
+    box-shadow: none;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    border-color: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  }
+  93% {
+    background: color-mix(in srgb, var(--bulb-on) 70%, var(--bulb-off));
+    box-shadow: 0 0 2px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.06) rotate(0.75deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 22%, transparent);
+  }
+  94%,
+  100% {
+    background: radial-gradient(circle at 40% 40%, var(--bulb-on), color-mix(in srgb, var(--bulb-on) 85%, transparent));
+    box-shadow:
+      0 0 4px var(--bulb-on-glow70),
+      0 0 6px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.12) rotate(1.5deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 35%, transparent);
+  }
+}
+
+@keyframes carnivalFilamentEven {
+  0%,
+  42% {
+    opacity: 0.85;
+  }
+  43% {
+    opacity: 0.4;
+  }
+  44%,
+  92% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 0.4;
+  }
+  94%,
+  100% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes carnivalGlowEven {
+  0%,
+  42% {
+    opacity: 0.65;
+  }
+  43% {
+    opacity: 0.3;
+  }
+  44%,
+  92% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 0.3;
+  }
+  94%,
+  100% {
+    opacity: 0.65;
+  }
+}
+
+/* Odd bulbs - Animation keyframes (opposite phase) */
+@keyframes carnivalBulbOdd {
+  0%,
+  42% {
+    background: var(--bulb-off);
+    box-shadow: none;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    border-color: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  }
+  43% {
+    background: color-mix(in srgb, var(--bulb-on) 70%, var(--bulb-off));
+    box-shadow: 0 0 2px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.06) rotate(0.75deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 22%, transparent);
+  }
+  44%,
+  92% {
+    background: radial-gradient(circle at 40% 40%, var(--bulb-on), color-mix(in srgb, var(--bulb-on) 85%, transparent));
+    box-shadow:
+      0 0 4px var(--bulb-on-glow70),
+      0 0 6px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.12) rotate(1.5deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 35%, transparent);
+  }
+  93% {
+    background: color-mix(in srgb, var(--bulb-on) 70%, var(--bulb-off));
+    box-shadow: 0 0 2px var(--bulb-on-glow50);
+    transform: translate(-50%, -50%) scale(1.06) rotate(0.75deg);
+    border-color: color-mix(in oklch, var(--color-base-100) 22%, transparent);
+  }
+  94%,
+  100% {
+    background: var(--bulb-off);
+    box-shadow: none;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    border-color: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  }
+}
+
+@keyframes carnivalFilamentOdd {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  43% {
+    opacity: 0.4;
+  }
+  44%,
+  92% {
+    opacity: 0.85;
+  }
+  93% {
+    opacity: 0.4;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes carnivalGlowOdd {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  43% {
+    opacity: 0.3;
+  }
+  44%,
+  92% {
+    opacity: 0.65;
+  }
+  93% {
+    opacity: 0.3;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Apply animations to even bulbs */
+.bulbWrapper.even .bulb {
+  animation: carnivalBulbEven 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bulbWrapper.even .filament {
+  animation: carnivalFilamentEven 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bulbWrapper.even .glowOuter,
+.bulbWrapper.even .glowInner {
+  animation: carnivalGlowEven 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Apply animations to odd bulbs */
+.bulbWrapper.odd .bulb {
+  animation: carnivalBulbOdd 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bulbWrapper.odd .filament {
+  animation: carnivalFilamentOdd 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bulbWrapper.odd .glowOuter,
+.bulbWrapper.odd .glowInner {
+  animation: carnivalGlowOdd 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ========================================
+   SPINNING ANIMATION: Sequential Chase
+   ======================================== */
+
+@keyframes sequentialChaseBulb {
+  0%,
+  92% {
+    background-color: var(--bulb-off);
+    box-shadow: 0 0 2px var(--bulb-off-glow30);
+  }
+  1% {
+    background-color: color-mix(in srgb, var(--bulb-off) 90%, var(--bulb-on) 10%);
+    box-shadow: 0 0 2px var(--bulb-off-glow35);
+  }
+  2% {
+    background-color: color-mix(in srgb, var(--bulb-off) 70%, var(--bulb-on) 30%);
+    box-shadow: 0 0 3px var(--bulb-on-glow30);
+  }
+  3% {
+    background-color: color-mix(in srgb, var(--bulb-off) 60%, var(--bulb-on) 40%);
+    box-shadow:
+      0 0 5px var(--bulb-on-glow50),
+      0 0 8px var(--bulb-on-glow35);
+  }
+  4% {
+    background-color: color-mix(in srgb, var(--bulb-off) 30%, var(--bulb-on) 70%);
+    box-shadow:
+      0 0 7px var(--bulb-on-glow70),
+      0 0 11px var(--bulb-on-glow50);
+  }
+  5% {
+    background-color: var(--bulb-on);
+    box-shadow:
+      0 0 10px color-mix(in srgb, var(--bulb-on) 90%, transparent),
+      0 0 15px var(--bulb-on-glow70);
+  }
+  10% {
+    background-color: var(--bulb-on);
+    box-shadow:
+      0 0 10px color-mix(in srgb, var(--bulb-on) 90%, transparent),
+      0 0 15px var(--bulb-on-glow70);
+  }
+  11% {
+    background-color: color-mix(in srgb, var(--bulb-on) 95%, var(--bulb-off) 5%);
+    box-shadow:
+      0 0 8px var(--bulb-on-glow80),
+      0 0 13px var(--bulb-on-glow60);
+  }
+  12% {
+    background-color: color-mix(in srgb, var(--bulb-on) 70%, var(--bulb-off) 30%);
+    box-shadow:
+      0 0 6px color-mix(in srgb, var(--bulb-on) 65%, transparent),
+      0 0 10px var(--bulb-on-glow45);
+  }
+  13% {
+    background-color: color-mix(in srgb, var(--bulb-on) 40%, var(--bulb-off) 60%);
+    box-shadow: 0 0 4px var(--bulb-on-glow50);
+  }
+  14% {
+    background-color: color-mix(in srgb, var(--bulb-off) 70%, var(--bulb-on) 30%);
+    box-shadow: 0 0 3px var(--bulb-on-glow30);
+  }
+  15% {
+    background-color: color-mix(in srgb, var(--bulb-off) 90%, var(--bulb-on) 10%);
+    box-shadow: 0 0 2px var(--bulb-off-glow35);
+  }
+  16%,
+  100% {
+    background-color: var(--bulb-off);
+    box-shadow: 0 0 2px var(--bulb-off-glow30);
+  }
+}
+
+@keyframes sequentialChaseGlow {
+  0%,
+  92% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 0.1;
+  }
+  2% {
+    opacity: 0.25;
+  }
+  3% {
+    opacity: 0.45;
+  }
+  4% {
+    opacity: 0.7;
+  }
+  5% {
+    opacity: 0.9;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  11% {
+    opacity: 0.75;
+  }
+  12% {
+    opacity: 0.6;
+  }
+  13% {
+    opacity: 0.4;
+  }
+  14% {
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 0.08;
+  }
+  16%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Apply spinning animations when .spinning class is present */
+.bulbWrapper.spinning .bulb {
+  animation: sequentialChaseBulb 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--bulb-index, 0) * 0.0525s);
+}
+
+.bulbWrapper.spinning .glowOuter,
+.bulbWrapper.spinning .glowInner {
+  animation: sequentialChaseGlow 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--bulb-index, 0) * 0.0525s);
+}
+
+/* Disable idle animation when spinning */
+.bulbWrapper.spinning.even .bulb,
+.bulbWrapper.spinning.odd .bulb {
+  animation-name: sequentialChaseBulb;
+}
+.bulbWrapper.spinning.even .filament,
+.bulbWrapper.spinning.odd .filament {
+  animation: none;
+  opacity: 0;
+}
+.bulbWrapper.spinning.even .glowOuter,
+.bulbWrapper.spinning.odd .glowOuter,
+.bulbWrapper.spinning.even .glowInner,
+.bulbWrapper.spinning.odd .glowInner {
+  animation-name: sequentialChaseGlow;
+}

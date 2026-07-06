@@ -1,0 +1,26 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.helper {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.counter {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.counterWarn {
+  color: var(--warn-ink);
+  font-weight: 500;
+}

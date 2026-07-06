@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "handle": "@staceyslots",
+      "displayName": "Stacey's High Limit Slots",
+      "creatorCode": "3672e200-7c24-4825-b632-628ea5731e18",
+      "avatarImageUrl": "/assets/images/creators/staceyslots.jpg",
+      "startAt": null,
+      "live": true
+    },
+    {
+      "handle": "@jpb",
+      "displayName": "Jackpot Beauties",
+      "creatorCode": "3bbedec4-f704-41eb-88e1-7fb8a50d61f7",
+      "avatarImageUrl": "/assets/images/creators/jpb.jpg",
+      "startAt": null,
+      "live": true
+    },
+    {
+      "handle": "@casinofanatic78",
+      "displayName": "Casino Fanatic Andy",
+      "creatorCode": "de4fdca8-5a6c-423f-add4-a40fb680438a",
+      "avatarImageUrl": "/assets/images/creators/casinofanatic78.jpg",
+      "startAt": null,
+      "live": false
+    },
+    {
+      "handle": "@slothopper",
+      "displayName": "Slot Hopper",
+      "creatorCode": "5c479ca1-4637-45f5-9f20-b1392e2febd5",
+      "avatarImageUrl": "/assets/images/creators/slothopper.jpg",
+      "startAt": null,
+      "live": false
+    },
+    {
+      "handle": "@mimigamer50",
+      "displayName": "Mimi Gamer",
+      "creatorCode": "a2998f7a-7a72-4fcd-9c87-5c40be51bca5",
+      "avatarImageUrl": "/assets/images/creators/mimigamer50.jpg",
+      "startAt": null,
+      "live": false
+    },
+    {
+      "handle": "@neversplit10s",
+      "displayName": "Never Split 10s",
+      "creatorCode": "54a8f49f-2944-4972-b0e3-80d347d98c2c",
+      "avatarImageUrl": "/assets/images/creators/neversplit10s.jpg",
+      "startAt": null,
+      "live": false
+    },
+    {
+      "handle": "@bogaming",
+      "displayName": "BoGaming",
+      "creatorCode": "a3db7de0-64c5-4b6d-a7b7-d1207dbcff30",
+      "avatarImageUrl": "/assets/images/creators/bogaming.jpg",
+      "startAt": null,
+      "live": false
+    }
+  ]
+}

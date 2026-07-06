@@ -1,0 +1,129 @@
+/**
+ * DailyReward - free daily claim strip.
+ */
+
+[data-app] .sn-daily {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 66px;
+  margin: 10px 8px 0;
+  padding: 9px 10px;
+  border: 1px solid var(--shop-new-daily-border);
+  border-radius: 10px;
+  background: var(--shop-new-daily-bg);
+  box-shadow: var(--shop-new-daily-shadow);
+}
+
+[data-app][data-brand='jackpota'] .sn-daily {
+  border-radius: 8px;
+}
+
+[data-app] .sn-daily__icon {
+  flex-shrink: 0;
+  block-size: 46px;
+  inline-size: 46px;
+  object-fit: contain;
+  filter: var(--shop-new-daily-icon-shadow);
+}
+
+[data-app] .sn-daily__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+[data-app] .sn-daily__prompt {
+  display: block;
+  color: var(--color-base-100);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+[data-app] .sn-daily__amounts {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--color-base-70);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Keep currency amounts atomic — no orphaned "SC" on narrow phones. */
+[data-app] .sn-daily__nowrap {
+  white-space: nowrap;
+}
+
+[data-app] .sn-daily__claimed {
+  color: var(--color-base-70);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+[data-app] .sn-daily__btn {
+  flex-shrink: 0;
+  min-block-size: 38px;
+  padding: 7px 16px;
+  border: 0;
+  border-radius: var(--shop-new-daily-btn-radius);
+  background: var(--shop-new-daily-btn-bg);
+  color: var(--shop-new-daily-btn-color);
+  box-shadow: var(--shop-new-daily-btn-shadow);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 900;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-daily__btn--play {
+  padding-inline: 13px;
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-app] .sn-daily__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 42px;
+  block-size: 34px;
+  border: 1px solid var(--shop-new-daily-check-border);
+  border-radius: var(--shop-new-daily-btn-radius);
+  background: var(--shop-new-daily-check-bg);
+  color: var(--shop-new-daily-accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* ── Claim coin burst ── */
+
+[data-app] .sn-daily {
+  position: relative;
+}
+
+[data-app] .sn-daily__burst {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 32px;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-app] .sn-daily__burst-coin {
+  position: absolute;
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  background: var(--shop-new-coin-particle-bg);
+  box-shadow: var(--shop-new-daily-burst-shadow);
+}

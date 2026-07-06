@@ -1,0 +1,38 @@
+/**
+ * CountdownTimer — urgency display, clean and readable
+ */
+
+[data-app] .sn-timer {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 34px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-base-0) 22%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--shop-new-timer-normal);
+  letter-spacing: 0.5px;
+}
+
+[data-app] .sn-timer--warning {
+  color: var(--shop-new-timer-warning);
+  border-color: var(--shop-new-timer-warning-border);
+  background: var(--shop-new-timer-warning-bg);
+}
+
+[data-app] .sn-timer--urgent {
+  color: var(--shop-new-timer-urgent);
+  border-color: var(--shop-new-timer-urgent-border);
+  background: var(--shop-new-timer-urgent-bg);
+}
+
+[data-app] .sn-timer__prefix {
+  margin-inline-end: 7px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 800;
+  opacity: 0.7;
+}

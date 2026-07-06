@@ -1,0 +1,207 @@
+/**
+ * MB BOTTOM BAR STYLES — Web frontend layout
+ *
+ * Production web (megabonanza.com) bottom bar:
+ *   Sticky bar with: GC balance | SC balance | "Get Coins" CTA | notification bell | search | menu
+ *   NOT the native tab bar with icons+labels.
+ *
+ * @see frontend/b2-megabonanza-ui/src/containers/Layouts/Layout/Header/components/HeaderScratchful/
+ * @see Production megabonanza.com mobile logged-in view
+ *
+ * Visual spec from production web:
+ *   Container: bg #000, borderTop 1px #333 (base20), sticky bottom, height ~54px
+ *   Balances: GC coin icon + amount, SC coin icon + amount, font 12px/700
+ *   Get Coins: lime CTA button, borderRadius 12px, height ~36px
+ *   Icons: notification bell (red badge), search magnifier, menu hamburger (red badge)
+ */
+
+/* ============================================
+   CONTAINER — flat sticky bottom bar
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 8px 12px;
+  background-color: var(--color-base-0); /* #000 */
+  border-top: 1px solid var(--color-base-20); /* #333 */
+}
+
+/* ============================================
+   BALANCE SECTION — GC + SC inline
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__balances {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__balance {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__coin-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Production: GC/SC labels are white, same as amounts */
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__currency-label {
+  color: var(--color-base-100); /* white — matches production */
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* ============================================
+   GET COINS CTA — lime gradient button
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__cta {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--gradient-action);
+  color: var(--color-action-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-inline-start: auto; /* push to right side */
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__cta:hover {
+  opacity: 0.9;
+}
+
+/* Unclaimed daily-reward indicator on the Get Coins CTA */
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__cta {
+  position: relative;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__cta-dot {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-end: -3px;
+  inline-size: 11px;
+  block-size: 11px;
+  border: 2px solid var(--color-bottom-tab-bg);
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  box-shadow: 0 0 6px color-mix(in oklch, var(--color-accent-primary) 60%, transparent);
+}
+
+/* ============================================
+   ICON BUTTONS — notification, search, menu
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-base-100);
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__icon-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__action-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Badge on icon buttons */
+[data-app][data-brand='megabonanza'] .mb-bottom-bar__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background-color: var(--color-pink-bright); /* #FC1654 red */
+  color: var(--color-base-100);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 1;
+}
+
+/* ============================================
+   LEGACY TAB BAR — keep for native-style pages
+   ============================================ */
+
+/* The old .mb-tab-bar classes are still available
+   but the production web uses .mb-bottom-bar instead. */
+
+/* ============================================
+   STICKY BAR — promotional offer banner
+   @see frontend/b2-megabonanza-ui/src/components/StickyBar/
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-sticky-bar {
+  position: sticky;
+  bottom: 54px; /* sits above bottom bar */
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  background: var(--gradient-cta);
+  border-top: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza'] .mb-sticky-bar__link {
+  background: none;
+  border: none;
+  color: var(--color-base-0);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-sticky-bar__link:hover {
+  opacity: 0.85;
+}

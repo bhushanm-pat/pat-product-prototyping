@@ -1,0 +1,17 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch({ headless: true })
+const ctx = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 980 } })
+const p = await ctx.newPage()
+await p.goto('https://chain-offer-mock.localhost:1355/game/rp_69?m=fe&b=megabonanza&w=390&vm=mobile&t=l&lp=0&rp=0', { waitUntil: 'load' })
+await p.waitForTimeout(3200)
+await p.evaluate(async () => {
+  const mod = await import('/src/app/stores/features/useLoyaltyStore.ts')
+  mod.useLoyaltyStore.setState({ xp: 1400 })
+})
+await p.waitForTimeout(500)
+await p.locator('.app-viewport').screenshot({ path: 'logs/prototype-20260610_152200/audit/sweep/game-loyalty-chip.png' })
+await p.getByTestId('mbgame-header-loyalty').click()
+await p.waitForTimeout(1300)
+await p.locator('.app-viewport').screenshot({ path: 'logs/prototype-20260610_152200/audit/sweep/game-loyalty-open.png' })
+console.log('done')
+await b.close()

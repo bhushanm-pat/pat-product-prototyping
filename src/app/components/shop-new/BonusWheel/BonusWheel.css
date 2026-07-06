@@ -1,0 +1,130 @@
+/**
+ * BonusWheel Styles — Premium fortune wheel overlay
+ *
+ * Full-screen overlay with dramatic gold-framed wheel.
+ * Rich typography, gradient buttons.
+ */
+
+[data-app] .sn-wheel-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--color-base-0) 88%, transparent);
+  z-index: 200;
+}
+
+[data-app] .sn-wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+}
+
+[data-app] .sn-wheel__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--shop-new-gold);
+  margin: 0;
+}
+
+[data-app] .sn-wheel__frame {
+  position: relative;
+  inline-size: 260px;
+  block-size: 260px;
+}
+
+[data-app] .sn-wheel__pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  inline-size: 0;
+  block-size: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 20px solid var(--shop-new-gold);
+  z-index: 3;
+  filter: drop-shadow(0 2px 4px color-mix(in oklch, var(--color-base-0) 40%, transparent));
+}
+
+[data-app] .sn-wheel__disc {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  border: 5px solid var(--shop-new-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .sn-wheel__segment-label {
+  position: absolute;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-base-100);
+  text-align: center;
+  max-inline-size: 68px;
+  line-height: 1.15;
+  /* Long prizes ("Exclusive Avatar Frame") wrap to two lines instead of
+     running past the wheel rim. */
+  white-space: normal;
+}
+
+[data-app] .sn-wheel__spin {
+  padding: 14px 48px;
+  border: none;
+  border-radius: 26px;
+  background: var(--gradient-shop-button);
+  color: var(--shop-new-buy-color);
+  font-family: var(--font-body);
+  font-size: 22px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.3px;
+}
+
+[data-app] .sn-wheel__spin:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+[data-app] .sn-wheel__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-app] .sn-wheel__won-label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-base-40);
+}
+
+[data-app] .sn-wheel__won-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--shop-new-gold);
+}
+
+[data-app] .sn-wheel__close {
+  padding: 12px 36px;
+  border: none;
+  border-radius: 24px;
+  background: var(--gradient-shop-button);
+  color: var(--shop-new-buy-color);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-block-start: 8px;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.3px;
+}

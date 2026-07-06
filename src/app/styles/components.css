@@ -1,0 +1,179 @@
+/**
+ * COMPONENT STYLES - PlayFame Mock
+ * All styles scoped to [data-app] for complete isolation from Demo UI
+ */
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+[data-app] .Layout_fullContent {
+  margin-inline-start: 0;
+}
+
+[data-app] .Layout_isFullWidthContainer .main-container.limited:not([class*='footerContainer']) {
+  max-width: unset;
+  padding: 0;
+}
+
+[data-app] {
+  font-family: var(--font-body);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-app);
+}
+
+/* Disable focus outlines - emulating native mobile app without keyboard navigation */
+[data-app] button:focus,
+[data-app] button:focus-visible,
+[data-app] a:focus,
+[data-app] a:focus-visible,
+[data-app] [role='button']:focus,
+[data-app] [role='button']:focus-visible,
+[data-app] [tabindex]:focus,
+[data-app] [tabindex]:focus-visible,
+[data-app] input:focus,
+[data-app] input:focus-visible,
+[data-app] select:focus,
+[data-app] select:focus-visible,
+[data-app] textarea:focus,
+[data-app] textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Screen reader only utility */
+[data-app] .sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   PROGRESS BAR COMPONENT
+   ============================================ */
+
+[data-app] .progress-bar {
+  position: relative;
+  inline-size: 100%;
+  block-size: 1rem;
+  background: var(--color-base-20);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+[data-app] .progress-bar__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  block-size: 100%;
+  background: var(--color-green-400);
+  transition: inline-size var(--duration-slow) var(--ease-out);
+}
+
+[data-app] .progress-bar__text {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-base-100);
+  text-shadow: var(--shadow-text);
+  z-index: 1;
+}
+
+/* ============================================
+   IN-PLAY HEADER ICONS (Game Screen)
+   Production: ScrollingIconsWidget with horizontal scroll
+   ============================================ */
+
+[data-app] .in-play-header-icons {
+  /* Hide scrollbar for webkit browsers */
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-app] .in-play-header-icons::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ============================================
+   MAIN SCROLL CONTAINER (PortalProvider)
+   Hidden scrollbar for mobile app simulation
+   ============================================ */
+
+[data-app] .app-scroll-container {
+  /* Hide scrollbar for Firefox */
+  scrollbar-width: none;
+  /* Hide scrollbar for IE/Edge */
+  -ms-overflow-style: none;
+  /* Smooth scrolling on mobile */
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-app] .app-scroll-container::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ============================================
+   THEMED SCROLLBAR UTILITY
+   ============================================ */
+
+[data-app] .app-scrollbar-themed {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) var(--color-base-0);
+}
+
+[data-app] .app-scrollbar-themed::-webkit-scrollbar {
+  inline-size: 10px;
+  block-size: 10px;
+  background: var(--color-base-0);
+}
+
+[data-app] .app-scrollbar-themed::-webkit-scrollbar-thumb {
+  background: var(--gradient-scrollbar);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-base-0);
+}
+
+[data-app] .app-scrollbar-themed::-webkit-scrollbar-track {
+  background: var(--color-base-0);
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes progress-indeterminate-1 {
+  0% {
+    left: -35%;
+    right: 100%;
+  }
+  60%,
+  100% {
+    left: 100%;
+    right: -90%;
+  }
+}
+
+@keyframes progress-indeterminate-2 {
+  0% {
+    left: -200%;
+    right: 100%;
+  }
+  60%,
+  100% {
+    left: 107%;
+    right: -8%;
+  }
+}

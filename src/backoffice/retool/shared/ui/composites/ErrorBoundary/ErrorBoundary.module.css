@@ -1,0 +1,6 @@
+.actionsRow {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  justify-content: flex-end;
+}

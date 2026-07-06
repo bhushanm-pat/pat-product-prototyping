@@ -1,0 +1,122 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.checkboxRow {
+  display: flex;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  padding-top: var(--space-sm);
+}
+
+.placementDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.placementDetailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.placementDetailTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.placementToggleRow {
+  display: flex;
+  padding: var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.subSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-top: var(--space-md);
+}
+
+.subSectionTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+.bgRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-sm);
+  align-items: start;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px dashed var(--border-2);
+}
+
+.bgRowField {
+  min-width: 0;
+}
+
+/* ── ItemEditor ──────────────────────────────────────────────────── */
+
+.itemEditorRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.itemEditorHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.itemEditorTitle {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.itemEditorSubtitle {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+/* Map-type Select inserted between the Map Items section header and the
+ * master/detail list. Constrained to a sensible width so the dropdown does
+ * not stretch across the whole tab pane. */
+.mapTypeRow {
+  margin-bottom: var(--space-md);
+  max-width: 420px;
+}
+
+/* Map-list backgrounds row — `<ImageUrlSlot>` plus a Remove button. The
+ * slot itself fills available width; the Remove button sits flush right. */
+.bgSlotRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}

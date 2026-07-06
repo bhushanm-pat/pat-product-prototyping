@@ -1,0 +1,355 @@
+/**
+ * PLAY TOGETHER ASSISTANT DIALOG STYLES
+ * Scoped to [data-app] for isolation
+ *
+ * Uses theme tokens for proper theming support.
+ */
+
+/* ============================================
+   MAIN DIALOG CONTAINER
+   ============================================ */
+
+[data-app] .pt-assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 0 32px var(--color-surface-overlay);
+}
+
+[data-app] .pt-assistant__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 8px 0;
+}
+
+/* ============================================
+   SECTION STYLING
+   ============================================ */
+
+[data-app] .pt-assistant__section {
+  background-color: var(--color-base-10);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+[data-app] .pt-assistant__section-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: color-mix(in oklch, var(--color-base-100) 50%, transparent);
+  margin: 0 0 12px 0;
+}
+
+/* ============================================
+   CURRENT GAME CARD
+   ============================================ */
+
+[data-app] .pt-current-game {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-app] .pt-current-game__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+[data-app] .pt-current-game__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+[data-app] .pt-current-game__coverage {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+[data-app] .pt-current-game__coverage--excellent {
+  color: var(--color-coverage-excellent);
+}
+
+[data-app] .pt-current-game__coverage--good {
+  color: var(--color-coverage-good);
+}
+
+[data-app] .pt-current-game__coverage--limited {
+  color: var(--color-coverage-limited);
+}
+
+[data-app] .pt-current-game__coverage--restricted {
+  color: var(--color-coverage-restricted);
+}
+
+/* Coverage Progress Bar */
+[data-app] .pt-current-game__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  overflow: hidden;
+}
+
+[data-app] .pt-current-game__bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease-out;
+}
+
+[data-app] .pt-current-game__bar-fill--excellent {
+  background: linear-gradient(90deg, var(--color-coverage-excellent), var(--color-coverage-excellent-light));
+}
+
+[data-app] .pt-current-game__bar-fill--good {
+  background: linear-gradient(90deg, var(--color-coverage-good), var(--color-coverage-good-light));
+}
+
+[data-app] .pt-current-game__bar-fill--limited {
+  background: linear-gradient(90deg, var(--color-coverage-limited), var(--color-coverage-limited-light));
+}
+
+[data-app] .pt-current-game__bar-fill--restricted {
+  background: linear-gradient(90deg, var(--color-coverage-restricted), var(--color-coverage-restricted-light));
+}
+
+/* No game state */
+[data-app] .pt-current-game__no-game {
+  color: var(--color-text-secondary, var(--color-base-70));
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ============================================
+   GAME SEARCH SECTION
+   ============================================ */
+
+[data-app] .pt-search {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-app] .pt-search__input-wrapper {
+  position: relative;
+}
+
+[data-app] .pt-search__results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+[data-app] .pt-search__results::-webkit-scrollbar {
+  width: 4px;
+}
+
+[data-app] .pt-search__results::-webkit-scrollbar-track {
+  background: color-mix(in oklch, var(--color-base-100) 5%, transparent);
+  border-radius: 2px;
+}
+
+[data-app] .pt-search__results::-webkit-scrollbar-thumb {
+  background: var(--color-border-default, color-mix(in oklch, var(--color-base-100) 20%, transparent));
+  border-radius: 2px;
+}
+
+[data-app] .pt-search__result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  background: color-mix(in oklch, var(--color-base-100) 5%, transparent);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+[data-app] .pt-search__result:hover {
+  background: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  border-color: var(--color-border-focus);
+  transform: translateX(2px);
+}
+
+[data-app] .pt-search__result-image {
+  width: 36px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  flex-shrink: 0;
+  aspect-ratio: 3 / 4;
+}
+
+[data-app] .pt-search__result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+[data-app] .pt-search__result-name {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-app] .pt-search__result-coverage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-app] .pt-search__result-percent {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+[data-app] .pt-search__result-rating {
+  font-size: 11px;
+  color: color-mix(in oklch, var(--color-base-100) 50%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+[data-app] .pt-search__result-chevron {
+  color: color-mix(in oklch, var(--color-base-100) 50%, transparent);
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+[data-app] .pt-search__result:hover .pt-search__result-chevron {
+  color: var(--color-text-primary);
+}
+
+[data-app] .pt-search__empty {
+  font-size: 12px;
+  color: color-mix(in oklch, var(--color-base-100) 50%, transparent);
+  text-align: center;
+  padding: 12px;
+}
+
+/* ============================================
+   TOP PICKS SWIMLANE
+   ============================================ */
+
+[data-app] .pt-top-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-app] .pt-top-picks__swimlane {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 8px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar but keep functionality */
+[data-app] .pt-top-picks__swimlane::-webkit-scrollbar {
+  height: 4px;
+}
+
+[data-app] .pt-top-picks__swimlane::-webkit-scrollbar-track {
+  background: color-mix(in oklch, var(--color-base-100) 5%, transparent);
+  border-radius: 2px;
+}
+
+[data-app] .pt-top-picks__swimlane::-webkit-scrollbar-thumb {
+  background: var(--color-border-default, color-mix(in oklch, var(--color-base-100) 20%, transparent));
+  border-radius: 2px;
+}
+
+/* Game Tile in Swimlane */
+[data-app] .pt-top-picks__tile {
+  flex-shrink: 0;
+  width: 80px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+[data-app] .pt-top-picks__tile:hover {
+  transform: scale(1.05);
+}
+
+/* Production PlayFame tile aspect ratio is 3:4 (width:height = 133.333%) */
+[data-app] .pt-top-picks__tile-image {
+  width: 80px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  object-fit: cover;
+  background: color-mix(in oklch, var(--color-base-100) 5%, transparent);
+}
+
+[data-app] .pt-top-picks__tile-badge {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+[data-app] .pt-top-picks__tile-percent {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: monospace;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+[data-app] .pt-top-picks__tile-percent--excellent {
+  color: var(--color-coverage-excellent);
+}
+
+[data-app] .pt-top-picks__tile-percent--good {
+  color: var(--color-coverage-good);
+}
+
+[data-app] .pt-top-picks__tile-percent--limited {
+  color: var(--color-coverage-limited);
+}
+
+[data-app] .pt-top-picks__tile-percent--restricted {
+  color: var(--color-coverage-restricted);
+}
+
+/* ============================================
+   RATING COLORS (shared)
+   ============================================ */
+
+[data-app] .pt-rating--excellent {
+  color: var(--color-coverage-excellent);
+}
+
+[data-app] .pt-rating--good {
+  color: var(--color-coverage-good);
+}
+
+[data-app] .pt-rating--limited {
+  color: var(--color-coverage-limited);
+}
+
+[data-app] .pt-rating--restricted {
+  color: var(--color-coverage-restricted);
+}

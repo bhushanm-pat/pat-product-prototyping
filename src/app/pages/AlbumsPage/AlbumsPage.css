@@ -1,0 +1,252 @@
+/* ═══════════════════════════════════════════════════
+   AlbumsPage — active album banner, progress row,
+   one-away nudge, and active sets grid.
+   Neutral block: serves all 5 brands ([data-app]).
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Page background ─── */
+
+[data-app] .albums-page {
+  background: var(--gradient-album-page-bg);
+  min-block-size: 100%;
+}
+
+[data-app] .albums-page__inner {
+  padding: var(--spacing-4, 16px);
+}
+
+/* ─── Active album banner ─── */
+
+[data-app] .albums-page__banner {
+  position: relative;
+  border-radius: var(--radius-xl, 16px);
+  overflow: visible;
+  margin-block-end: 12px;
+}
+
+[data-app] .albums-page__banner-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-xl, 16px);
+}
+
+[data-app] .albums-page__banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  gap: 4px;
+}
+
+[data-app] .albums-page__banner-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--color-text-on-dark);
+  text-align: center;
+  -webkit-text-stroke: 2px var(--color-base-5);
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 6px color-mix(in oklch, var(--color-base-0) 60%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+[data-app] .albums-page__banner-subtitle {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-text-on-dark);
+  text-align: center;
+  -webkit-text-stroke: 1.2px var(--color-base-5);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 4px color-mix(in oklch, var(--color-base-0) 60%, transparent);
+}
+
+/* ─── Frosted rewards card ─── */
+
+[data-app] .albums-page__rewards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-inline-size: calc(100% - 20px);
+  background: var(--color-white-alpha-40);
+  border-radius: 10px;
+  border: 1px solid var(--color-white-alpha-25);
+  padding: 7px 10px;
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--color-base-0) 15%, transparent);
+}
+
+[data-app] .albums-page__reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+[data-app] .albums-page__reward-img {
+  inline-size: 30px;
+  block-size: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px color-mix(in oklch, var(--color-base-0) 15%, transparent));
+}
+
+[data-app] .albums-page__reward-amount {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--color-base-5);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+[data-app] .albums-page__reward-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-base-20);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ─── Timer pill (matches HomeFeatureIcon timer) ─── */
+
+[data-app] .albums-page__timer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  padding: var(--home-icon-timer-wrapper-padding);
+  background-color: var(--color-home-icon-timer-bg);
+  border-radius: var(--home-icon-timer-border-radius);
+  white-space: nowrap;
+}
+
+[data-app] .albums-page__timer-inner {
+  min-inline-size: var(--home-icon-timer-min-width);
+  block-size: var(--home-icon-timer-height);
+  border-radius: var(--home-icon-timer-border-radius);
+  background-color: var(--color-home-icon-timer-bg);
+  padding-inline: var(--home-icon-timer-padding-x);
+  padding-block: var(--home-icon-timer-padding-y);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .albums-page__timer-text {
+  color: var(--color-home-icon-timer-text);
+  font-weight: var(--home-icon-timer-font-weight);
+  font-size: var(--home-icon-timer-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--home-icon-timer-line-height);
+  text-align: center;
+}
+
+/* ─── Progress + info row ─── */
+
+[data-app] .albums-page__progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: var(--spacing-4, 16px);
+}
+
+[data-app] .albums-page__progress-bar {
+  flex: 1;
+  block-size: 22px;
+  border-radius: 11px;
+  background: var(--color-progress-track);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-app] .albums-page__progress-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 11px;
+  background: linear-gradient(
+    90deg,
+    var(--color-album-accent, var(--color-cyan-400)),
+    var(--color-album-accent-strong, var(--color-cyan-500))
+  );
+  transition: inline-size 0.4s ease-out;
+}
+
+[data-app] .albums-page__progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-progress-text);
+  text-shadow: 0 1px 2px var(--color-progress-text-shadow);
+  letter-spacing: 0.02em;
+}
+
+/* ─── Star exchange button ─── */
+
+[data-app] .albums-page__star-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-transparent);
+  cursor: pointer;
+  padding: 0;
+}
+
+[data-app] .albums-page__star-icon {
+  inline-size: 24px;
+  block-size: 24px;
+  object-fit: contain;
+  filter: grayscale(0.5) opacity(0.6);
+}
+
+[data-app] .albums-page__star-icon.albums-page__star-icon--lit {
+  filter: drop-shadow(0 0 6px var(--color-album-star-glow));
+}
+
+/* ─── One-away nudge ─── */
+
+[data-app] .albums-page__one-away {
+  margin: calc(var(--spacing-4, 16px) * -0.5) 0 var(--spacing-3, 12px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-progress-text);
+  text-shadow: 0 1px 2px var(--color-progress-text-shadow);
+  letter-spacing: 0.02em;
+}
+
+[data-app] .albums-page__one-away-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+}
+
+/* ─── Active album sets grid ─── */
+
+[data-app] .albums-page__sets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 8px;
+  justify-items: center;
+  padding-block-end: var(--spacing-4, 16px);
+}

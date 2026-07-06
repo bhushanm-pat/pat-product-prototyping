@@ -1,0 +1,194 @@
+/**
+ * CATEGORY NAVIGATION STYLES
+ * Scoped to [data-app] for isolation
+ *
+ * Production values:
+ * - Pill height: 45px
+ * - Pill font-size: 20px (16px on small screens)
+ * - Sticky top: 48px (header height)
+ * - Decorative blur: 37px
+ */
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+
+[data-app] {
+  --category-pill-height: 45px;
+  --category-pill-font-size: 16px;
+  --category-pill-color: color-mix(in oklch, var(--color-base-30) 55%, transparent);
+  --category-pill-color-hover: var(--color-base-50);
+  --category-pill-color-selected: var(--color-base-50);
+  --category-underline-color: var(--color-base-50);
+  --category-sticky-top: 48px;
+  --category-stuck-shadow: 0 4px 8px 0 color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  --category-decorative-glow: color-mix(in oklch, var(--color-accent-secondary) 35%, transparent);
+}
+
+/* ============================================
+   CATEGORY NAVIGATION WRAPPER
+   ============================================ */
+
+[data-app] .category-nav {
+  position: relative;
+  z-index: var(--z-sticky, 10);
+}
+
+/* ============================================
+   TOP BORDER DECORATION
+   ============================================ */
+
+[data-app] .category-nav__border-top {
+  position: relative;
+  overflow: hidden;
+  height: 20px;
+  margin-bottom: -20px;
+}
+
+[data-app] .category-nav__border-top::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: -2px;
+  height: 100%;
+  border: solid var(--color-base-10);
+  border-width: 1px 1px 0;
+  border-start-start-radius: 20px;
+  border-start-end-radius: 20px;
+}
+
+[data-app] .category-nav__sticky-wrapper {
+  position: sticky;
+  top: var(--category-sticky-top);
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  padding-top: 4px;
+  padding-bottom: calc(4px * 2);
+  margin-bottom: calc(4px * 4);
+  transition: padding 0.2s ease;
+}
+
+[data-app] .category-nav__sticky-wrapper--stuck {
+  z-index: 3;
+  border-top-color: var(--color-base-10);
+  border-bottom-color: var(--color-base-10);
+  background-color: var(--color-base-5);
+  box-shadow: var(--category-stuck-shadow);
+  padding-bottom: 0;
+}
+
+[data-app] .category-nav__sticky-wrapper--stuck .category-nav__decorative-bg {
+  visibility: hidden;
+}
+
+/* ============================================
+   SCROLL CONTAINER
+   ============================================ */
+
+[data-app] .category-nav__content {
+  position: relative;
+  padding-inline: 0;
+}
+
+[data-app] .category-nav__scroll-wrap {
+  position: relative;
+  overflow: visible;
+}
+
+[data-app] .category-nav__scroll-container {
+  position: relative;
+  display: flex;
+  gap: calc(4px * 2);
+  padding-inline-start: 14px;
+  padding-inline-end: 22px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  z-index: 1;
+}
+
+[data-app] .category-nav__scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   CATEGORY PILL
+   ============================================ */
+
+[data-app] [data-pill] {
+  flex-shrink: 0;
+}
+
+[data-app] .category-pill {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 10px;
+  gap: 8px;
+  height: var(--category-pill-height);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--category-pill-color);
+  cursor: pointer;
+  user-select: none;
+  box-shadow: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+[data-app] .category-pill:hover {
+  color: var(--category-pill-color-hover);
+}
+
+[data-app] .category-pill::after {
+  content: '';
+  position: absolute;
+  inset-inline: 2px;
+  inset-block-end: 0;
+  height: 3px;
+  background-color: transparent;
+}
+
+[data-app] .category-pill--selected {
+  color: var(--category-pill-color-selected);
+}
+
+[data-app] .category-pill--selected::after {
+  background-color: var(--category-underline-color);
+}
+
+[data-app] .category-pill__label {
+  display: flex;
+  width: max-content;
+}
+
+/* ============================================
+   DECORATIVE BACKGROUND
+   ============================================ */
+
+[data-app] .category-nav__decorative-bg {
+  position: absolute;
+  inset-block-start: 150%;
+  inset-inline-start: 10px;
+  width: 173px;
+  height: 28px;
+}
+
+[data-app] .category-nav__decorative-bg::after {
+  content: '';
+  display: block;
+  width: 150%;
+  max-width: 280px;
+  height: 250%;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  border-radius: 280px;
+  background: var(--category-decorative-glow);
+  filter: blur(37px);
+  pointer-events: none;
+  z-index: -1;
+}

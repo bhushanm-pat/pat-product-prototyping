@@ -1,0 +1,130 @@
+/**
+ * Firework Animation CSS
+ *
+ * Keyframe animations for the firework celebration effect.
+ * Supports both box-shadow dot particles and image-based particles.
+ *
+ * Animation composition:
+ * - bang: Explodes particles outward via box-shadow transition
+ * - gravity: Particles fall downward with opacity fade
+ * - image-burst: Explodes image particles outward with rotation
+ * - image-gravity: Image particles fall with rotation
+ *
+ * CSS Variables (set per-element):
+ * - --duration: Animation duration
+ * - --gravity-distance: How far particles fall
+ * - --initial-shadow / --final-shadow: For dot particles
+ * - --particle-x/y/rotation/scale: For image particles
+ */
+
+/* =============================================================================
+ * DOT PARTICLES (box-shadow technique)
+ * ========================================================================== */
+
+/* Base layer - transparent until animation starts */
+.firework-layer {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, box-shadow;
+}
+
+/* .before layer - first burst timing */
+.firework-before {
+  animation:
+    bang var(--duration, 1s) ease-out forwards,
+    gravity var(--duration, 1s) ease-in forwards;
+}
+
+/* .after layer - staggered second burst */
+.firework-after {
+  animation:
+    bang var(--duration, 1.25s) ease-out forwards,
+    gravity var(--duration, 1.25s) ease-in forwards;
+}
+
+/* Explode particles outward from center */
+@keyframes bang {
+  from {
+    box-shadow: var(--initial-shadow);
+  }
+  to {
+    box-shadow: var(--final-shadow);
+  }
+}
+
+/* Particles fall with gravity and fade */
+@keyframes gravity {
+  to {
+    transform: translateY(var(--gravity-distance, 200px));
+    opacity: 0;
+  }
+}
+
+/* =============================================================================
+ * IMAGE PARTICLES
+ * ========================================================================== */
+
+.firework-image-particle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation:
+    image-burst var(--duration, 1s) ease-out forwards,
+    image-gravity var(--duration, 1s) ease-in forwards;
+}
+
+/* Image particles explode outward with scale and rotation */
+@keyframes image-burst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--particle-x, 0), var(--particle-y, 0)) rotate(var(--particle-rotation, 0deg))
+      scale(var(--particle-scale, 1));
+    opacity: 1;
+  }
+}
+
+/* Image particles fall with continued rotation and fade */
+@keyframes image-gravity {
+  0% {
+    /* Start position is handled by image-burst */
+  }
+  100% {
+    transform: translate(var(--particle-x, 0), calc(var(--particle-y, 0) + var(--gravity-distance, 200px)))
+      rotate(calc(var(--particle-rotation, 0deg) + 180deg)) scale(calc(var(--particle-scale, 1) * 0.5));
+    opacity: 0;
+  }
+}
+
+/* =============================================================================
+ * CONTAINERS
+ * ========================================================================== */
+
+/* Overlay container */
+.firework-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* Individual burst container */
+.firework-burst {
+  position: absolute;
+  pointer-events: none;
+}

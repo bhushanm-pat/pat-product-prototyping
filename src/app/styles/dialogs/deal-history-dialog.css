@@ -1,0 +1,166 @@
+/**
+ * Deal History Dialog Styles
+ *
+ * Follows the same pattern as inbox-dialog.css:
+ * - Scoped inside [data-app] block
+ * - Flex-row layout (no raw HTML table)
+ * - Exclusively uses global tokens from tokens.css
+ */
+
+[data-app] {
+  /* ===== Container ===== */
+
+  .deal-history-dialog {
+    background-color: var(--color-surface-base);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  /* ===== Title ===== */
+
+  .deal-history-dialog__title {
+    margin: 0;
+    padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-sm);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--color-text-primary);
+    text-align: center;
+  }
+
+  /* ===== Scrollable body ===== */
+
+  .deal-history-dialog__body {
+    max-block-size: 60vh;
+    overflow-y: auto;
+    padding-block-end: var(--spacing-sm);
+  }
+
+  /* ===== Column header row ===== */
+
+  .deal-history-dialog__header-row {
+    display: flex;
+    align-items: center;
+    padding-block: var(--spacing-sm);
+    padding-inline: var(--spacing-lg);
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  /* ===== Shared column layout ===== */
+
+  .deal-history-dialog__col {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+
+  .deal-history-dialog__col--period {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .deal-history-dialog__col--value {
+    inline-size: 72px;
+    text-align: end;
+    flex-shrink: 0;
+  }
+
+  /* ===== Data rows ===== */
+
+  .deal-history-dialog__row {
+    display: flex;
+    align-items: center;
+    padding-block: var(--spacing-md);
+    padding-inline: var(--spacing-lg);
+    border-block-end: 1px solid color-mix(in oklch, var(--color-border-default) 25%, transparent);
+    transition: background var(--duration-fast) var(--ease-default);
+  }
+
+  .deal-history-dialog__row:last-of-type {
+    border-block-end: none;
+  }
+
+  .deal-history-dialog__row:hover {
+    background: color-mix(in oklch, var(--color-base-30) 8%, transparent);
+  }
+
+  /* Active (ongoing) row uses inset box-shadow for the inline-start accent
+     so it doesn't disturb the padding layout */
+  .deal-history-dialog__row--active {
+    box-shadow: inset 3px 0 0 var(--color-cyan-500);
+    background: color-mix(in oklch, var(--color-cyan-500) 10%, transparent);
+  }
+
+  .deal-history-dialog__row--active:hover {
+    background: color-mix(in oklch, var(--color-cyan-500) 16%, transparent);
+  }
+
+  /* ===== Data cell text inside rows ===== */
+
+  .deal-history-dialog__cell {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .deal-history-dialog__cell--period {
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .deal-history-dialog__cell--value {
+    inline-size: 72px;
+    text-align: end;
+    flex-shrink: 0;
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
+  }
+
+  /* ===== "Current" badge on the active row ===== */
+
+  .deal-history-dialog__badge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 2px;
+    padding-inline: var(--spacing-sm);
+    background: color-mix(in oklch, var(--color-cyan-500) 20%, transparent);
+    border: 1px solid color-mix(in oklch, var(--color-cyan-500) 55%, transparent);
+    border-radius: var(--radius-full);
+    color: var(--color-text-accent);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  /* ===== Empty state ===== */
+
+  .deal-history-dialog__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 120px;
+    padding-inline: var(--spacing-lg);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  /* ===== Footnote ===== */
+
+  .deal-history-dialog__footnote {
+    padding-block: var(--spacing-md);
+    padding-inline: var(--spacing-lg);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    border-block-start: 1px solid color-mix(in oklch, var(--color-border-default) 25%, transparent);
+    text-align: center;
+  }
+}

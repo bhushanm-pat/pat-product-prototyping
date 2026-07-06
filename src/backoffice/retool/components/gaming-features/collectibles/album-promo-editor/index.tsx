@@ -1,0 +1,1 @@
+export { AlbumPromoEditor } from './AlbumPromoEditor'

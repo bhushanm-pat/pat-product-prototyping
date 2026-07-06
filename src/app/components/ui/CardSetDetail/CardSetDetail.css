@@ -1,0 +1,800 @@
+/* ═══════════════════════════════════════════════════
+   CardSetDetail — album set popup with 3×3 card grid
+   Reuses pf-card-pack__* classes from CardPackOpen.css
+   for card frames, stars, ribbons, and badges.
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Close button — raised above banner with background ─── */
+
+.pf-set-detail__close-btn {
+  z-index: 20 !important;
+  background-color: color-mix(in oklch, var(--color-base-0) 50%, transparent) !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(4px);
+  color: var(--color-base-100) !important;
+}
+
+/* ─── Banner header ─── */
+
+.pf-set-detail__banner {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible; /* allow icon to overflow top */
+  margin-block-start: 50px; /* room for icon overflow */
+  margin-block-end: 10px;
+}
+
+/* Image wrapper clips Ken Burns zoom overflow */
+.pf-set-detail__banner-img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pf-set-detail__banner-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Overlay: icon overflows top, rewards centered below */
+.pf-set-detail__banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 16px 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-base-0) 5%, transparent) 0%,
+    color-mix(in oklch, var(--color-base-0) 45%, transparent) 100%
+  );
+  border-radius: 16px;
+}
+
+/* Icon sits on the top border, overflowing upward */
+.pf-set-detail__banner-icon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  translate: -50% -45%;
+  filter: drop-shadow(0 4px 12px color-mix(in oklch, var(--color-base-0) 40%, transparent));
+}
+
+.pf-set-detail__banner-subtitle {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--color-base-100);
+  text-align: center;
+  -webkit-text-stroke: 0.6px color-mix(in oklch, var(--color-base-0) 60%, transparent);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 3px color-mix(in oklch, var(--color-base-0) 90%, transparent),
+    0 0 8px color-mix(in oklch, var(--color-base-0) 50%, transparent);
+  margin-block-end: 6px;
+}
+
+/* Frosted rewards card — light glass, matches album page banner */
+.pf-set-detail__banner-rewards {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 12px;
+  background: color-mix(in oklch, var(--color-base-100) 60%, transparent);
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 25%, transparent);
+  padding: 10px 24px;
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--color-base-0) 15%, transparent);
+  overflow: visible;
+}
+
+.pf-set-detail__banner-reward-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pf-set-detail__banner-reward-img {
+  inline-size: 44px;
+  block-size: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px color-mix(in oklch, var(--color-base-0) 15%, transparent));
+}
+
+/* Green checkmark on claimed reward — simple icon, no background */
+.pf-set-detail__reward-check {
+  position: absolute;
+  z-index: 5;
+  inset-block-end: -6px;
+  inset-inline-end: -6px;
+  inline-size: 28px;
+  block-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pf-set-detail__reward-check svg {
+  inline-size: 100%;
+  block-size: 100%;
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, var(--color-base-0) 30%, transparent));
+}
+
+/* ─── Reward claim fly-away (one by one, staggered) ─── */
+
+.pf-set-detail__banner-reward-item.is-claiming {
+  animation: pf-reward-claim-flyout 0.7s cubic-bezier(0.32, 0, 0.67, 0) var(--claim-stagger, 0s) forwards;
+}
+
+/* Allow flying items to escape clipping ancestors */
+.pf-set-detail__banner:has(.is-claiming) .pf-set-detail__banner-overlay {
+  overflow: visible;
+}
+
+@keyframes pf-reward-claim-flyout {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  15% {
+    transform: translateY(4px) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-300px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.pf-set-detail__banner-reward-amount {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--color-base-5);
+  line-height: 1;
+}
+
+.pf-set-detail__banner-reward-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-base-20);
+  line-height: 1;
+}
+
+/* ─── Progress bar ─── */
+
+.pf-set-detail__progress-bar {
+  position: relative;
+  block-size: 22px;
+  border-radius: 11px;
+  background: var(--color-progress-track);
+  margin-block-end: 14px;
+  overflow: hidden;
+}
+
+.pf-set-detail__progress-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 11px;
+  background: linear-gradient(
+    180deg,
+    var(--color-album-accent, var(--color-cyan-400)) 0%,
+    var(--color-album-accent-strong, var(--color-cyan-500)) 100%
+  );
+  transition: inline-size 0.4s ease-out;
+  overflow: hidden;
+}
+
+/* Shine sweep across filled progress bar */
+.pf-set-detail__progress-fill::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -30%;
+  inline-size: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--color-base-100) 40%, transparent),
+    transparent
+  );
+  animation: pf-shine-sweep 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pf-shine-sweep {
+  0% {
+    translate: -100% 0;
+  }
+  40% {
+    translate: 450% 0;
+  }
+  100% {
+    translate: 450% 0;
+  }
+}
+
+.pf-set-detail__progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-progress-text);
+  text-shadow: 0 1px 2px var(--color-progress-text-shadow);
+  letter-spacing: 0.02em;
+}
+
+/* ─── Set Completed title (Coin Master style) ─── */
+
+.pf-set-detail__completed-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-block-end: 6px;
+  background: var(--gradient-gold-shimmer);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pf-text-shimmer 3s linear infinite;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0 2px 4px color-mix(in oklch, var(--color-base-0) 25%, transparent));
+}
+
+/* ─── 3×3 Card Grid ─── */
+
+.pf-set-detail__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding-block-end: 16px;
+}
+
+/* Fullscreen overlay when inspecting a card — covers entire modal */
+.pf-set-detail__inspect-overlay {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  background: color-mix(in oklch, var(--color-base-0) 50%, transparent);
+}
+
+.pf-set-detail__card-cell {
+  display: flex;
+  justify-content: center;
+}
+
+/* ─── Album card cell — z-order, cursor, and per-element modifiers ─── */
+
+/* Default cell: z-index 1, cursor default */
+.pf-album-cell {
+  z-index: 1;
+  cursor: default;
+}
+
+/* Selected (inspecting) cell raises above siblings */
+.pf-album-cell--selected {
+  z-index: 20;
+}
+
+/* Recycle-mode cell with an active selection sits above unselected peers */
+.pf-album-cell--recycle-selected {
+  z-index: 5;
+}
+
+/* Interactive cell — owned (normal mode) or recyclable (recycle mode) */
+.pf-album-cell--interactive {
+  cursor: pointer;
+}
+
+/* Single-star arc: remove inter-star margin so the lone star centers */
+.pf-album-cell__star--single {
+  margin-inline: 0;
+}
+
+/* Unowned card image — dimmed and desaturated to read as locked */
+.pf-album-cell__img--unowned {
+  filter: brightness(0.55) saturate(0.3);
+}
+
+/* NEW starburst badge clip — static 12-point star polygon */
+.pf-album-cell__new-badge-star {
+  clip-path: polygon(
+    50% 0%,
+    59.8% 13.3%,
+    75% 6.7%,
+    76.9% 23.1%,
+    93.3% 25%,
+    86.7% 40.2%,
+    100% 50%,
+    86.7% 59.8%,
+    93.3% 75%,
+    76.9% 76.9%,
+    75% 93.3%,
+    59.8% 86.7%,
+    50% 100%,
+    40.2% 86.7%,
+    25% 93.3%,
+    23.1% 76.9%,
+    6.7% 75%,
+    13.3% 59.8%,
+    0% 50%,
+    13.3% 40.2%,
+    6.7% 25%,
+    23.1% 23.1%,
+    25% 6.7%,
+    40.2% 13.3%
+  );
+}
+
+/* Card container — wraps frame + overflowing stars/ribbon/badge.
+   Uses the same 100×148 proportions as the pack opening cards.
+   overflow: visible so stars & badge can extend outside. */
+.pf-set-detail__card-container {
+  position: relative;
+  inline-size: 100px;
+  block-size: 148px;
+  margin-block-start: 16px; /* room for stars above */
+  margin-block-end: 10px; /* room for ribbon below */
+}
+
+/* ─── Unowned card overrides ─── */
+
+/* Disabled frame — darker, no rarity glow */
+.pf-set-detail__frame--disabled {
+  box-shadow:
+    0 4px 12px color-mix(in oklch, var(--color-base-0) 50%, transparent),
+    inset 0 0 0 1px color-mix(in oklch, var(--color-base-50) 60%, transparent);
+  background: var(--color-card-disabled-bg);
+}
+
+/* Disabled stars — desaturated gray */
+.pf-set-detail__stars--disabled {
+  filter: drop-shadow(0 2px 3px color-mix(in oklch, var(--color-base-0) 40%, transparent)) saturate(0) brightness(0.7);
+}
+
+/* Disabled ribbon — neutral gray */
+.pf-set-detail__ribbon--disabled {
+  background: linear-gradient(180deg, var(--color-base-40) 0%, var(--color-base-30) 45%, var(--color-base-20) 100%);
+  box-shadow:
+    0 3px 8px color-mix(in oklch, var(--color-base-0) 45%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 15%, transparent),
+    inset 0 -1px 0 color-mix(in oklch, var(--color-base-0) 20%, transparent);
+}
+
+/* ─── Duplicate badge (Monopoly Go style — gold pill, bottom-left inside frame) ─── */
+
+.pf-set-detail__dupe-badge {
+  position: absolute;
+  z-index: 5;
+  inset-block-end: 32px;
+  inset-inline-start: 6px;
+  min-inline-size: 30px;
+  block-size: 22px;
+  border-radius: 11px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--color-dupe-badge-text);
+  background: var(--gradient-dupe-badge);
+  border: 2px solid var(--color-dupe-badge-border);
+  box-shadow:
+    0 2px 6px color-mix(in oklch, var(--color-base-0) 35%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 40%, transparent);
+}
+
+/* ═══════════════════════════════════════════════════
+   VISUAL POLISH — micro-delighters
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Rarity 3 (gold/rare) glow breathing ─── */
+
+.pf-set-detail__card-cell .pf-card-pack__card--rarity-3 {
+  animation: pf-glow-breathe-3 2.5s ease-in-out alternate infinite;
+}
+
+@keyframes pf-glow-breathe-3 {
+  0% {
+    filter: drop-shadow(0 0 5px color-mix(in oklch, var(--color-gold) 30%, transparent));
+  }
+  100% {
+    filter: drop-shadow(0 0 16px color-mix(in oklch, var(--color-gold) 65%, transparent));
+  }
+}
+
+/* ─── NEW badge subtle pulse ─── */
+
+.pf-set-detail__card-cell .pf-card-pack__new-badge-star {
+  animation: pf-badge-pulse 2s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@keyframes pf-badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+}
+
+/* ─── Ken Burns slow zoom on banner image ─── */
+
+.pf-set-detail__banner-img {
+  animation: pf-ken-burns 30s ease-in-out alternate infinite;
+  will-change: transform;
+}
+
+@keyframes pf-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+/* ─── #12 Gold shimmer on "Set complete!" text ─── */
+
+.pf-set-detail__banner-subtitle--complete {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background: var(--gradient-gold-shimmer);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pf-text-shimmer 3s linear infinite;
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, var(--color-base-0) 90%, transparent))
+    drop-shadow(0 0 3px color-mix(in oklch, var(--color-base-0) 50%, transparent));
+}
+
+@keyframes pf-text-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* ─── #13 Rainbow prismatic border on completed set cards ─── */
+
+.pf-set-detail__card-frame--complete {
+  position: relative;
+}
+
+.pf-set-detail__card-frame--complete::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gradient-prismatic);
+  animation: pf-rainbow-rotate 4s linear infinite;
+  will-change: filter;
+}
+
+@keyframes pf-rainbow-rotate {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   STAR RECYCLE MODE
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Recyclable card glow (warm gold breathing) ─── */
+
+.pf-recycle__card--recyclable .pf-set-detail__card-container {
+  animation: pf-glow-breathe-recycle 2s ease-in-out alternate infinite;
+}
+
+@keyframes pf-glow-breathe-recycle {
+  0% {
+    filter: drop-shadow(0 0 4px var(--star-glow));
+  }
+  100% {
+    filter: drop-shadow(0 0 14px var(--star-core));
+  }
+}
+
+/* ─── Selected card ring ─── */
+
+.pf-recycle__card--selected .pf-card-pack__card-frame {
+  box-shadow:
+    0 0 0 3px var(--star-core),
+    0 0 12px var(--star-glow),
+    0 4px 12px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+/* ─── Checkmark overlay (top-right of card) ─── */
+
+.pf-recycle__checkmark {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 10px;
+  inset-inline-end: -4px;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--gradient-star);
+  border: 2px solid var(--color-base-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+.pf-recycle__checkmark svg {
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--color-base-100);
+}
+
+/* ─── Recyclable count badge (replaces gold dupe badge in recycle mode) ─── */
+
+.pf-recycle__count-badge {
+  position: absolute;
+  z-index: 5;
+  inset-block-end: 32px;
+  inset-inline-start: 6px;
+  min-inline-size: 30px;
+  block-size: 22px;
+  border-radius: 11px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--color-base-100);
+  background: var(--gradient-star);
+  border: 2px solid var(--color-recycle-badge-border);
+  box-shadow:
+    0 2px 6px color-mix(in oklch, var(--color-base-0) 35%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 25%, transparent);
+}
+
+/* ─── Recycle footer bar ─── */
+
+.pf-recycle__footer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 15;
+  margin-block-start: 8px;
+  padding: 12px 16px;
+  border-radius: 16px 16px 0 0;
+  background: var(--star-surface);
+  backdrop-filter: blur(16px);
+  border-block-start: 1px solid color-mix(in oklch, var(--color-base-20) 20%, transparent);
+}
+
+.pf-recycle__footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pf-recycle__footer-balance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--star-light);
+}
+
+.pf-recycle__footer-balance img {
+  inline-size: 20px;
+  block-size: 20px;
+  object-fit: contain;
+}
+
+.pf-recycle__footer-balance-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: oklch(from var(--color-prize-gold) l c h / 0.6);
+}
+
+/* ─── Select All / Cancel pills ─── */
+
+.pf-recycle__pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid color-mix(in oklch, var(--color-base-20) 40%, transparent);
+  background: var(--color-accent-primary-50);
+  color: var(--color-base-50);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.pf-recycle__pill:hover {
+  background: color-mix(in oklch, var(--color-base-10) 50%, transparent);
+  border-color: var(--color-base-30);
+}
+
+.pf-recycle__pill--cancel {
+  border-color: oklch(60% 0 0 / 30%);
+  color: oklch(75% 0 0);
+}
+
+/* ─── Star preview in recycle mode ─── */
+
+.pf-recycle__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pf-recycle__preview-amount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--star-light);
+}
+
+.pf-recycle__preview-amount img {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+/* ─── Dissolve animation (applied via Motion) ─── */
+
+.pf-recycle__sparkle {
+  position: absolute;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--star-light);
+  box-shadow: 0 0 6px var(--star-core);
+  pointer-events: none;
+}
+
+/* ─── Counter pop animation ─── */
+
+@keyframes pf-star-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pf-recycle__counter-pop {
+  animation: pf-star-pop 0.3s ease-out;
+}
+
+/* ─── Wild Horseshoe redemption (wild-enabled album, held > 0) ─── */
+
+[data-app] .pf-set-detail__wild-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  background: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 14%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 45%, transparent);
+}
+
+[data-app] .pf-set-detail__wild-hint img {
+  inline-size: 16px;
+  block-size: 16px;
+  object-fit: contain;
+}
+
+[data-app] .pf-album-cell__wild-badge {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: -4px;
+  inline-size: 22px;
+  block-size: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, var(--color-surface-base) 70%, transparent));
+}
+
+[data-app] .pf-album-cell__wild-use {
+  /* Inside the card bounds so bottom-row cells never clip it at the frame edge */
+  position: absolute;
+  inset-block-end: 26px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  color: var(--color-surface-base);
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+  box-shadow: 0 2px 10px color-mix(in oklch, var(--color-accent-primary) 45%, transparent);
+}
+
+[data-app] .pf-set-detail__wild-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in oklch, var(--color-surface-base) 74%, transparent);
+}
+
+[data-app] .pf-set-detail__wild-confirm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  inline-size: min(100%, 280px);
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--color-surface-elevated);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 45%, transparent);
+}
+
+[data-app] .pf-set-detail__wild-confirm-art {
+  inline-size: 120px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+[data-app] .pf-set-detail__wild-confirm-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: color-mix(in oklch, var(--color-text-primary) 90%, transparent);
+}
+
+[data-app] .pf-set-detail__wild-confirm-actions {
+  display: flex;
+  gap: 8px;
+  inline-size: 100%;
+}
+
+[data-app] .pf-set-detail__wild-confirm-actions > * {
+  flex: 1;
+}

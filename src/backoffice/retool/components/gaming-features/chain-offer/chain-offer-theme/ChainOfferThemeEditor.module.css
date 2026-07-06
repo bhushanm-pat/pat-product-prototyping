@@ -1,0 +1,92 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.sectionLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+.generateRow {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) minmax(120px, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.infoBanner {
+  margin-top: var(--space-sm);
+}
+
+.offersLayout {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.offerList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.offerListHeading {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.offerRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.offerDetailPane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.offerDetailTitle {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.offerDetailTitleCode {
+  font-family: var(--font);
+  color: var(--accent-ink);
+  background: var(--accent-weak);
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+  margin-left: var(--space-xs);
+}
+
+.offerGroupLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin: var(--space-sm) 0 var(--space-xs) 0;
+}

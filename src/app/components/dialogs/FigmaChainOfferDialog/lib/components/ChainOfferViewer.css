@@ -1,0 +1,182 @@
+/* Chain Offer Viewer Component Styles */
+
+/* Wrapper — sized to content bounds so the modal can center it */
+.chainoffer-container-wrapper {
+  position: relative;
+  width: var(--wrapper-width, 100%);
+  height: var(--wrapper-height, auto);
+}
+
+/* Frame canvas — positioned inside wrapper via offset (NOT flex-centered) */
+.chainoffer-viewer {
+  position: absolute;
+  width: var(--chainoffer-width, 366px);
+  height: var(--chainoffer-height, 572px);
+  top: var(--canvas-offset-top, 0px);
+  left: var(--canvas-offset-left, 0px);
+  overflow: visible;
+}
+
+/* Content Bounds Indicator (Development/Debug Feature) - Hidden by default */
+.chainoffer-content-bounds-indicator {
+  display: none;
+}
+
+/* Background Image Handling */
+.chainoffer-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chainoffer-background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: crisp-edges;
+  transform: translateZ(0);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Offer Components */
+.offer-component {
+  position: absolute;
+  left: var(--offer-left);
+  top: var(--offer-top);
+  width: var(--offer-width);
+  height: var(--offer-height);
+  transform: var(--offer-transform);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  z-index: 10;
+}
+
+.offer-component:hover {
+  transform: var(--offer-transform) scale(1.02);
+}
+
+.offer-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.offer-fallback {
+  width: 100%;
+  height: 100%;
+  background-color: var(--offer-fallback-bg);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-base-100);
+  font-size: var(--offer-fallback-font-size);
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid color-mix(in oklch, var(--color-base-100) 30%, transparent);
+}
+
+/* Header Component */
+.chainoffer-header-component {
+  position: absolute;
+  left: var(--header-left);
+  top: var(--header-top);
+  width: var(--header-width);
+  height: var(--header-height);
+  transform: var(--header-transform);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  z-index: 20;
+}
+
+.chainoffer-header-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.chainoffer-header-fallback {
+  width: 100%;
+  height: 100%;
+  background-color: var(--header-fallback-bg);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-base-100);
+  font-size: var(--header-fallback-font-size);
+  font-weight: bold;
+  text-align: center;
+  border: 3px solid color-mix(in oklch, var(--color-base-100) 40%, transparent);
+  box-shadow: 0 4px 12px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+}
+
+/* Timer Component */
+.timer-component {
+  position: absolute;
+  left: var(--timer-left);
+  top: var(--timer-top);
+  transform: translate(-50%, -50%) translateZ(0);
+  width: var(--timer-width, fit-content);
+  height: var(--timer-height, fit-content);
+  min-width: var(--timer-min-width, auto);
+  min-height: var(--timer-min-height, auto);
+  background: var(--timer-bg);
+  border-radius: var(--timer-border-radius);
+  box-shadow: var(--timer-box-shadow);
+  border: var(--timer-border, none);
+  padding: var(--timer-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--timer-font-size);
+  color: var(--timer-color);
+  font-weight: var(--timer-font-weight);
+  text-align: var(--timer-text-align);
+  z-index: 25;
+}
+
+/* Button Component */
+.button-component {
+  position: absolute;
+  left: var(--button-left);
+  top: var(--button-top);
+  transform: translate(-50%, -50%);
+  width: var(--button-width, fit-content);
+  height: var(--button-height, fit-content);
+  min-width: var(--button-min-width, auto);
+  min-height: var(--button-min-height, auto);
+  max-width: var(--button-max-width, none);
+  background: var(--button-bg);
+  border-radius: var(--button-border-radius);
+  box-shadow: var(--button-box-shadow);
+  border: var(--button-border);
+  padding: var(--button-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--button-font-size);
+  color: var(--button-color);
+  font-weight: bold;
+  text-align: center;
+  user-select: none;
+  transition: all 0.15s ease;
+  z-index: 30;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button-component:disabled {
+  cursor: not-allowed;
+}

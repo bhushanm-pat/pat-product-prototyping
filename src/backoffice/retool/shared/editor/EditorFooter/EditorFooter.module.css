@@ -1,0 +1,62 @@
+/* Outer chrome — mirrors EmbeddedHeader (same surface, same horizontal
+ * rhythm, bottom-rounded so the card reads as one surface). The inner
+ * action row owns its own padding so the optional checklist slot can sit
+ * flush above it without doubling spacing. */
+.editorFooter {
+  display: block;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+.editorFooterChecklistWrap {
+  padding: 14px 20px 0;
+}
+
+.editorFooterBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 14px 20px;
+}
+
+.editorFooterStatus {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.editorFooterStatusInvalid {
+  color: var(--danger);
+}
+
+.editorFooterStatusSaving {
+  color: var(--ink-2);
+}
+
+.editorFooterStatusSaved {
+  color: var(--ok-ink);
+}
+
+.editorFooterStatusIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editorFooterSpacer {
+  flex: 1;
+}
+
+.editorFooterLeft,
+.editorFooterRight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}

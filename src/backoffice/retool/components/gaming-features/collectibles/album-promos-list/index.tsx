@@ -1,0 +1,1 @@
+export { AlbumPromosList } from './AlbumPromosList'

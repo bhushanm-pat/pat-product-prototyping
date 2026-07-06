@@ -1,0 +1,1489 @@
+/**
+ * Jackpota mobile brand chrome.
+ * Scoped to logged-in mock app surfaces only.
+ */
+
+[data-app][data-brand='jackpota'] .Layout_isFullWidthContainer .main-container.limited:not([class*='footerContainer']) {
+  padding: 0 12px;
+}
+
+[data-app][data-brand='jackpota'] {
+  --feature-section-height: 110px;
+  --jackpota-app-overlay-top: 64px;
+  --jackpota-mobile-menu-height: 56px;
+}
+
+[data-app][data-brand='jackpota'] .feature-swimlane {
+  justify-content: center;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero + .feature-section {
+  margin-bottom: 0;
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='jackpota'] .feature-background__gradient {
+  background: linear-gradient(var(--color-base-10) 0%, var(--color-base-0) 100%);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 64px;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--color-base-0);
+  border-bottom: 2px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__logo-holder,
+[data-app][data-brand='jackpota'] .jackpota-app-header__questline-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__logo-holder {
+  flex: 1 1 auto;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__questline-slot {
+  flex: 0 1 auto;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__logo-link {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  color: var(--color-text-primary);
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-20);
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__gift-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 0;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__gift-btn > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  line-height: 0;
+  text-overflow: clip;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__close > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  line-height: 0;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__gift-img {
+  display: block;
+  inline-size: 40px;
+  block-size: 40px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-app-header__badge {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  color: var(--color-base-100);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  background: var(--color-pink-bright);
+  border-radius: 999px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero {
+  background: var(--color-base-0);
+  padding: 12px 0 0 16px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__card {
+  position: relative;
+  display: block;
+  flex: 0 0 min(324px, calc(100% - 35px));
+  aspect-ratio: 950 / 408;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--color-base-10);
+  border-radius: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px 9px 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__dot {
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-base-30);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby-hero__dot--active {
+  background: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-nav {
+  position: sticky;
+  top: 64px;
+  z-index: var(--z-sticky);
+  overflow: hidden;
+  background: var(--color-base-0);
+  border-block: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-nav__scroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 10px 16px 8px;
+  scrollbar-width: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-nav__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 0;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-pill__icon {
+  display: block;
+  inline-size: 16px;
+  block-size: 16px;
+  flex: 0 0 16px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-pill__label {
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-category-pill--active {
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby__content,
+[data-app][data-brand='jackpota'] .jackpota-page-layout__content {
+  padding-bottom: 122px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby__content {
+  padding-inline: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-lobby__content .feature-section {
+  margin-top: 12px;
+}
+
+[data-app][data-brand='jackpota'] .game-row {
+  margin-top: 10px;
+  padding-bottom: 0;
+}
+
+[data-app][data-brand='jackpota'] .game-row__header {
+  min-height: 34px;
+  margin: 0 12px;
+}
+
+[data-app][data-brand='jackpota'] .game-row__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+[data-app][data-brand='jackpota'] .game-row__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  height: 34px;
+  padding: 0 14px;
+  color: var(--color-accent-primary);
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--color-accent-primary);
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 104px;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles.style-small {
+  grid-auto-columns: 104px;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles.style-large {
+  grid-auto-columns: 168px;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles.lines-2 {
+  grid-template-rows: 1fr 1fr;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles.style-heading {
+  grid-auto-columns: 86px;
+  grid-template-rows: 1fr 1fr;
+}
+
+[data-app][data-brand='jackpota'] .game-row__tiles.style-heading > .game-tile:first-child {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+[data-app][data-brand='jackpota'] .game-tile {
+  scroll-snap-align: start;
+}
+
+[data-app][data-brand='jackpota'] .game-tile__image {
+  border-radius: 4px;
+}
+
+[data-app][data-brand='jackpota'] .game-tile__tags {
+  top: 3px;
+  left: 3px;
+}
+
+[data-app][data-brand='jackpota'] .game-tile__tag {
+  min-height: 17px;
+  padding: 1px 4px;
+  font-size: var(--text-xs);
+  border-radius: 1px;
+}
+
+[data-app][data-brand='jackpota'] .game-tile__tag--secondary {
+  background-color: var(--color-tag-new-bg);
+  border-color: var(--color-tag-new-border);
+  color: var(--color-tag-new-fg);
+}
+
+[data-app][data-brand='jackpota'] .game-tile__tag--exclusive {
+  background-color: var(--color-tag-exclusive-bg);
+  border-color: var(--color-tag-exclusive-border);
+  color: var(--color-tag-exclusive-fg);
+}
+
+[data-app][data-brand='jackpota'] .game-tile__tag--primary {
+  background-color: var(--color-tag-jackpot-bg);
+  border-color: var(--color-tag-jackpot-bg);
+  color: var(--color-tag-jackpot-fg);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 68px;
+  padding: 6px 10px;
+  background: var(--color-base-10);
+  border-top: 2px solid color-mix(in oklch, var(--color-base-50) 30%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cash-shop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__balances {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding-right: 10px;
+  padding-left: 4px;
+  gap: 1px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__balances::after {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-end: 0;
+  inline-size: 1px;
+  background: color-mix(in oklch, var(--color-bottom-tab-border) 70%, transparent);
+  content: '';
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__wallet-label {
+  color: var(--color-bottom-tab-text);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__balance {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__coin-icon {
+  display: block;
+  width: 11px;
+  height: 12px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__balance-text {
+  overflow: hidden;
+  min-width: 0;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 86px;
+  padding: 0 10px;
+  color: var(--color-base-0);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta--active {
+  outline: 2px solid color-mix(in oklch, var(--color-base-100) 22%, transparent);
+  outline-offset: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta > span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta-label {
+  color: color-mix(in oklch, var(--shop-new-buy-color) 68%, transparent);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta > span {
+  overflow: visible;
+  line-height: 1;
+  text-overflow: clip;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Unclaimed daily-reward indicator on the Get Coins CTA */
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta {
+  position: relative;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__cta-dot {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-end: -3px;
+  inline-size: 11px;
+  block-size: 11px;
+  border: 2px solid var(--color-bottom-tab-bg);
+  border-radius: 50%;
+  background: var(--color-pink-bright);
+  box-shadow: 0 0 6px color-mix(in oklch, var(--color-pink-bright) 60%, transparent);
+}
+
+[data-app][data-brand='jackpota']
+  :is(
+    .jpsf-tile__buy,
+    .jpsf-daily__cta,
+    .jpdl__claim,
+    .sn-hero__buy,
+    .sn-card__buy,
+    .sn-socard__cta,
+    .sn-bundle__buy,
+    .sn-upsell__cta,
+    .sn-selected__cta,
+    .sn-purchase-success__cta,
+    .sn-reveal__close,
+    .sn-wheel__spin,
+    .sn-wheel__close,
+    .sn-legal-modal__close,
+    .low-funds-offer__button,
+    .pf-star-exchange__recycle-cta
+  ) {
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--shop-new-buy-bg);
+  color: var(--shop-new-buy-color);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__menu-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  margin-left: auto;
+  gap: 6px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__icon-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 44px;
+  min-width: 0;
+  height: 52px;
+  flex: 0 0 44px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__icon-btn > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  line-height: 1;
+  text-overflow: clip;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__badge-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__action-label {
+  color: var(--color-bottom-tab-text);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__image,
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__bell-icon {
+  display: block;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__image {
+  width: 16px;
+  height: 16px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__bell-icon {
+  width: 16px;
+  height: 18px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-bottom-bar__dot {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-pink-bright);
+  border: 1px solid var(--color-base-10);
+  border-radius: 999px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats {
+  z-index: calc(var(--z-header) - 1);
+  width: 100%;
+  margin-top: 10px;
+  padding: 0 12px calc(var(--jackpota-mobile-menu-height) + 16px);
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__tab {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  height: auto;
+  min-width: 0;
+  padding: 6px 10px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.08;
+  text-align: left;
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-30);
+  border-radius: 7px;
+  scroll-margin-bottom: calc(var(--jackpota-mobile-menu-height) + 16px);
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__tab > span {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 14px;
+  align-items: center;
+  width: 100%;
+  gap: 7px;
+  overflow: visible;
+  line-height: 1.08;
+  text-overflow: clip;
+  text-transform: none;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__tab-icon {
+  display: block;
+  inline-size: 18px;
+  block-size: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__tab-label {
+  min-inline-size: 0;
+  overflow: visible;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__tab--active {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__chevron {
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+  flex: 0 0 14px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__panel {
+  padding: 10px 0 0;
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__games {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__games::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-expandable-cats__game-thumb {
+  width: 80px;
+  height: 100px;
+  flex: 0 0 80px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__backdrop {
+  position: fixed;
+  top: var(--jackpota-app-overlay-top);
+  right: 0;
+  bottom: auto;
+  left: 0;
+  z-index: calc(var(--z-overlay) - 1);
+  display: none;
+  width: 100%;
+  height: calc(
+    var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top) - var(--jackpota-mobile-menu-height)
+  );
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: var(--color-overlay-bg);
+  border: 0;
+  overscroll-behavior: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__backdrop--open {
+  display: block;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__backdrop--no-bottom-bar {
+  height: calc(var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top));
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer {
+  position: fixed;
+  top: var(--jackpota-app-overlay-top);
+  right: 0;
+  bottom: auto;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  width: min(88%, 330px);
+  height: calc(
+    var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top) - var(--jackpota-mobile-menu-height)
+  );
+  max-height: calc(
+    var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top) - var(--jackpota-mobile-menu-height)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-base-0);
+  border-left: 2px solid var(--color-base-20);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  visibility: hidden;
+  transform: translateX(calc(100% + 2px));
+  transition:
+    transform var(--duration-normal) var(--ease-default),
+    visibility 0s linear var(--duration-normal);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer--no-bottom-bar {
+  height: calc(var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top));
+  max-height: calc(var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top));
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer--open {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform var(--duration-normal) var(--ease-default);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 62px;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__logo {
+  height: 30px;
+  width: auto;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__wallet {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-base-10);
+  border-bottom: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__wallet-row {
+  display: grid;
+  grid-template-columns: 18px auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__wallet-icon {
+  display: block;
+  inline-size: 18px;
+  block-size: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__wallet-label,
+[data-app][data-brand='jackpota'] .jackpota-drawer__wallet-amount {
+  overflow: hidden;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__shop-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 12px 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__shop-link,
+[data-app][data-brand='jackpota'] .jackpota-drawer__redeem-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 40px;
+  color: var(--color-base-0);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__redeem-link {
+  color: var(--color-accent-primary);
+  background: transparent;
+  border: 1px solid var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__shop-link > span,
+[data-app][data-brand='jackpota'] .jackpota-drawer__redeem-link > span {
+  line-height: 1;
+  text-overflow: clip;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-rewards-button {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  margin: 12px;
+  padding: 0 12px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: left;
+  text-transform: none;
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-30);
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-rewards-button > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  overflow: visible;
+  line-height: 1;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-rewards-button__label,
+[data-app][data-brand='jackpota'] .jackpota-rewards-button__meta {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-rewards-button__icon {
+  display: block;
+  inline-size: 24px;
+  block-size: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-rewards-button__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 5px;
+  color: var(--color-base-100);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  background: var(--color-pink-bright);
+  border-radius: 999px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-rewards-button__arrow {
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+  flex: 0 0 14px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__nav {
+  display: grid;
+  padding: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__nav--secondary {
+  border-top: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__nav--nested {
+  border-top: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__link {
+  display: flex;
+  align-items: center;
+  min-block-size: 52px;
+  padding: 0 16px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-base-20);
+  border-radius: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__link > span {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  inline-size: 100%;
+  gap: 12px;
+  overflow: hidden;
+  line-height: 1.2;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__link-icon {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__link-label {
+  overflow: hidden;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__link-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 5px;
+  color: var(--color-base-100);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  background: var(--color-pink-bright);
+  border-radius: 999px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__accordion {
+  border-top: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__accordion-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 52px;
+  padding: 0 16px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__accordion-left {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-drawer__accordion-arrow {
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__backdrop {
+  position: fixed;
+  inset-block-start: var(--jackpota-app-overlay-top);
+  inset-inline: 0;
+  z-index: calc(var(--z-overlay) + 1);
+  display: none;
+  block-size: calc(var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top));
+  background: var(--color-overlay-bg);
+  border: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__backdrop--open {
+  display: block;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer {
+  position: fixed;
+  inset-block-start: var(--jackpota-app-overlay-top);
+  inset-inline-end: 0;
+  z-index: calc(var(--z-overlay) + 2);
+  display: flex;
+  flex-direction: column;
+  inline-size: min(88%, 330px);
+  block-size: calc(var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top));
+  max-block-size: calc(var(--app-viewport-height, 100dvh) - var(--jackpota-app-overlay-top));
+  overflow-y: auto;
+  pointer-events: none;
+  visibility: hidden;
+  color: var(--color-text-primary);
+  background: var(--color-base-0);
+  border-inline-start: 2px solid var(--color-base-20);
+  transform: translateX(calc(100% + 2px));
+  transition:
+    transform var(--duration-normal) var(--ease-default),
+    visibility 0s linear var(--duration-normal);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer--open {
+  pointer-events: auto;
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform var(--duration-normal) var(--ease-default);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 62px;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__title {
+  overflow: hidden;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  color: var(--color-text-primary);
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-20);
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__close > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  line-height: 0;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 60px 40px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__content--empty {
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__empty-img {
+  display: block;
+  inline-size: 150px;
+  block-size: 150px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__empty-text {
+  margin: 20px 0 30px;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__divider {
+  inline-size: 100%;
+  block-size: 1px;
+  margin: 0;
+  background-color: var(--color-base-20);
+  border: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__shop {
+  inline-size: 100%;
+  min-block-size: 40px;
+  margin-top: 40px;
+  color: var(--color-base-0);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-reward-drawer__shop > span {
+  line-height: 1;
+  text-overflow: clip;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  max-height: 48px;
+  gap: 8px;
+  padding: 0 8px;
+  background: var(--color-base-0);
+  border-bottom: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__logo-link {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 112px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__feature-icons {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  gap: 8px;
+  scrollbar-width: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__feature-icons::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__get-coins {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  height: 32px;
+  padding: 0 10px;
+  color: var(--color-base-0);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__get-coins > span {
+  overflow: visible;
+  line-height: 1;
+  text-overflow: clip;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__favorite,
+[data-app][data-brand='jackpota'] .jackpota-game-header__special-offer,
+[data-app][data-brand='jackpota'] .jackpota-game-header__menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 0;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__favorite {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  color: var(--color-accent-primary);
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-30);
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__favorite:disabled {
+  opacity: 0.5;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__menu {
+  width: 32px;
+  min-width: 0;
+  height: 32px;
+  flex-basis: 32px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__favorite > span,
+[data-app][data-brand='jackpota'] .jackpota-game-header__special-offer > span,
+[data-app][data-brand='jackpota'] .jackpota-game-header__menu > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  line-height: 0;
+  text-overflow: clip;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__special-offer > span {
+  width: 40px;
+  height: 40px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__menu > span {
+  width: 32px;
+  height: 32px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__special-offer-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-game-header__menu-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-shop-page {
+  padding-top: 12px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page {
+  padding: 14px 0 92px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__grid {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__card,
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__detail {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  text-align: left;
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-20);
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__detail {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__card {
+  display: grid;
+  block-size: auto;
+  min-block-size: 0;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__card > span {
+  display: grid;
+  grid-template-columns: 1fr;
+  inline-size: 100%;
+  overflow: hidden;
+  line-height: 1;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__card-img,
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__detail-img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 950 / 408;
+  block-size: auto;
+  object-fit: cover;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__detail-img {
+  inline-size: 100%;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__detail-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 12px;
+  padding: 14px;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__title,
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__card-title {
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.1;
+  padding: 12px 14px;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__title {
+  padding: 0;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__copy {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__cta {
+  align-self: flex-start;
+  min-block-size: 36px;
+  color: var(--color-base-0);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-promotions-page__cta > span {
+  line-height: 1;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-page {
+  padding-top: 12px;
+  padding-bottom: 92px;
+}

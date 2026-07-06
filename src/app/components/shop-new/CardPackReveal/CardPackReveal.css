@@ -1,0 +1,121 @@
+/**
+ * CardPackReveal Styles — Premium card opening overlay
+ *
+ * Dramatic full-screen reveal with rich card visuals.
+ * Gradient buttons, premium typography.
+ */
+
+[data-app] .sn-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--shop-new-overlay-bg);
+  z-index: 200;
+}
+
+[data-app] .sn-reveal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  max-inline-size: 340px;
+}
+
+[data-app] .sn-reveal__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--color-base-100);
+  margin: 0;
+}
+
+[data-app] .sn-reveal__packs {
+  display: flex;
+  gap: 10px;
+}
+
+[data-app] .sn-reveal__pack-img {
+  block-size: 72px;
+  inline-size: auto;
+  object-fit: contain;
+}
+
+[data-app] .sn-reveal__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  gap: 10px;
+  inline-size: 100%;
+}
+
+[data-app] .sn-reveal__card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 100px;
+  border: 2px solid color-mix(in oklch, var(--color-base-20) 50%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--color-surface-elevated) 0%, var(--color-base-5) 100%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  perspective: 800px;
+}
+
+[data-app] .sn-reveal__card:disabled {
+  cursor: default;
+}
+
+[data-app] .sn-reveal__card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+}
+
+[data-app] .sn-reveal__card-rarity {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+[data-app] .sn-reveal__card-name {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-base-90);
+  text-align: center;
+}
+
+[data-app] .sn-reveal__card-back {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: var(--color-base-40);
+}
+
+[data-app] .sn-reveal__reveal-all {
+  padding: 10px 26px;
+  border: 2px solid color-mix(in oklch, var(--color-base-20) 50%, transparent);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--color-base-80);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-reveal__close {
+  padding: 12px 36px;
+  border: none;
+  border-radius: 24px;
+  background: var(--gradient-shop-button);
+  color: var(--shop-new-buy-color);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.3px;
+}

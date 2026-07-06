@@ -1,0 +1,95 @@
+@theme {
+  /* Backoffice Color Palette */
+  --color-bo-gray-0: #ffffff;
+  --color-bo-gray-50: #f9fafb;
+  --color-bo-gray-100: #f3f4f6;
+  --color-bo-gray-200: #e5e7eb;
+  --color-bo-gray-300: #d1d5db;
+  --color-bo-gray-400: #9ca3af;
+  --color-bo-gray-500: #6b7280;
+  --color-bo-gray-600: #4b5563;
+  --color-bo-gray-700: #374151;
+  --color-bo-gray-800: #1f2937;
+  --color-bo-gray-900: #111827;
+
+  --color-bo-blue-50: #eff6ff;
+  --color-bo-blue-100: #dbeafe;
+  --color-bo-blue-500: #3b82f6;
+  --color-bo-blue-600: #2563eb;
+  --color-bo-blue-700: #1d4ed8;
+
+  --color-bo-green-500: #10b981;
+  --color-bo-green-600: #059669;
+
+  --color-bo-red-100: #fee2e2;
+  --color-bo-red-500: #ef4444;
+  --color-bo-red-600: #dc2626;
+
+  --color-bo-amber-500: #f59e0b;
+
+  --color-bo-violet-500: #7c3aed;
+  --color-bo-orange-500: #ea580c;
+  --color-bo-pink-500: #ec4899;
+  --color-bo-indigo-500: #4f46e5;
+
+  /* Info (semantic alias of blue) */
+  --color-bo-info-50: var(--color-bo-blue-50);
+  --color-bo-info-100: var(--color-bo-blue-100);
+  --color-bo-info-500: var(--color-bo-blue-500);
+  --color-bo-info-600: var(--color-bo-blue-600);
+  --color-bo-info-700: var(--color-bo-blue-700);
+
+  /* Layout Chrome */
+  --color-bo-nav-bg: #2e2828;
+  --color-bo-nav-accent: #46a67c;
+  --color-bo-header-bg: #173d24;
+
+  /* Semantic Colors */
+  --color-bo-bg-app: var(--color-bo-gray-50);
+  --color-bo-bg-panel: var(--color-bo-gray-0);
+  --color-bo-bg-hover: var(--color-bo-gray-100);
+  --color-bo-bg-active: var(--color-bo-blue-50);
+
+  --color-bo-text-primary: var(--color-bo-gray-900);
+  --color-bo-text-secondary: var(--color-bo-gray-500);
+  --color-bo-text-muted: var(--color-bo-gray-400);
+  --color-bo-text-inverse: var(--color-bo-gray-0);
+  --color-bo-text-accent: var(--color-bo-blue-600);
+
+  --color-bo-border-default: var(--color-bo-gray-200);
+  --color-bo-border-hover: var(--color-bo-gray-300);
+  --color-bo-border-focus: var(--color-bo-blue-500);
+
+  --color-bo-primary: var(--color-bo-blue-600);
+  --color-bo-primary-hover: var(--color-bo-blue-700);
+
+  --color-bo-danger: var(--color-bo-red-500);
+  --color-bo-danger-hover: var(--color-bo-red-600);
+
+  --color-bo-success: var(--color-bo-green-500);
+  --color-bo-success-hover: var(--color-bo-green-600);
+
+  /* Shadows */
+  --shadow-bo-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-bo-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-bo-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Scoped styles for Backoffice */
+[data-bo] {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-bo-bg-app);
+  color: var(--color-bo-text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+[data-bo] h1,
+[data-bo] h2,
+[data-bo] h3,
+[data-bo] h4,
+[data-bo] h5,
+[data-bo] h6 {
+  color: var(--color-bo-text-primary);
+  font-weight: 600;
+}

@@ -1,0 +1,308 @@
+/**
+ * AlbumSetIcon Styles
+ *
+ * Monopoly Go-style circular set icon with character overflow at top/sides,
+ * overlapping SVG set name label, and linear progress pill.
+ *
+ * 4-layer z-stack (both images share identical coordinates):
+ *   z-0: Circle background (gradient fill, inset by border width)
+ *   z-1: Character image clipped to circle (overflow: hidden)
+ *   z-2: Border ring (border only, no background)
+ *   z-3: Character image clipped to top ~65% (overflow above border)
+ *
+ * Text overlaps the circle's bottom edge. Progress bar is at a fixed
+ * vertical position regardless of 1-line or 2-line set name.
+ */
+
+/* ─── Container ─── */
+
+.album-set-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ─── Circle area ─── */
+
+.album-set-icon__circle {
+  position: relative;
+  inline-size: var(--set-icon-size, 100px);
+  block-size: var(--set-icon-size, 100px);
+  flex-shrink: 0;
+}
+
+/* Layer 0: Background fill (behind character) */
+.album-set-icon__bg {
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--set-color) 12%, var(--color-base-100)) 0%,
+    color-mix(in srgb, var(--set-color) 22%, var(--color-base-100)) 100%
+  );
+  z-index: 0;
+}
+
+/* Layer 1: Character inside circle — clipped */
+.album-set-icon__inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Layer 2: Border ring only (no background, sits above inner image) */
+.album-set-icon__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3.5px solid var(--set-color);
+  background: none;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    0 2px 8px color-mix(in srgb, var(--set-color) 30%, transparent),
+    inset 0 1px 2px color-mix(in oklch, var(--color-base-100) 40%, transparent);
+}
+
+/* Layer 3: Character overflow — top & sides only */
+.album-set-icon__overflow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  /* Allow content to extend beyond this box */
+  overflow: visible;
+  /* Clip: expand top/sides by 25%, clip bottom 35% */
+  clip-path: inset(-25% -25% 35% -25%);
+}
+
+/* Both images share identical absolute positioning — centered via transform */
+.album-set-icon__inner img,
+.album-set-icon__overflow img {
+  display: block;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  inline-size: 130%;
+  block-size: 130%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Completion Badge ─── */
+
+.album-set-icon__check {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: -3px;
+  inset-inline-end: -3px;
+  inline-size: calc(var(--set-icon-size, 100px) * 0.28);
+  block-size: calc(var(--set-icon-size, 100px) * 0.28);
+  border-radius: 50%;
+  background: var(--gradient-badge-check);
+  border: 2.5px solid var(--color-base-100);
+  box-shadow:
+    0 0 12px 3px color-mix(in oklch, var(--color-success) 60%, transparent),
+    0 2px 8px color-mix(in oklch, var(--color-success) 50%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--color-base-0) 10%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.album-set-icon__check svg {
+  inline-size: 62%;
+  block-size: 62%;
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, var(--color-base-0) 30%, transparent));
+}
+
+/* ─── New Card Badge ─── */
+
+.album-set-icon__new-badge {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: -3px;
+  inset-inline-end: -3px;
+  inline-size: calc(var(--set-icon-size, 100px) * 0.28);
+  block-size: calc(var(--set-icon-size, 100px) * 0.28);
+  border-radius: 50%;
+  background: var(--gradient-badge-new-card);
+  border: 2.5px solid var(--color-base-100);
+  box-shadow:
+    0 0 10px 2px color-mix(in oklch, var(--color-warning) 50%, transparent),
+    0 2px 6px color-mix(in oklch, var(--color-error) 40%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--color-base-0) 10%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: calc(var(--set-icon-size, 100px) * 0.16);
+  font-weight: 900;
+  color: var(--color-base-100);
+  text-shadow: 0 1px 1px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+}
+
+/* Complete state: golden ring */
+.album-set-icon__ring--complete {
+  border-color: var(--color-prize-gold);
+  box-shadow:
+    0 0 12px 2px color-mix(in oklch, var(--color-prize-gold) 50%, transparent),
+    0 2px 8px color-mix(in oklch, var(--color-prize-gold) 30%, transparent),
+    inset 0 1px 2px color-mix(in oklch, var(--color-base-100) 40%, transparent);
+}
+
+/* Complete state: green progress bar */
+.album-set-icon__progress--complete .album-set-icon__progress-fill {
+  background: var(--gradient-progress-complete);
+}
+
+/* ─── SVG Name Label ─── */
+
+.album-set-icon__label-zone {
+  position: relative;
+  z-index: 4;
+  /* Overlap the circle's bottom edge */
+  margin-block-start: calc(var(--set-icon-size, 100px) * -0.22);
+  /* Fixed height so progress bar stays consistent */
+  block-size: calc(var(--set-icon-size, 100px) * 0.32);
+  inline-size: 120%;
+  max-inline-size: 140px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.album-set-icon__label {
+  inline-size: 100%;
+}
+
+/* ─── Progress Pill ─── */
+
+.album-set-icon__progress {
+  position: relative;
+  inline-size: 75%;
+  max-inline-size: 85px;
+  block-size: 18px;
+  border-radius: 9px;
+  background: var(--color-progress-track);
+  overflow: hidden;
+  margin-block-start: 4px;
+  box-shadow: inset 0 1px 2px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+}
+
+.album-set-icon__progress-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 9px;
+  background: linear-gradient(
+    180deg,
+    var(--color-album-accent, var(--color-cyan-400)) 0%,
+    var(--color-album-accent-strong, var(--color-cyan-500)) 100%
+  );
+  transition: inline-size 0.4s ease-out;
+  overflow: hidden;
+}
+
+/* Shine sweep on progress bar — only for claimable (completed + unclaimed) sets */
+.album-set-icon--claimable .album-set-icon__progress-fill::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -30%;
+  inline-size: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--color-base-100) 40%, transparent),
+    transparent
+  );
+  animation: pf-icon-shine-sweep 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pf-icon-shine-sweep {
+  0% {
+    translate: -100% 0;
+  }
+  40% {
+    translate: 450% 0;
+  }
+  100% {
+    translate: 450% 0;
+  }
+}
+
+/* ─── Claimable icon float (subtle breathing on the character) ─── */
+
+.album-set-icon--claimable .album-set-icon__circle {
+  animation: pf-icon-claimable-float 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes pf-icon-claimable-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+/* ─── Claimable pulse ring (subtle attention cue) ─── */
+
+.album-set-icon--claimable .album-set-icon__circle::before,
+.album-set-icon--claimable .album-set-icon__circle::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--set-color);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: pf-icon-pulse-ring 3s ease-out infinite;
+}
+
+.album-set-icon--claimable .album-set-icon__circle::after {
+  animation-delay: 1.5s;
+}
+
+@keyframes pf-icon-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  60% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.album-set-icon__progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-progress-text);
+  text-shadow: 0 1px 2px var(--color-progress-text-shadow);
+  letter-spacing: 0.02em;
+}

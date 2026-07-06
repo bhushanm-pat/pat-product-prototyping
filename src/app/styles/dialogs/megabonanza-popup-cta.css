@@ -1,0 +1,68 @@
+/**
+ * MegaBonanza popup CTA guard.
+ * Keeps popup primary actions on the native flat green CTA treatment even when
+ * imported Figma state data or popup-specific CSS tries to paint them white,
+ * pink, or gradient-filled.
+ */
+
+[data-app][data-brand='megabonanza'] .button-component,
+[data-app][data-brand='megabonanza'] .bonus-rewards__claim,
+[data-app][data-brand='megabonanza'] .card-pack-dialog__outro-claim-btn,
+[data-app][data-brand='megabonanza'] .flash-offer__primary-action,
+[data-app][data-brand='megabonanza'] .mbdl__claim,
+[data-app][data-brand='megabonanza'] .pf-star-exchange__recycle-cta,
+[data-app][data-brand='megabonanza'] .qp__pay-btn,
+[data-app][data-brand='megabonanza'] .qp__state-btn,
+[data-app][data-brand='megabonanza'] .quest-card__action,
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__action,
+[data-app][data-brand='megabonanza'] .welcome-back-btn--primary,
+[data-app][data-brand='megabonanza'] [data-testid='active-mode-renderer-button-click'],
+[data-app][data-brand='megabonanza'] [data-testid='fail-mode-renderer-button-click'],
+[data-app][data-brand='megabonanza'] [data-testid='themed-button'],
+[data-app][data-brand='megabonanza'] [data-testid='win-mode-renderer-button-click'],
+[data-app][data-brand='megabonanza'] [data-testid='win-free-view-button-click'],
+[data-app][data-brand='megabonanza'] [data-testid='wheel-result-action'],
+[data-app][data-brand='megabonanza'] [data-testid='wheel-result-viewer-action'],
+[data-app][data-brand='megabonanza'] [data-testid='win-purchase-view-button-click'],
+[data-app][data-brand='megabonanza'] [data-testid='no-win-view-button-click'],
+[data-app][data-brand='megabonanza'] [data-testid='win-free-view-button-click-2'],
+[data-app][data-brand='megabonanza'] [data-testid='win-purchase-view-button-click-2'],
+[data-app][data-brand='megabonanza'] [data-testid='no-win-view-button-click-2'] {
+  color: var(--color-cta-text) !important;
+  background: var(--color-cta-bg) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-app][data-brand='megabonanza'] .button-component > span,
+[data-app][data-brand='megabonanza'] .bonus-rewards__claim > span,
+[data-app][data-brand='megabonanza'] .card-pack-dialog__outro-claim-btn > span,
+[data-app][data-brand='megabonanza'] .flash-offer__primary-action > span,
+[data-app][data-brand='megabonanza'] .mbdl__claim > span,
+[data-app][data-brand='megabonanza'] .pf-star-exchange__recycle-cta > span,
+[data-app][data-brand='megabonanza'] .qp__pay-btn > span,
+[data-app][data-brand='megabonanza'] .qp__state-btn > span,
+[data-app][data-brand='megabonanza'] .quest-card__action > span,
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action > span,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__action > span,
+[data-app][data-brand='megabonanza'] .welcome-back-btn--primary > span,
+[data-app][data-brand='megabonanza'] [data-testid='active-mode-renderer-button-click'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='fail-mode-renderer-button-click'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='themed-button'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='win-mode-renderer-button-click'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='win-free-view-button-click'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='wheel-result-action'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='wheel-result-viewer-action'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='win-purchase-view-button-click'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='no-win-view-button-click'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='win-free-view-button-click-2'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='win-purchase-view-button-click-2'] > span,
+[data-app][data-brand='megabonanza'] [data-testid='no-win-view-button-click-2'] > span {
+  color: var(--color-cta-text) !important;
+}
+
+[data-app][data-brand='megabonanza'] .mbdl__claim::after {
+  display: none !important;
+}

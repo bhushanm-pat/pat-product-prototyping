@@ -1,0 +1,92 @@
+.collapsibleCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.collapsibleCardFull {
+  grid-column: 1 / -1;
+}
+
+.collapsibleCardError {
+  border-color: var(--danger-border);
+}
+
+.collapsibleCardHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  color: var(--ink);
+}
+
+.collapsibleCardHead:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.collapsibleCardError .collapsibleCardHead {
+  background: var(--danger-weak);
+  border-bottom-color: var(--danger-border-soft);
+}
+
+.collapsibleCardName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.collapsibleCardSummary {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.collapsibleCardError .collapsibleCardSummary {
+  color: var(--danger);
+  font-family: var(--font);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.collapsibleCardChev {
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: rotate(45deg);
+  transition: transform 150ms ease;
+  margin-right: 4px;
+}
+
+.collapsibleCardCollapsed .collapsibleCardChev {
+  transform: rotate(-45deg);
+}
+
+.collapsibleCardBody {
+  padding: var(--space-lg) 14px;
+}
+
+.collapsibleCardCollapsed .collapsibleCardBody {
+  display: none;
+}

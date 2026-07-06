@@ -1,0 +1,1421 @@
+/**
+ * Creator Livestream Styles
+ *
+ * Styles for the creator livestream page including:
+ * - Video player
+ * - Stream chat panel (based on @patrianna-payments/chats)
+ * - Play Together widget (based on patrianna-ui-features/creators-core)
+ * - Stream header
+ *
+ * Uses CSS custom properties from tokens.css
+ * Mobile-first design (always mobile in mock container)
+ */
+
+/* ============================================
+   LIVESTREAM PAGE LAYOUT
+   ============================================ */
+
+.livestream-page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+  background: var(--color-surface-app);
+}
+
+.livestream-page__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--spacing-md);
+}
+
+/* Video container */
+.livestream-page__video {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-base-0);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Sidebar - chat and play together */
+.livestream-page__sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-block-size: 300px;
+  gap: var(--spacing-md);
+  padding-inline: var(--spacing-md);
+  padding-block-end: var(--spacing-md);
+}
+
+/* Mobile visibility toggle for sidebar */
+.livestream-page__sidebar:not(.livestream-page__sidebar--visible) {
+  display: none;
+}
+
+/* Chat container */
+.livestream-page__chat {
+  flex: 1;
+  min-block-size: 250px;
+}
+
+/* Play Together sections */
+.livestream-page__play-together-mobile {
+  display: block;
+}
+
+.livestream-page__play-together-desktop {
+  display: none;
+}
+
+.livestream-page__play-together-fixed {
+  position: fixed;
+  inset-block-end: 70px;
+  inset-inline: var(--spacing-md);
+  z-index: var(--z-sticky);
+}
+
+/* Loading state */
+.livestream-page__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 300px;
+  gap: var(--spacing-md);
+  color: var(--color-text-muted);
+}
+
+.livestream-page__loading-spinner {
+  inline-size: 40px;
+  block-size: 40px;
+  border: 3px solid var(--color-border-subtle);
+  border-block-start-color: var(--color-cyan-400);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Not found state */
+.livestream-page__not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 300px;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-2xl);
+  text-align: center;
+
+  & h2 {
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  & p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+}
+
+.livestream-page__back-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--gradient-action);
+  border: none;
+  border-radius: var(--radius-button);
+  color: var(--color-text-on-dark);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ============================================
+   STREAM VIDEO PLAYER
+   ============================================ */
+
+.stream-player {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--color-base-0);
+  overflow: hidden;
+}
+
+.stream-player__video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* Overlay - live badge, viewers, duration */
+.stream-player__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stream-player__overlay-top {
+  position: absolute;
+  inset-block-start: var(--spacing-md);
+  inset-inline: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  pointer-events: auto;
+}
+
+/* Live badge */
+.stream-player__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-error);
+  border-radius: var(--radius-sm);
+}
+
+.stream-player__live-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  background: var(--color-base-100);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.stream-player__live-text {
+  font-size: 11px;
+  font-weight: var(--font-bold);
+  color: var(--color-base-100);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Viewer count */
+.stream-player__viewers {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: color-mix(in oklch, var(--color-base-0) 60%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--color-base-100);
+  font-size: 12px;
+  font-weight: var(--font-medium);
+}
+
+.stream-player__viewers-icon {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+/* Duration */
+.stream-player__duration {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: color-mix(in oklch, var(--color-base-0) 60%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--color-base-100);
+  font-size: 12px;
+  font-weight: var(--font-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buffering indicator */
+.stream-player__buffering {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--color-base-0) 50%, transparent);
+}
+
+.stream-player__buffering-spinner {
+  inline-size: 48px;
+  block-size: 48px;
+  border: 4px solid color-mix(in oklch, var(--color-base-100) 30%, transparent);
+  border-block-start-color: var(--color-cyan-400);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Big play button */
+.stream-player__big-play {
+  position: absolute;
+  inset: 50%;
+  transform: translate(-50%, -50%);
+  inline-size: 72px;
+  block-size: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-cta);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-bounce);
+  box-shadow: 0 4px 20px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+
+  &:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.stream-player__big-play-icon {
+  inline-size: 32px;
+  block-size: 32px;
+  color: var(--color-base-0);
+  margin-inline-start: 4px; /* Optical center for play icon */
+}
+
+/* Controls bar */
+.stream-player__controls {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: linear-gradient(to top, color-mix(in oklch, var(--color-base-0) 80%, transparent), transparent);
+}
+
+.stream-player__control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-base-100);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-default);
+
+  &:hover {
+    background: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  }
+}
+
+.stream-player__control-icon {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+/* Volume */
+.stream-player__volume {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.stream-player__volume-slider {
+  inline-size: 60px;
+  block-size: 4px;
+  appearance: none;
+  background: color-mix(in oklch, var(--color-base-100) 30%, transparent);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--color-base-100);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  &::-moz-range-thumb {
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--color-base-100);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+}
+
+.stream-player__controls-spacer {
+  flex: 1;
+}
+
+.stream-player__quality {
+  padding: 2px 6px;
+  background: color-mix(in oklch, var(--color-base-100) 20%, transparent);
+  border-radius: var(--radius-xs);
+  color: var(--color-base-100);
+  font-size: 10px;
+  font-weight: var(--font-bold);
+}
+
+/* ============================================
+   STREAM CHAT PANEL
+   ============================================ */
+
+.stream-chat {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  background: var(--color-surface-base);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.stream-chat--loading,
+.stream-chat--disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+/* Chat header */
+.stream-chat__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.stream-chat__header-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+
+.stream-chat__header-viewers {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Messages container */
+.stream-chat__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Single message */
+.stream-chat__message {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) var(--ease-default);
+
+  &:hover {
+    background: var(--color-hover-overlay);
+  }
+}
+
+/* Message types */
+.stream-chat__message--system {
+  justify-content: center;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+
+  & .stream-chat__text {
+    color: var(--color-text-muted);
+  }
+}
+
+.stream-chat__message--tip,
+.stream-chat__message--gift {
+  background: linear-gradient(90deg, oklch(from var(--color-prize-gold) l c h / 0.15) 0%, transparent 100%);
+  border-inline-start: 2px solid var(--color-gold);
+}
+
+.stream-chat__message--follow {
+  background: linear-gradient(90deg, oklch(from var(--color-green-500) l c h / 0.15) 0%, transparent 100%);
+  border-inline-start: 2px solid var(--color-green-500);
+}
+
+/* Avatar */
+.stream-chat__avatar {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Message content */
+.stream-chat__message-content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Sender info */
+.stream-chat__sender {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-block-end: 2px;
+}
+
+.stream-chat__badge {
+  inline-size: 14px;
+  block-size: 14px;
+  flex-shrink: 0;
+}
+
+.stream-chat__badge--vip {
+  color: var(--color-gold);
+}
+
+.stream-chat__badge--sub {
+  color: var(--color-pink-400);
+}
+
+.stream-chat__badge--mod {
+  color: var(--color-green-500);
+}
+
+.stream-chat__sender-name {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-secondary);
+}
+
+.stream-chat__sender-name--vip {
+  color: var(--color-gold);
+}
+
+.stream-chat__sender-name--mod {
+  color: var(--color-green-500);
+}
+
+.stream-chat__timestamp {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  margin-inline-start: auto;
+}
+
+/* Message text */
+.stream-chat__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  word-wrap: break-word;
+  margin: 0;
+}
+
+.stream-chat__amount {
+  display: inline-block;
+  margin-inline-start: var(--spacing-xs);
+  padding: 1px 6px;
+  background: var(--color-gold);
+  border-radius: var(--radius-xs);
+  color: var(--color-base-0);
+  font-size: 11px;
+  font-weight: var(--font-bold);
+}
+
+/* Chat input */
+.stream-chat__input-form {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-block-start: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-elevated);
+}
+
+.stream-chat__input {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-cyan-400);
+  }
+}
+
+.stream-chat__send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  background: var(--gradient-cta);
+  border: none;
+  border-radius: 50%;
+  color: var(--color-base-0);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    opacity: 0.9;
+  }
+}
+
+.stream-chat__send-icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* ============================================
+   PLAY TOGETHER WIDGET
+   ============================================ */
+
+.play-together {
+  background: var(--color-surface-base);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.play-together--inactive {
+  opacity: 0.6;
+}
+
+/* Header */
+.play-together__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.play-together__header-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-cyan-bright);
+}
+
+.play-together__header-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.play-together__header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 2px 8px;
+  background: var(--color-error);
+  border-radius: var(--radius-xs);
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  color: var(--color-base-100);
+}
+
+.play-together__status-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--color-base-100);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Game info */
+.play-together__game {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.play-together__game-thumbnail {
+  inline-size: 60px;
+  block-size: 80px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.play-together__game-info {
+  flex: 1;
+}
+
+.play-together__game-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.play-together__game-streamer {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Stats */
+.play-together__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.play-together__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.play-together__stat-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--color-text-muted);
+}
+
+.play-together__stat-icon--currency {
+  color: var(--color-green-400);
+}
+
+.play-together__stat-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-together__stat-label {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+/* Participants progress */
+.play-together__participants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.play-together__participants-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.play-together__participants-percent {
+  color: var(--color-cyan-bright);
+}
+
+.play-together__progress {
+  block-size: 6px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.play-together__progress-fill {
+  block-size: 100%;
+  background: var(--gradient-cta);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+/* Last win */
+.play-together__last-win {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: linear-gradient(90deg, oklch(from var(--color-green-500) l c h / 0.2) 0%, transparent 100%);
+  border-radius: var(--radius-sm);
+}
+
+.play-together__last-win-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.play-together__last-win-amount {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-green-400);
+}
+
+/* Action button */
+.play-together__action {
+  margin-block-start: var(--spacing-xs);
+}
+
+.play-together__button {
+  gap: var(--spacing-sm);
+}
+
+.play-together__button-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.play-together__button--leave {
+  border-color: var(--color-green-500);
+  color: var(--color-green-500);
+}
+
+/* Info text */
+.play-together__info {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* Inactive state message */
+.play-together__inactive-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.play-together__status-reason {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-block-start: var(--spacing-xs);
+}
+
+/* Game participants */
+.play-together__game-participants {
+  font-size: var(--text-xs);
+  color: var(--color-cyan-bright);
+  margin: var(--spacing-xs) 0 0;
+}
+
+/* ============================================
+   PLAY TOGETHER - CURRENCY SWITCHER
+   ============================================ */
+
+.play-together__currency-switcher {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.play-together__currency-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+
+  &:not(:disabled):hover {
+    background: var(--color-hover-overlay);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.play-together__currency-btn--active {
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-weight: var(--font-bold);
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--color-base-0) 20%, transparent);
+}
+
+.play-together__currency-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+/* ============================================
+   PLAY TOGETHER - BET & ROUNDS SELECTORS
+   ============================================ */
+
+.play-together__selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+}
+
+.play-together__bet-selector,
+.play-together__rounds-selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.play-together__selector-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.play-together__stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.play-together__stepper-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  background: var(--color-surface-base);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+
+  &:not(:disabled):hover {
+    background: var(--color-hover-overlay);
+    color: var(--color-cyan-bright);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.play-together__stepper-icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.play-together__stepper-value {
+  min-inline-size: 80px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-surface-base);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   PLAY TOGETHER - BALANCE
+   ============================================ */
+
+.play-together__balance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+}
+
+.play-together__balance-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.play-together__balance-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-together__balance-value--low {
+  color: var(--color-error);
+}
+
+/* ============================================
+   PLAY TOGETHER - SESSION INFO
+   ============================================ */
+
+.play-together__session-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.play-together__info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  justify-content: center;
+}
+
+.play-together__info-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--color-text-muted);
+}
+
+.play-together__info-icon--trophy {
+  color: var(--color-gold);
+}
+
+.play-together__info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.play-together__info-label {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.play-together__info-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-together__info-value--highlight {
+  color: var(--color-gold);
+}
+
+.play-together__info-value--win {
+  color: var(--color-green-400);
+}
+
+/* ============================================
+   PLAY TOGETHER - MULTIPLIER HISTORY
+   ============================================ */
+
+.play-together__multiplier-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.play-together__history-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.play-together__history-empty {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--spacing-sm);
+}
+
+.play-together__history-list {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.play-together__history-item {
+  min-inline-size: 48px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-together__history-item--zero {
+  opacity: 0.5;
+}
+
+.play-together__history-item--big {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-medium));
+  color: var(--color-base-0);
+}
+
+.play-together__history-item--mega {
+  background: linear-gradient(135deg, var(--color-pink-500), var(--color-pink-400));
+  color: var(--color-base-100);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* ============================================
+   PLAY TOGETHER - WIN NOTIFICATION
+   ============================================ */
+
+.play-together__win-notification {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  background: color-mix(in oklch, var(--color-base-0) 85%, transparent);
+  border-radius: var(--radius-lg);
+  z-index: 10;
+}
+
+.play-together__win-title {
+  font-size: var(--text-lg);
+  font-weight: 900;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.play-together__win-notification--big .play-together__win-title {
+  font-size: var(--text-xl);
+  color: var(--color-gold);
+  text-shadow: 0 0 20px var(--color-gold);
+}
+
+.play-together__win-notification--mega .play-together__win-title {
+  font-size: var(--text-2xl);
+  color: var(--color-pink-400);
+  text-shadow: 0 0 30px var(--color-pink-400);
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+.play-together__win-multiplier {
+  font-size: 1.875rem;
+  font-weight: 900;
+  color: var(--color-base-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-together__win-notification--big .play-together__win-multiplier {
+  font-size: 48px;
+  color: var(--color-gold);
+}
+
+.play-together__win-notification--mega .play-together__win-multiplier {
+  font-size: 56px;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-pink-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.play-together__win-amount {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-green-400);
+}
+
+.play-together__win-notification--big .play-together__win-amount,
+.play-together__win-notification--mega .play-together__win-amount {
+  font-size: var(--text-xl);
+}
+
+/* Stop button */
+.play-together__button--stop {
+  border-color: var(--color-error);
+  color: var(--color-error);
+
+  &:hover {
+    background: oklch(from var(--color-error) l c h / 0.1);
+  }
+}
+
+/* ============================================
+   PLAY TOGETHER COMPACT (Mobile) - UPDATED
+   ============================================ */
+
+.play-together-compact__multiplier {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-gold);
+  border-radius: var(--radius-sm);
+  color: var(--color-base-0);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+}
+
+.play-together-compact__trophy {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+/* ============================================
+   PLAY TOGETHER COMPACT (Mobile)
+   ============================================ */
+
+.play-together-compact {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  inline-size: 100%;
+  padding: var(--spacing-md);
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-cyan-400);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+
+  &:not(:disabled):hover {
+    background: var(--color-surface-elevated);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.play-together-compact--joined {
+  border-color: var(--color-green-500);
+}
+
+.play-together-compact__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  background: var(--gradient-cta);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.play-together-compact--joined .play-together-compact__icon {
+  background: var(--color-green-500);
+}
+
+.play-together-compact__icon-svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--color-base-0);
+}
+
+.play-together-compact__content {
+  flex: 1;
+  text-align: start;
+}
+
+.play-together-compact__title {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+}
+
+.play-together-compact__game {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   STREAM HEADER
+   ============================================ */
+
+.stream-header {
+  padding: var(--spacing-md);
+  background: var(--color-surface-header);
+}
+
+.stream-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--spacing-md);
+}
+
+.stream-header__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  background: var(--color-surface-elevated);
+  border: none;
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-default);
+
+  &:hover {
+    background: var(--color-surface-base);
+  }
+}
+
+.stream-header__back-icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.stream-header__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.stream-header__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  background: var(--color-surface-elevated);
+  border: none;
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-default);
+
+  &:hover {
+    background: var(--color-surface-base);
+  }
+}
+
+.stream-header__action-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+/* Creator info */
+.stream-header__creator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-block-end: var(--spacing-md);
+}
+
+.stream-header__avatar {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-cyan-400);
+}
+
+.stream-header__creator-info {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.stream-header__creator-name {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+}
+
+.stream-header__verified {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--color-cyan-400);
+}
+
+.stream-header__creator-handle {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.stream-header__creator-followers {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.stream-header__follow-btn {
+  flex-shrink: 0;
+}
+
+.stream-header__follow-icon {
+  inline-size: 16px;
+  block-size: 16px;
+  margin-inline-end: var(--spacing-xs);
+}
+
+/* Title section */
+.stream-header__title-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.stream-header__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--leading-tight);
+}
+
+.stream-header__category {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  inline-size: fit-content;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

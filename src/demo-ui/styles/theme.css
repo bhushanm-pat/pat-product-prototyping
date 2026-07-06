@@ -1,0 +1,149 @@
+/**
+ * THEME - Semantic Variables for Demo UI
+ * Scoped to [data-demo-ui] for complete isolation from PlayFame
+ */
+
+@import './tokens.css';
+
+/* DARK MODE (default) */
+[data-demo-ui] {
+  /* BACKGROUNDS */
+  --bg-app: var(--token-slate-1000);
+  --bg-panel: oklch(from var(--token-slate-950) l c h / 0.75);
+  --bg-surface: var(--token-slate-900);
+  --bg-elevated: var(--token-slate-800);
+  --bg-glass: oklch(from var(--token-slate-900) l c h / 0.6);
+  --bg-hover: oklch(100% 0 0 / 0.08);
+  --bg-active: oklch(100% 0 0 / 0.12);
+  --bg-overlay: oklch(0% 0 0 / 0.6);
+  --bg-secondary: var(--bg-surface);
+  --bg-tertiary: var(--bg-elevated);
+
+  /* TEXT */
+  --text-primary: var(--token-slate-50);
+  --text-secondary: var(--token-slate-400);
+  --text-tertiary: var(--token-slate-600);
+  --text-muted: var(--token-slate-500);
+  --text-inverse: var(--token-slate-950);
+
+  /* BORDERS */
+  --border-subtle: oklch(100% 0 0 / 0.08);
+  --border-default: oklch(100% 0 0 / 0.12);
+  --border-strong: oklch(100% 0 0 / 0.2);
+  --border-highlight: var(--border-strong);
+
+  /* PANEL ALIASES */
+  --panel-bg: var(--bg-panel);
+  --panel-border: var(--border-default);
+  --panel-header: var(--bg-hover);
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px oklch(0% 0 0 / 0.2);
+  --shadow-lg: 0 4px 12px -2px oklch(0% 0 0 / 0.4);
+  --shadow-xl: 0 8px 24px -4px oklch(0% 0 0 / 0.5);
+  --shadow-soft: var(--shadow-md);
+  --shadow-hard: var(--shadow-lg);
+
+  /* ACCENT COLOR */
+  --theme-accent: oklch(var(--token-accent-l) var(--token-accent-c) var(--token-accent-h));
+  --theme-accent-glow: var(--theme-accent);
+  --accent-subtle: oklch(from var(--theme-accent) l c h / 0.15);
+  --accent-muted: oklch(from var(--theme-accent) l c h / 0.3);
+  --focus-ring: var(--theme-accent);
+
+  /* STATUS: DANGER */
+  --bg-danger: oklch(from var(--token-red-500) l c h / 0.15);
+  --bg-danger-solid: var(--token-red-600);
+  --text-danger: var(--token-red-400);
+  --border-danger: oklch(from var(--token-red-500) l c h / 0.3);
+
+  /* STATUS: SUCCESS */
+  --bg-success: oklch(from var(--token-green-500) l c h / 0.15);
+  --bg-success-solid: var(--token-green-500);
+  --text-success: var(--token-green-400);
+  --border-success: oklch(from var(--token-green-500) l c h / 0.3);
+
+  /* STATUS: WARNING */
+  --bg-warning: oklch(from var(--token-amber-500) l c h / 0.15);
+  --bg-warning-solid: var(--token-amber-500);
+  --text-warning: var(--token-amber-400);
+  --border-warning: oklch(from var(--token-amber-500) l c h / 0.3);
+
+  /* LEGACY COMPATIBILITY */
+  --color-glass: var(--bg-glass);
+  --color-accent: var(--theme-accent);
+  --color-accent-glow: var(--theme-accent-glow);
+  --color-background: var(--bg-panel);
+  --color-border: var(--border-default);
+  --accent: var(--theme-accent);
+}
+
+/* LIGHT MODE OVERRIDES */
+[data-demo-ui][data-mode='light'] {
+  --bg-app: var(--token-slate-50);
+  --bg-panel: oklch(from var(--token-slate-0) l c h / 0.85);
+  --bg-surface: var(--token-slate-100);
+  --bg-elevated: var(--token-slate-0);
+  --bg-glass: oklch(from var(--token-slate-100) l c h / 0.7);
+  --bg-hover: oklch(0% 0 0 / 0.05);
+  --bg-active: oklch(0% 0 0 / 0.1);
+  --bg-overlay: oklch(0% 0 0 / 0.4);
+  --bg-secondary: var(--bg-surface);
+  --bg-tertiary: var(--bg-elevated);
+
+  --text-primary: var(--token-slate-900);
+  --text-secondary: var(--token-slate-600);
+  --text-tertiary: var(--token-slate-500);
+  --text-muted: var(--token-slate-400);
+  --text-inverse: var(--token-slate-50);
+
+  --border-subtle: oklch(0% 0 0 / 0.06);
+  --border-default: oklch(0% 0 0 / 0.12);
+  --border-strong: oklch(0% 0 0 / 0.2);
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px oklch(0% 0 0 / 0.08);
+  --shadow-lg: 0 8px 20px -4px oklch(0% 0 0 / 0.12);
+  --shadow-xl: 0 12px 32px -6px oklch(0% 0 0 / 0.15);
+
+  --text-danger: var(--token-red-600);
+  --text-success: var(--token-green-600);
+  --text-warning: var(--token-amber-600);
+
+  --color-glass: var(--bg-glass);
+  --color-accent: var(--theme-accent);
+  --color-accent-glow: var(--theme-accent-glow);
+  --color-background: var(--bg-panel);
+  --color-border: var(--border-default);
+  --accent: var(--theme-accent);
+}
+
+/* ACCENT GLOW OVERRIDES */
+[data-demo-ui][data-accent='cyan'] {
+  --theme-accent-glow: var(--token-glow-cyan);
+}
+
+[data-demo-ui][data-accent='green'] {
+  --theme-accent-glow: var(--token-glow-green);
+}
+
+[data-demo-ui][data-accent='magenta'] {
+  --theme-accent-glow: var(--token-glow-magenta);
+}
+
+[data-demo-ui][data-accent='orange'] {
+  --theme-accent-glow: var(--token-glow-orange);
+}
+
+[data-demo-ui][data-accent='blue'] {
+  --theme-accent-glow: var(--token-glow-blue);
+}
+
+[data-demo-ui][data-accent='violet'] {
+  --theme-accent-glow: var(--token-glow-violet);
+}
+
+[data-demo-ui][data-accent='red'] {
+  --theme-accent-glow: var(--token-glow-red);
+}

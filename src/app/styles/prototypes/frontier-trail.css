@@ -1,0 +1,1343 @@
+/* Frontier Trail — Trail Meter strip (game page) + Journal tile (MB lobby).
+   Wild-west leather-and-brass treatment built from brand tokens only. */
+
+/* ─── Trail Meter strip ─── */
+
+/* In normal flow at the bottom of the game column. (Was a fixed overlay
+   working around the page's old h-screen overflow — that root cause is
+   fixed, so the strip sits honestly below the jackpot bottom bar.) */
+[data-app] .trail-meter-layer {
+  inline-size: 100%;
+  padding: 4px 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+[data-app] .trail-meter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 32px;
+  flex: none;
+  border-radius: 8px;
+  padding-inline: 10px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-surface-elevated) 92%, var(--color-accent-secondary)),
+    color-mix(in oklch, var(--color-surface-card) 86%, var(--color-accent-secondary))
+  );
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 32%, transparent);
+  color: var(--color-text-primary);
+}
+
+[data-app] .trail-meter__lead {
+  display: inline-flex;
+  color: var(--color-accent-secondary);
+  flex: none;
+}
+
+[data-app] .trail-meter--near-full .trail-meter__lead {
+  color: var(--color-accent-primary);
+}
+
+[data-app] .trail-meter__label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  flex: none;
+}
+
+[data-app] .trail-meter__title {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-secondary-75);
+}
+
+[data-app] .trail-meter__caption {
+  font-size: 9px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: color-mix(in oklch, var(--color-text-primary) 82%, transparent);
+}
+
+[data-app] .trail-meter__track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  justify-content: center;
+}
+
+[data-app] .trail-meter__tick {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--color-text-secondary) 28%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 30%, transparent);
+  transition:
+    background 150ms,
+    transform 150ms;
+}
+
+[data-app] .trail-meter__tick--filled {
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary));
+  border-color: color-mix(in oklch, var(--color-accent-primary) 70%, transparent);
+  transform: scale(1.1);
+}
+
+[data-app] .trail-meter--near-full .trail-meter__tick--filled {
+  animation: trail-meter-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes trail-meter-pulse {
+  0%,
+  100% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+[data-app] .trail-meter__count {
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-primary);
+  flex: none;
+}
+
+[data-app] .trail-meter__cap {
+  font-size: 9px;
+  font-weight: 700;
+  color: color-mix(in oklch, var(--color-text-primary) 78%, transparent);
+  flex: none;
+  white-space: nowrap;
+}
+
+[data-app] .trail-meter__cap--locked {
+  color: var(--color-accent-secondary-75);
+}
+
+[data-app] .trail-meter--capped {
+  opacity: 0.82;
+}
+
+[data-app] .trail-meter--capped .trail-meter__tick--filled {
+  background: color-mix(in oklch, var(--color-accent-secondary) 38%, var(--color-surface-card));
+  border-color: color-mix(in oklch, var(--color-accent-secondary) 30%, transparent);
+  transform: none;
+}
+
+[data-app] .trail-meter__grant {
+  position: absolute;
+  inset-block-start: -22px;
+  inset-inline-end: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--shop-new-text-on-gold, var(--color-text-primary));
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+  white-space: nowrap;
+}
+
+/* ─── Journal tile (lobby meta block) ─── */
+
+[data-app] .frontier-tile {
+  container-type: inline-size;
+  margin-block: 10px 4px;
+  color: var(--color-text-primary);
+}
+
+[data-app] .frontier-tile__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  inline-size: 100%;
+  padding: 12px;
+  text-align: start;
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 38%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+  background-image: url('/assets/images/albums/frontier/banner.webp');
+  background-size: cover;
+  background-position: center 30%;
+  cursor: pointer;
+}
+
+[data-app] .frontier-tile__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-surface-base) 88%, transparent),
+    color-mix(in oklch, var(--color-surface-base) 45%, transparent) 60%,
+    color-mix(in oklch, var(--color-surface-base) 20%, transparent)
+  );
+  pointer-events: none;
+}
+
+[data-app] .frontier-tile__head,
+[data-app] .frontier-tile__title,
+[data-app] .frontier-tile__progress,
+[data-app] .frontier-tile__actions,
+[data-app] .frontier-tile__hint {
+  position: relative;
+}
+
+[data-app] .frontier-tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-app] .frontier-tile__eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+[data-app] .frontier-tile__timer {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  background: color-mix(in oklch, var(--color-surface-elevated) 78%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 36%, transparent);
+  white-space: nowrap;
+}
+
+[data-app] .frontier-tile__timer--soon {
+  color: var(--color-accent-primary);
+  border-color: color-mix(in oklch, var(--color-accent-primary) 55%, transparent);
+}
+
+[data-app] .frontier-tile__timer--ended {
+  opacity: 0.85;
+}
+
+[data-app] .frontier-tile__title {
+  font-size: clamp(1.25rem, 4cqi + 0.6rem, 1.6rem);
+  line-height: 1.05;
+  color: var(--color-text-primary);
+}
+
+[data-app] .frontier-tile__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-app] .frontier-tile__progress-bar {
+  position: relative;
+  flex: 1 1 auto;
+  block-size: 8px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-surface-elevated) 72%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 28%, transparent);
+  overflow: hidden;
+}
+
+[data-app] .frontier-tile__progress-fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-accent-secondary), var(--color-accent-primary));
+}
+
+[data-app] .frontier-tile__progress-text {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+[data-app] .frontier-tile__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Status chip, not a button: tinted label with a state dot — must never read
+   as clickable next to the real CTA */
+[data-app] .frontier-tile__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  background: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 16%, transparent);
+}
+
+[data-app] .frontier-tile__badge::before {
+  content: '';
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 999px;
+  background: currentcolor;
+}
+
+[data-app] .frontier-tile__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  background: color-mix(in oklch, var(--color-surface-elevated) 82%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 45%, transparent);
+}
+
+/* Primary action uses the brand CTA style (MB: flat green, black label) */
+[data-app] .frontier-tile__cta--primary {
+  color: var(--color-cta-text, var(--color-text-primary));
+  background: var(
+    --gradient-cta,
+    linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75))
+  );
+  border-color: transparent;
+}
+
+[data-app] .frontier-tile__hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Drawer icon dot ─── */
+
+[data-app] .trail-journal-drawer-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+[data-app] .trail-journal-drawer-icon__dot {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: -3px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  border: 1px solid var(--color-surface-base);
+}
+
+/* ─── Trail Journal page ─── */
+
+[data-app] .frontier-journal {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 8px 24px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-album-accent-deep, var(--color-surface-base)) 14%, var(--color-surface-base)),
+    var(--color-surface-base) 320px
+  );
+  color: var(--color-text-primary);
+  min-block-size: 100%;
+}
+
+[data-app] .frontier-journal__hero {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 42%, transparent);
+}
+
+[data-app] .frontier-journal__hero-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 170px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+[data-app] .frontier-journal__hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-surface-base) 18%, transparent),
+    color-mix(in oklch, var(--color-surface-base) 86%, transparent)
+  );
+}
+
+[data-app] .frontier-journal__hero-content {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-app] .frontier-journal__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 7cqi, 2.1rem);
+  line-height: 1;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .frontier-journal__subtitle {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+[data-app] .frontier-journal__rewards {
+  display: flex;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+
+[data-app] .frontier-journal__reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-surface-base) 72%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 40%, transparent);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+[data-app] .frontier-journal__reward img {
+  inline-size: 14px;
+  block-size: 14px;
+  object-fit: contain;
+}
+
+[data-app] .frontier-journal__reward-label {
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+
+[data-app] .frontier-journal__timer {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  background: color-mix(in oklch, var(--color-surface-base) 82%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 50%, transparent);
+}
+
+[data-app] .frontier-journal__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-app] .frontier-journal__progress-bar {
+  position: relative;
+  flex: 1 1 auto;
+  block-size: 10px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-surface-elevated) 86%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 30%, transparent);
+  overflow: hidden;
+}
+
+[data-app] .frontier-journal__progress-fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--color-album-accent-strong, var(--color-accent-secondary)),
+    var(--color-album-accent, var(--color-accent-primary))
+  );
+}
+
+[data-app] .frontier-journal__progress-text {
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-app] .frontier-journal__rail {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(
+      in oklch,
+      var(--color-album-accent-deep, var(--color-surface-elevated)) 30%,
+      var(--color-surface-elevated)
+    ),
+    var(--color-surface-elevated)
+  );
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 28%, transparent);
+}
+
+[data-app] .frontier-journal__rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  block-size: 60px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--color-surface-card) 80%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 24%, transparent);
+}
+
+[data-app] .frontier-journal__rail-btn:disabled {
+  opacity: 0.55;
+}
+
+[data-app] .frontier-journal__rail-btn--wide {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+[data-app] .frontier-journal__rail-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+[data-app] .frontier-journal__rail-icon img {
+  inline-size: 30px;
+  block-size: 30px;
+  object-fit: contain;
+}
+
+[data-app] .frontier-journal__star--lit {
+  filter: drop-shadow(0 0 6px var(--color-album-star-glow, transparent));
+}
+
+[data-app] .frontier-journal__rail-badge {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: -7px;
+  min-inline-size: 16px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--shop-new-text-on-gold, var(--color-text-primary));
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+}
+
+[data-app] .frontier-journal__rail-label {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+
+[data-app] .frontier-journal__rail-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  inline-size: 100%;
+}
+
+[data-app] .frontier-journal__rail-meter-top {
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-app] .frontier-journal__rail-meter-bar {
+  block-size: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-surface-base) 70%, transparent);
+  overflow: hidden;
+}
+
+[data-app] .frontier-journal__rail-meter-fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--color-album-accent-strong, var(--color-accent-secondary)),
+    var(--color-album-accent-bright, var(--color-accent-primary))
+  );
+}
+
+[data-app] .frontier-journal__rail-meter-sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+[data-app] .frontier-journal__callout {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--shop-new-text-on-gold, var(--color-text-primary));
+  background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+  animation: frontier-callout-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes frontier-callout-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+[data-app] .frontier-journal__wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+[data-app] .frontier-journal__set {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px 10px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-surface-elevated) 92%, var(--color-album-accent, transparent)),
+    var(--color-surface-card)
+  );
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 26%, transparent);
+}
+
+[data-app] .frontier-journal__set--claimable {
+  border-color: var(--color-album-accent, var(--color-accent-primary));
+}
+
+[data-app] .frontier-journal__set--claimable .frontier-journal__set-tag {
+  animation: frontier-set-tag-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes frontier-set-tag-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+[data-app] .frontier-journal__set--done {
+  opacity: 0.78;
+}
+
+[data-app] .frontier-journal__set--empty {
+  opacity: 0.62;
+}
+
+[data-app] .frontier-journal__set-tag {
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-end: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--shop-new-text-on-gold, var(--color-text-primary));
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+}
+
+[data-app] .frontier-journal__set--one-away .frontier-journal__set-tag {
+  color: var(--color-text-primary);
+  background: color-mix(in oklch, var(--color-surface-elevated) 88%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 55%, transparent);
+}
+
+[data-app] .frontier-journal__set--done .frontier-journal__set-tag {
+  color: var(--color-text-secondary);
+  background: color-mix(in oklch, var(--color-surface-elevated) 88%, transparent);
+  border: 1px solid var(--color-border-subtle, transparent);
+}
+
+[data-app] .frontier-journal__set-img {
+  inline-size: 86px;
+  block-size: 86px;
+  object-fit: contain;
+}
+
+[data-app] .frontier-journal__set--empty .frontier-journal__set-img {
+  filter: saturate(0.45);
+}
+
+[data-app] .frontier-journal__set-name {
+  font-size: 14px;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--color-text-primary);
+  min-block-size: 2.1em;
+  display: flex;
+  align-items: center;
+}
+
+[data-app] .frontier-journal__set-progress {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+[data-app] .frontier-journal__set-dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--color-text-secondary) 30%, transparent);
+}
+
+[data-app] .frontier-journal__set-dot--filled {
+  background: var(--color-album-accent, var(--color-accent-primary));
+}
+
+[data-app] .frontier-journal__set-count {
+  margin-inline-start: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Town Events (album promo windows) ─── */
+
+[data-app] .town-events {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block: 2px 4px;
+}
+
+[data-app] .town-events__banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  block-size: 72px;
+  padding-inline: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-cyan-500)) 45%, transparent);
+  background: var(--color-surface-raised);
+}
+
+[data-app] .town-events__art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+}
+
+[data-app] .town-events__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--color-surface-base) 94%, transparent) 0%,
+    color-mix(in oklch, var(--color-surface-base) 74%, transparent) 55%,
+    color-mix(in oklch, var(--color-surface-base) 30%, transparent) 100%
+  );
+}
+
+[data-app] .town-events__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+[data-app] .town-events__name {
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--color-album-accent-bright, var(--color-text-primary));
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-surface-base) 80%, transparent);
+}
+
+[data-app] .town-events__copy {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-surface-base) 90%, transparent);
+}
+
+[data-app] .town-events__countdown {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-block-start: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-surface-base);
+  background: var(--color-album-accent, var(--color-cyan-500));
+}
+
+[data-app] .town-events__line {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: color-mix(in oklch, var(--color-text-primary) 88%, transparent);
+  padding-inline: 2px;
+}
+
+/* Tile eyebrow event chip */
+[data-app] .frontier-tile__event-chip {
+  margin-inline-start: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+/* Strip caption during a live Bonus Meter window */
+[data-app] .trail-meter__caption--event {
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+/* Pack dialog: boom note on the ready screen + stage chip during the deal */
+[data-app] .card-pack-dialog__boom-note {
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  font-weight: 800;
+}
+
+[data-app] .card-pack-dialog__boom-chip {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-surface-base);
+  background: var(--color-album-accent, var(--color-cyan-500));
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--color-album-accent, var(--color-cyan-500)) 45%, transparent);
+}
+
+/* Star exchange: double-stars event chip beside the recycle title */
+[data-app] .pf-star-exchange__event-chip {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--color-surface-base);
+  background: var(--color-album-accent, var(--color-cyan-500));
+}
+
+/* Spotlight promo tag — quieter than CLAIM!, accent-bordered like one-away */
+[data-app] .frontier-journal__set-tag--spotlight {
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  background: color-mix(in oklch, var(--color-surface-elevated) 90%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 60%, transparent);
+}
+
+/* Rail wild horseshoe chip — persistent held pointer */
+[data-app] .frontier-journal__wild-chip {
+  position: absolute;
+  inset-block-end: -6px;
+  inset-inline-start: -10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--color-surface-base);
+  background: var(--color-album-accent, var(--color-accent-primary));
+  box-shadow: 0 1px 4px color-mix(in oklch, var(--color-surface-base) 60%, transparent);
+}
+
+[data-app] .frontier-journal__wild-chip img {
+  inline-size: 12px;
+  block-size: 12px;
+  object-fit: contain;
+}
+
+/* ─── Album Finale (completion claim + ceremony) ─── */
+
+[data-app] .frontier-journal__claim-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+
+[data-app] .frontier-journal__claim-copy {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-album-accent-bright, var(--color-text-primary));
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-surface-base) 80%, transparent);
+}
+
+[data-app] .frontier-journal__claim-btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  color: var(--color-surface-base);
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--color-accent-primary) 50%, transparent);
+}
+
+[data-app] .frontier-journal__claim-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+[data-app] .frontier-journal__claimed-ribbon {
+  align-self: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-surface-base);
+  background: var(--color-album-accent, var(--color-accent-primary));
+}
+
+[data-app] .frontier-journal__reward--claimed {
+  opacity: 0.72;
+}
+
+[data-app] .finale-ceremony {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  inline-size: min(100vw, 390px);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  background: color-mix(in oklch, var(--color-surface-base) 55%, transparent);
+}
+
+[data-app] .finale-ceremony__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--color-album-accent-bright, var(--color-text-primary));
+  text-shadow: 0 2px 8px color-mix(in oklch, var(--color-surface-base) 85%, transparent);
+}
+
+[data-app] .finale-ceremony__rewards {
+  display: flex;
+  gap: 10px;
+}
+
+[data-app] .finale-ceremony__reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  background: color-mix(in oklch, var(--color-surface-elevated) 92%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 55%, transparent);
+}
+
+[data-app] .finale-ceremony__reward img {
+  inline-size: 18px;
+  block-size: 18px;
+  object-fit: contain;
+}
+
+/* ═══ Town Event announce popup — once-per-session lobby marketing dialog ═══ */
+
+[data-app] .town-announce {
+  inline-size: min(100%, 362px);
+  padding: 0 !important;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--color-surface-card, var(--color-surface-raised)) !important;
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 45%, transparent);
+}
+
+[data-app] .town-announce__hero {
+  position: relative;
+  aspect-ratio: 800 / 447;
+  overflow: hidden;
+}
+
+[data-app] .town-announce__art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+[data-app] .town-announce__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklch, var(--color-surface-base) 92%, transparent) 0%,
+    color-mix(in oklch, var(--color-surface-base) 40%, transparent) 45%,
+    transparent 75%
+  );
+}
+
+[data-app] .town-announce__eyebrow {
+  position: absolute;
+  inset-block-end: 44px;
+  inset-inline-start: 16px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .town-announce__name {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: 16px;
+  inset-inline-end: 16px;
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  color: var(--color-text-primary);
+  text-shadow: 0 2px 8px color-mix(in oklch, var(--color-surface-base) 85%, transparent);
+}
+
+[data-app] .town-announce__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 4px;
+}
+
+[data-app] .town-announce__copy {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: color-mix(in oklch, var(--color-text-primary) 92%, transparent);
+}
+
+[data-app] .town-announce__countdown {
+  margin: 0;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 18%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 45%, transparent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .town-announce__others {
+  margin: 0;
+  font-size: 0.75rem;
+  color: color-mix(in oklch, var(--color-text-primary) 78%, transparent);
+}
+
+[data-app] .town-announce__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px 14px;
+}
+
+/* ═══ Town Events section — MB promotions page listing ═══ */
+
+[data-app] .town-promos {
+  margin-block: 18px 6px;
+}
+
+[data-app] .town-promos__subtitle {
+  margin: -4px 0 10px;
+  font-size: 0.75rem;
+  color: color-mix(in oklch, var(--color-text-primary) 76%, transparent);
+}
+
+[data-app] .town-promos__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Equal-height rows regardless of live/upcoming state (same-type siblings) */
+[data-app] .town-promos__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  block-size: 64px;
+  padding-inline: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 35%, transparent);
+  background: var(--color-surface-raised);
+  cursor: pointer;
+  text-align: start;
+}
+
+[data-app] .town-promos__row[data-live='false'] {
+  border-color: color-mix(in oklch, var(--color-text-primary) 16%, transparent);
+}
+
+[data-app] .town-promos__art {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+[data-app] .town-promos__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+[data-app] .town-promos__name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-app] .town-promos__copy {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: color-mix(in oklch, var(--color-text-primary) 82%, transparent);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-app] .town-promos__status {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-align: end;
+  max-inline-size: 76px;
+  color: color-mix(in oklch, var(--color-text-primary) 76%, transparent);
+}
+
+[data-app] .town-promos__status--live {
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+/* ═══ Season Finale — closed state, vault lines, recap card ═══ */
+
+[data-app] .frontier-journal__timer--ended {
+  background: color-mix(in oklch, var(--color-text-primary) 14%, transparent);
+  color: color-mix(in oklch, var(--color-text-primary) 86%, transparent);
+}
+
+[data-app] .frontier-journal__vault-line {
+  margin: 6px 0 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: color-mix(in oklch, var(--color-text-primary) 88%, transparent);
+  background: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 12%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 35%, transparent);
+}
+
+[data-app] .frontier-journal__vault-line--banked {
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .season-recap__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in oklch, var(--color-surface-base) 72%, transparent);
+}
+
+[data-app] .season-recap {
+  inline-size: min(100%, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background: var(--color-surface-card, var(--color-surface-raised));
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 50%, transparent);
+}
+
+[data-app] .season-recap__eyebrow {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .season-recap__title {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+[data-app] .season-recap__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Equal-height stat tiles (same-type siblings) */
+[data-app] .season-recap__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  block-size: 64px;
+  justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 10%, transparent);
+}
+
+[data-app] .season-recap__stat-value {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .season-recap__stat-label {
+  font-size: 0.6875rem;
+  color: color-mix(in oklch, var(--color-text-primary) 80%, transparent);
+}
+
+[data-app] .season-recap__line {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: color-mix(in oklch, var(--color-text-primary) 90%, transparent);
+}
+
+[data-app] .season-recap__line--credit {
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+  font-weight: 700;
+}
+
+[data-app] .season-recap__line--next {
+  color: color-mix(in oklch, var(--color-text-primary) 72%, transparent);
+}
+
+/* Next-season tease strip: authored pipeline preview inside the recap */
+[data-app] .season-recap__next-tease {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 10%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 30%, transparent);
+}
+
+[data-app] .season-recap__next-art {
+  inline-size: 44px;
+  block-size: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+[data-app] .season-recap__next-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+[data-app] .season-recap__next-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-app] .season-recap {
+    animation: none;
+  }
+}

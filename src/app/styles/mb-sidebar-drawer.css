@@ -1,0 +1,295 @@
+/**
+ * MB SIDEBAR DRAWER STYLES
+ *
+ * @see native/megabonanza/src/navigation/components/DrawerMenu/
+ * @see native/megabonanza/src/theme/theme/navigation.ts
+ *
+ * Drawer colors (from theme):
+ *   bg: base0 (#000)
+ *   sectionMenuBg: sectionsBackground
+ *   linkText: base100 (#fff)
+ *   linkTextSelected: brandAccentPrimary (#ffee33)
+ *   iconSelected: brandAccentPrimary
+ *   icon: base60 (#999)
+ */
+
+/* ============================================
+   DRAWER CONTAINER — ensure opaque background
+   Native: drawer bg base0 (#000)
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .sidebar-drawer {
+  --mb-bottom-bar-height: 54px;
+
+  inset-block-end: var(--mb-bottom-bar-height);
+  background: var(--color-base-0);
+}
+
+/* ============================================
+   DRAWER CONTENT
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-base-0);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   LOGO — native: height 40, marginVertical 12
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__logo-wrap {
+  margin: 12px 0;
+  padding: 4px 16px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__logo-btn {
+  display: flex;
+  align-items: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ============================================
+   WIDGETS SECTION — native: marginTop 12, marginBottom 42, rowGap 20
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__widgets {
+  margin: 12px 0 42px;
+  padding-inline: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============================================
+   BALANCE CARD — GradientBorderBox
+   Native: gradient border [gradientBorderTop, gradientBorderBottom]
+   Inner: padding 12px, bg base0
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-card {
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--gradient-drawer-card-border);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-card-inner {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--color-base-0);
+}
+
+/* Two-column layout: GC+GetCoins | SC+Redeem */
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-row {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__coin-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-amount {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-amount--gc {
+  color: var(--color-gc);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__balance-amount--sc {
+  color: var(--color-sc);
+}
+
+/* Action buttons — GetCoins (primary CTA) + Redeem (secondary) */
+[data-app][data-brand='megabonanza'] .mb-drawer__action-btn {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__action-btn:hover {
+  opacity: 0.9;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__action-btn--primary {
+  background: var(--gradient-action);
+  color: var(--color-action-text);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__action-btn--secondary {
+  background: transparent;
+  border: 1px solid var(--color-base-100);
+  color: var(--color-base-100);
+}
+
+/* ============================================
+   LINKS SECTION
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__links-section {
+  padding: 4px 0;
+}
+
+/* Link item — native: row, py10 pl15, gap 10, icon 20px, text lg/600 lineHeight 30 */
+[data-app][data-brand='megabonanza'] .mb-drawer__link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 10px 12px 10px 15px;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-base-60);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(55%);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link-text {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 30px;
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link--group {
+  cursor: default;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__nested-links {
+  padding-left: 18px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link--nested {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link--nested .mb-drawer__link-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Hover/active: brandAccentPrimary #ffee33 (not lime #DCF254) */
+[data-app][data-brand='megabonanza'] .mb-drawer__link:hover .mb-drawer__link-text {
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link:hover .mb-drawer__link-icon {
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link:hover .mb-drawer__link-img,
+[data-app][data-brand='megabonanza'] .mb-drawer__link--active .mb-drawer__link-img {
+  filter: brightness(0) saturate(100%) invert(88%) sepia(76%) saturate(600%) hue-rotate(358deg) brightness(104%)
+    contrast(104%);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link--active .mb-drawer__link-icon {
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__link--active .mb-drawer__link-text {
+  color: var(--color-accent-primary);
+}
+
+/* Divider */
+[data-app][data-brand='megabonanza'] .mb-drawer__divider {
+  height: 1px;
+  margin: 4px 12px;
+  background-color: var(--color-base-20);
+}
+
+/* ============================================
+   SOCIAL LINKS — native: marginVertical 42
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__social-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 42px 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-base-60);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+[data-app][data-brand='megabonanza'] .mb-drawer__social-link:hover {
+  color: var(--color-base-100);
+}
+
+/* ============================================
+   VERSION — native: fontSize 10, color base40
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-drawer__version {
+  padding: 2px 12px 16px;
+  font-size: 10px;
+  color: var(--color-base-40);
+}

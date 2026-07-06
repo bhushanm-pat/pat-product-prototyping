@@ -1,0 +1,1733 @@
+/**
+ * FlashOfferDialog Styles
+ *
+ * Premium 30-second flash offer popup with animated countdown,
+ * gradient backgrounds, glow effects, and smooth transitions.
+ * Uses CSS custom properties from the theme system (tokens.css).
+ */
+
+/* ============================================
+   DIALOG CONTAINER
+   ============================================ */
+
+.flash-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm);
+  text-align: center;
+  background: transparent;
+  position: relative;
+  overflow: visible;
+}
+
+.flash-offer__inner {
+  inline-size: 100%;
+}
+
+.flash-offer__brand-art {
+  display: none;
+}
+
+.flash-offer__brand-art-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* ============================================
+   TAGLINE BADGE
+   ============================================ */
+
+.flash-offer__tagline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-2xl);
+  background: var(--color-base-5);
+  border: 1px solid var(--color-base-50);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-base-50);
+  text-transform: uppercase;
+  margin-block-end: var(--spacing-md);
+}
+
+/* ============================================
+   COUNTDOWN TIMER
+   Centered circular countdown with ring
+   ============================================ */
+
+.flash-offer__timer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 92px;
+  block-size: 92px;
+  margin-inline: auto;
+  margin-block-end: var(--spacing-md);
+}
+
+/* Ambient glow behind the timer ring */
+.flash-offer__timer::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-cyan-400) l c h / 0.25) 0%,
+    oklch(from var(--color-cyan-400) l c h / 0.12) 40%,
+    oklch(from var(--color-cyan-400) l c h / 0.04) 65%,
+    transparent 80%
+  );
+  animation: flash-offer-timer-glow 2.5s ease-in-out infinite;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+@keyframes flash-offer-timer-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* #1 — Timer glow color escalation at <15s (warning = amber) */
+.flash-offer__timer--warning::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-warning) l c h / 0.3) 0%,
+    oklch(from var(--color-warning) l c h / 0.15) 40%,
+    oklch(from var(--color-warning) l c h / 0.05) 65%,
+    transparent 80%
+  );
+}
+
+/* #1 — Timer glow color escalation at <5s (critical = red) */
+.flash-offer__timer--critical::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-error) l c h / 0.35) 0%,
+    oklch(from var(--color-error) l c h / 0.18) 40%,
+    oklch(from var(--color-error) l c h / 0.06) 65%,
+    transparent 80%
+  );
+  animation: flash-offer-timer-glow-critical 1.5s ease-in-out infinite;
+}
+
+@keyframes flash-offer-timer-glow-critical {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* #8 — Timer shake at <5s (adapted from ButtonFeedbackShakeGentle) */
+.flash-offer__timer--critical {
+  animation: flash-offer-timer-shake 400ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+@keyframes flash-offer-timer-shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.flash-offer__timer-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: conic-gradient(
+    var(--flash-offer-ring-color, var(--color-cyan-bright)) var(--flash-offer-progress, 360deg),
+    var(--color-base-5) 0deg
+  );
+  transition:
+    background 1s linear,
+    box-shadow 0.5s ease;
+  box-shadow: inset 0 0 0 1px oklch(from var(--color-base-100) l c h / 0.14);
+}
+
+.flash-offer__timer-ring::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-base-5);
+  box-shadow: inset 0 0 10px oklch(from var(--color-base-0) l c h / 0.45);
+}
+
+.flash-offer__timer-circle-progress--urgent {
+  --flash-offer-ring-color: var(--color-warning);
+}
+
+.flash-offer__timer-circle-progress--critical {
+  --flash-offer-ring-color: var(--color-error);
+}
+
+.flash-offer__timer-text {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--color-base-100);
+  z-index: 1;
+  text-shadow: 0 0 12px oklch(from var(--color-cyan-400) l c h / 0.4);
+  -webkit-text-stroke: 1.8px var(--color-flash-offer-stroke);
+  paint-order: stroke fill;
+}
+
+.flash-offer__timer-text--urgent {
+  color: var(--color-warning);
+  text-shadow: 0 0 12px oklch(from var(--color-warning) l c h / 0.5);
+  -webkit-text-stroke-color: oklch(from var(--color-warning) l c h / 0.6);
+}
+
+.flash-offer__timer-text--critical {
+  color: var(--color-error);
+  text-shadow: 0 0 12px oklch(from var(--color-error) l c h / 0.6);
+  -webkit-text-stroke-color: oklch(from var(--color-error) l c h / 0.7);
+}
+
+/* ============================================
+   TIMER PAUSED (checkout state)
+   ============================================ */
+
+.flash-offer__timer-paused {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-base-5);
+  border: 1px solid var(--color-base-10);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-base-60);
+  margin-block-end: var(--spacing-md);
+}
+
+.flash-offer__timer-paused-icon {
+  font-size: 14px;
+}
+
+/* ============================================
+   OFFER TITLE
+   ============================================ */
+
+/* #10 — Title letterpress depth */
+.flash-offer__title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-base-100);
+  margin: 0 0 var(--spacing-2xl);
+  line-height: 1.1;
+  text-shadow:
+    0 1px 2px color-mix(in oklch, var(--color-base-0) 50%, transparent),
+    0 -1px 0 color-mix(in oklch, var(--color-base-100) 6%, transparent);
+}
+
+/* ============================================
+   DISCOUNT BADGE
+   ============================================ */
+
+.flash-offer__discount-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-2xl);
+  background: var(--color-flash-offer-savings);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-base-5);
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+  animation: flash-offer-badge-pulse 3s ease-in-out infinite;
+}
+
+/* #4 — Discount badge heartbeat + #7 periodic attention flash */
+@keyframes flash-offer-badge-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+/* #3 — Badge urgency: faster heartbeat at <10s */
+.flash-offer__discount-badge--urgent {
+  animation: flash-offer-badge-pulse-urgent 1.2s ease-in-out infinite;
+}
+
+/* RN-portable: opacity instead of filter: brightness */
+@keyframes flash-offer-badge-pulse-urgent {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+/* ============================================
+   OFFER CARD
+   ============================================ */
+
+.flash-offer__card {
+  position: relative;
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
+  border-radius: 16px;
+  background: var(--color-base-5);
+  border: 1px solid transparent;
+  box-shadow: 0 8px 32px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+  margin-block-end: var(--spacing-2xl);
+}
+
+/* #3 — Card urgency state at <10s: warmer border */
+.flash-offer__card--urgent {
+  border-color: oklch(from var(--color-base-20) l c h / 0.5);
+  transition: border-color 0.8s ease;
+}
+
+/* #3 — Card glass shimmer (single sweep on mount) */
+.flash-offer__card-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flash-offer__card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    color-mix(in oklch, var(--color-base-100) 3%, transparent) 45%,
+    color-mix(in oklch, var(--color-base-100) 6%, transparent) 50%,
+    color-mix(in oklch, var(--color-base-100) 3%, transparent) 55%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: flash-offer-shimmer 1s ease-out 1.5s forwards;
+}
+
+@keyframes flash-offer-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   REWARD GRID
+   Adaptive layout: 1→full, 2→row, 3→full+row, 4→2×2
+   ============================================ */
+
+.flash-offer__reward-grid {
+  display: grid;
+  gap: 8px;
+  margin-block-end: var(--spacing-sm);
+}
+
+.flash-offer__reward-grid--1 {
+  grid-template-columns: 1fr;
+}
+
+.flash-offer__reward-grid--2col {
+  grid-template-columns: 1fr 1fr;
+}
+
+.flash-offer__reward-grid--3 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flash-offer__reward-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.flash-offer__reward-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: var(--spacing-md) var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-base-10);
+  min-block-size: 79px;
+}
+
+.flash-offer__reward-item--full {
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+.flash-offer__reward-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Icon gentle float — RN-portable (transform + opacity only) */
+.flash-offer__reward-icon {
+  inline-size: 32px;
+  block-size: 32px;
+  object-fit: contain;
+  animation: flash-offer-coin-float 3.5s ease-in-out infinite;
+}
+
+@keyframes flash-offer-coin-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.flash-offer__reward-amount {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: var(--color-base-100);
+  text-shadow:
+    0 1px 3px color-mix(in oklch, var(--color-base-0) 50%, transparent),
+    0 0 8px oklch(from var(--color-base-30) l c h / 0.3);
+}
+
+.flash-offer__reward-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-base-40);
+}
+
+/* ============================================
+   PRICING
+   ============================================ */
+
+.flash-offer__pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-base-0);
+}
+
+.flash-offer__pricing-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+/* #9 — Strikethrough draw-on */
+.flash-offer__old-price {
+  position: relative;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-base-30);
+  text-decoration: none;
+}
+
+.flash-offer__old-price::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -2px;
+  inset-inline-end: -2px;
+  inset-block-start: 50%;
+  block-size: 1.5px;
+  background: oklch(from var(--color-error) l c h / 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: flash-offer-strike 0.3s ease-out 0.6s forwards;
+}
+
+@keyframes flash-offer-strike {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* #6 — "Was" anchor label */
+.flash-offer__was-label {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-base-25);
+  text-transform: uppercase;
+  margin-inline-end: 3px;
+}
+
+.flash-offer__price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--color-cyan-bright);
+  text-shadow: 0 0 16px oklch(from var(--color-cyan-400) l c h / 0.4);
+  display: inline-block;
+}
+
+/* #2 — "You save $X" callout (Anchoring Bias) */
+.flash-offer__savings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-flash-offer-savings);
+  text-shadow: 0 0 10px oklch(from var(--color-flash-offer-savings) l c h / 0.3);
+}
+
+.flash-offer__savings-icon {
+  inline-size: 22px;
+  block-size: 24px;
+  object-fit: contain;
+}
+
+/* ============================================
+   LEGAL BENEFITS BAR
+   Required on every offer: "Live Chat Access" + "Exclusive GC Games"
+   ============================================ */
+
+.flash-offer__benefits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-block-start: var(--spacing-lg);
+}
+
+.flash-offer__benefit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.flash-offer__benefit-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 30px;
+  block-size: 18px;
+  padding-inline: 6px;
+  border: 1px solid var(--color-base-30);
+  border-radius: var(--radius-full);
+  background: oklch(from var(--color-base-0) l c h / 0.62);
+  color: var(--color-base-60);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.flash-offer__benefit-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-base-40);
+  white-space: nowrap;
+}
+
+/* ============================================
+   BUY NOW BUTTON
+   ============================================ */
+
+/* #5 — CTA button glow breathe */
+.flash-offer__buy-button {
+  inline-size: 100%;
+  margin-block-end: var(--spacing-2xl);
+  animation: flash-offer-cta-breathe 2.5s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+/* CTA hover — RN-portable (transform only) */
+.flash-offer__buy-button:hover {
+  transform: scale(1.03);
+  animation-play-state: paused;
+}
+
+/* RN-portable: opacity breathe instead of filter: drop-shadow */
+@keyframes flash-offer-cta-breathe {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* "No thanks" dismiss link */
+.flash-offer__dismiss {
+  all: unset;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-base-50);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: oklch(from var(--color-base-50) l c h / 0.4);
+  transition:
+    color var(--duration-fast) var(--ease-default),
+    text-decoration-color var(--duration-fast) var(--ease-default);
+}
+
+.flash-offer__dismiss:hover {
+  color: var(--color-base-60);
+  text-decoration-color: oklch(from var(--color-base-50) l c h / 0.6);
+}
+
+/* ============================================
+   CHECKOUT VIEW
+   ============================================ */
+
+.flash-offer__checkout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+  background: color-mix(in oklch, var(--color-base-0) 90%, transparent);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+}
+
+.flash-offer__checkout-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  inline-size: 100%;
+  margin-block-end: var(--spacing-md);
+}
+
+.flash-offer__checkout-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-base-50);
+}
+
+.flash-offer__checkout-offer-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-base-100);
+}
+
+/* Order summary card */
+.flash-offer__summary {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-base-5);
+  border: 1px solid var(--color-base-20);
+  margin-block-end: var(--spacing-lg);
+}
+
+.flash-offer__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 14px;
+}
+
+.flash-offer__summary-currency {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.flash-offer__summary-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  object-fit: contain;
+}
+
+.flash-offer__summary-label {
+  color: var(--color-base-60);
+  font-weight: 600;
+}
+
+.flash-offer__summary-value {
+  font-weight: 700;
+  color: var(--color-base-100);
+}
+
+.flash-offer__summary-total {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-cyan-bright);
+  font-size: 20px;
+}
+
+.flash-offer__summary-divider {
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-base-10), transparent);
+  margin-block: var(--spacing-xs);
+}
+
+/* Payment method selector */
+.flash-offer__payment-section {
+  inline-size: 100%;
+  margin-block-end: var(--spacing-lg);
+}
+
+.flash-offer__payment-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-base-50);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-block-end: var(--spacing-sm);
+  text-align: start;
+}
+
+.flash-offer__payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.flash-offer__payment-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-base-10);
+  background-color: var(--color-base-5);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default);
+  block-size: auto;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.flash-offer__payment-option:hover {
+  border-color: var(--color-base-20);
+  background-color: var(--color-base-5);
+}
+
+.flash-offer__payment-option--selected {
+  border-color: var(--color-cyan-bright);
+  background-color: oklch(from var(--color-cyan-400) l c h / 0.1);
+}
+
+.flash-offer__payment-radio {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-base-20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--duration-fast) var(--ease-default);
+}
+
+.flash-offer__payment-radio--selected {
+  border-color: var(--color-cyan-bright);
+}
+
+.flash-offer__payment-radio-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-cyan-bright);
+}
+
+.flash-offer__payment-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-base-100);
+}
+
+/* Checkout buttons */
+.flash-offer__checkout-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  inline-size: 100%;
+}
+
+/* ============================================
+   PROCESSING VIEW
+   ============================================ */
+
+.flash-offer__processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: center;
+  background: color-mix(in oklch, var(--color-base-0) 90%, transparent);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  min-block-size: 240px;
+  gap: var(--spacing-lg);
+}
+
+.flash-offer__spinner {
+  inline-size: 48px;
+  block-size: 48px;
+  border: 3px solid var(--color-base-5);
+  border-block-start-color: var(--color-cyan-bright);
+  border-radius: var(--radius-full);
+  animation: flash-offer-spin 0.7s linear infinite;
+  box-shadow: 0 0 8px oklch(from var(--color-cyan-400) l c h / 0.5);
+}
+
+@keyframes flash-offer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flash-offer__processing-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-base-60);
+}
+
+/* ============================================
+   JACKPOTA BRAND SKIN
+   ============================================ */
+
+[data-app][data-brand='jackpota'] .flash-offer__content {
+  overflow: visible;
+  background: var(--color-base-0);
+  border: 1px solid var(--color-accent-primary);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px oklch(from var(--color-base-100) l c h / 0.08),
+    0 18px 48px oklch(from var(--color-accent-primary) l c h / 0.22);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__close {
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 34px;
+  min-inline-size: 0;
+  block-size: 34px;
+  color: var(--color-accent-primary);
+  background: oklch(from var(--color-base-0) l c h / 0.78);
+  border: 1px solid oklch(from var(--color-accent-primary) l c h / 0.55);
+  border-radius: 999px;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__close:hover {
+  color: var(--color-base-0);
+  background: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer {
+  padding: 0 12px 12px;
+  background:
+    radial-gradient(circle at 50% 0%, oklch(from var(--color-accent-primary) l c h / 0.18), transparent 34%),
+    linear-gradient(180deg, var(--color-base-5) 0%, var(--color-base-0) 58%);
+  border-radius: inherit;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__brand-art {
+  display: block;
+  inline-size: calc(100% + 24px);
+  overflow: hidden;
+  margin-inline: -12px;
+  margin-block: 0 12px;
+  background: var(--color-base-0);
+  border-block-end: 1px solid var(--color-accent-primary);
+  border-radius: 12px 12px 0 0;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__brand-art-image {
+  aspect-ratio: 980 / 1416;
+  object-fit: cover;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__timer,
+[data-app][data-brand='jackpota'] .flash-offer__tagline,
+[data-app][data-brand='jackpota'] .flash-offer__title,
+[data-app][data-brand='jackpota'] .flash-offer__card {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__tagline {
+  color: var(--color-base-0);
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 0 16px oklch(from var(--color-accent-primary) l c h / 0.28);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__title {
+  color: var(--color-base-100);
+  text-shadow:
+    0 1px 0 var(--color-base-0),
+    0 0 18px oklch(from var(--color-accent-primary) l c h / 0.32);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__timer::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-accent-primary) l c h / 0.32) 0%,
+    oklch(from var(--color-accent-primary) l c h / 0.16) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__timer-circle-bg {
+  fill: var(--color-base-0);
+  stroke: var(--color-base-30);
+  stroke-width: 1;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__timer-circle-progress {
+  stroke: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__timer-text {
+  color: var(--color-accent-primary);
+  text-shadow: 0 0 14px oklch(from var(--color-accent-primary) l c h / 0.5);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__card {
+  background: linear-gradient(180deg, var(--color-base-15) 0%, var(--color-base-5) 100%);
+  border-color: oklch(from var(--color-accent-primary) l c h / 0.4);
+  box-shadow:
+    inset 0 1px 0 oklch(from var(--color-base-100) l c h / 0.06),
+    0 14px 34px oklch(from var(--color-base-0) l c h / 0.55);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__card--urgent {
+  border-color: var(--color-warning);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__discount-badge {
+  color: var(--color-base-0);
+  background: var(--color-cyan-bright);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__reward-item,
+[data-app][data-brand='jackpota'] .flash-offer__pricing,
+[data-app][data-brand='jackpota'] .flash-offer__summary,
+[data-app][data-brand='jackpota'] .flash-offer__payment-option {
+  background: var(--color-base-0);
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__reward-amount,
+[data-app][data-brand='jackpota'] .flash-offer__price,
+[data-app][data-brand='jackpota'] .flash-offer__summary-total {
+  color: var(--color-accent-primary);
+  text-shadow: 0 0 14px oklch(from var(--color-accent-primary) l c h / 0.34);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__reward-label,
+[data-app][data-brand='jackpota'] .flash-offer__benefit-text,
+[data-app][data-brand='jackpota'] .flash-offer__summary-label,
+[data-app][data-brand='jackpota'] .flash-offer__payment-label {
+  color: var(--color-base-70);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__savings {
+  color: var(--color-cyan-bright);
+  text-shadow: 0 0 12px oklch(from var(--color-cyan-bright) l c h / 0.26);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__buy-button button,
+[data-app][data-brand='jackpota'] .flash-offer__checkout-actions button {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__primary-action {
+  color: var(--color-base-0);
+  background: linear-gradient(180deg, var(--color-warning) 0%, var(--color-accent-primary) 100%);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 oklch(from var(--color-base-100) l c h / 0.22),
+    0 10px 22px oklch(from var(--color-accent-primary) l c h / 0.28);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__secondary-action {
+  color: var(--color-accent-primary);
+  background: transparent;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__buy-button button > span,
+[data-app][data-brand='jackpota'] .flash-offer__checkout-actions button > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__dismiss {
+  color: var(--color-base-70);
+  text-decoration-color: oklch(from var(--color-accent-primary) l c h / 0.5);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__dismiss:hover {
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__checkout,
+[data-app][data-brand='jackpota'] .flash-offer__processing {
+  background:
+    radial-gradient(circle at 50% 0%, oklch(from var(--color-accent-primary) l c h / 0.18), transparent 36%),
+    var(--color-base-0);
+  border: 1px solid var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__payment-option--selected {
+  border-color: var(--color-accent-primary);
+  background-color: oklch(from var(--color-accent-primary) l c h / 0.12);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__payment-radio--selected {
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__payment-radio-dot {
+  background-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .flash-offer__spinner {
+  border-color: var(--color-base-20);
+  border-block-start-color: var(--color-accent-primary);
+  box-shadow: 0 0 16px oklch(from var(--color-accent-primary) l c h / 0.45);
+}
+
+/* ============================================
+   SPINDOO BRAND SKIN
+   Spindoo remaps the base-* scale to bright brand
+   hues (base-0 is magenta, base-50 is yellow), so
+   every neutral-ramp surface must be repinned to
+   the dark purple panel palette used by Spindoo
+   dialogs (base-25/30/40 wells, base-20 borders,
+   yellow-lime accent, yellow CTA).
+   ============================================ */
+
+[data-app][data-brand='spindoo'] .flash-offer__content {
+  overflow: visible;
+  background: linear-gradient(180deg, var(--color-base-25) 0%, var(--color-base-30) 100%);
+  border: 1px solid var(--color-base-20);
+  border-radius: var(--brand-radius-card);
+  box-shadow:
+    inset 0 1px 0 oklch(from var(--color-base-100) l c h / 0.08),
+    0 18px 48px oklch(from var(--color-base-40) l c h / 0.7);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer {
+  padding: var(--spacing-lg) 12px 12px;
+  background: radial-gradient(circle at 50% 0%, oklch(from var(--color-accent-primary) l c h / 0.1), transparent 36%);
+  border-radius: inherit;
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__close {
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 34px;
+  min-inline-size: 0;
+  block-size: 34px;
+  color: var(--color-base-90);
+  background: oklch(from var(--color-base-40) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+  border-radius: var(--radius-full);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__close:hover {
+  color: var(--color-base-100);
+  background: var(--color-base-40);
+}
+
+/* Timer: yellow-lime accent ring on a dark well */
+[data-app][data-brand='spindoo'] .flash-offer__timer::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-accent-primary) l c h / 0.26) 0%,
+    oklch(from var(--color-accent-primary) l c h / 0.13) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer--warning::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-warning) l c h / 0.3) 0%,
+    oklch(from var(--color-warning) l c h / 0.15) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer--critical::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-error) l c h / 0.35) 0%,
+    oklch(from var(--color-error) l c h / 0.18) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-ring {
+  --flash-offer-ring-color: var(--color-accent-primary);
+
+  background: conic-gradient(
+    var(--flash-offer-ring-color) var(--flash-offer-progress, 360deg),
+    var(--color-base-40) 0deg
+  );
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-circle-progress--urgent {
+  --flash-offer-ring-color: var(--color-warning);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-circle-progress--critical {
+  --flash-offer-ring-color: var(--color-error);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-ring::after {
+  background: var(--color-base-30);
+  box-shadow: inset 0 0 10px oklch(from var(--color-base-40) l c h / 0.6);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-text {
+  color: var(--color-base-100);
+  text-shadow: 0 0 12px oklch(from var(--color-accent-primary) l c h / 0.35);
+  -webkit-text-stroke: 1.4px oklch(from var(--color-base-40) l c h / 0.8);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-text--urgent {
+  color: var(--color-warning);
+  text-shadow: 0 0 12px oklch(from var(--color-warning) l c h / 0.5);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-text--critical {
+  color: var(--color-error);
+  text-shadow: 0 0 12px oklch(from var(--color-error) l c h / 0.6);
+}
+
+/* Tagline: bright pill with dark text, Spindoo tag style */
+[data-app][data-brand='spindoo'] .flash-offer__tagline {
+  color: var(--color-base-40);
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  font-weight: 700;
+  box-shadow: 0 0 16px oklch(from var(--color-accent-primary) l c h / 0.25);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__title {
+  color: var(--color-base-100);
+  text-shadow: 0 1px 2px oklch(from var(--color-base-40) l c h / 0.8);
+}
+
+/* Offer card: dark purple panel with bottom-edge accent
+   (mirrors Spindoo questline panel treatment) */
+[data-app][data-brand='spindoo'] .flash-offer__card {
+  background: var(--color-base-25);
+  border: 1px solid var(--color-base-20);
+  border-block-end: 2px solid var(--color-base-20);
+  border-radius: var(--brand-radius-card);
+  box-shadow: 0 14px 34px oklch(from var(--color-base-40) l c h / 0.55);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__card--urgent {
+  border-color: var(--color-warning);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__discount-badge {
+  color: var(--color-base-40);
+  background: var(--color-flash-offer-savings);
+  font-weight: 700;
+  box-shadow: 0 2px 12px oklch(from var(--color-base-40) l c h / 0.5);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__reward-item {
+  background: oklch(from var(--color-base-40) l c h / 0.55);
+  border: 1px solid oklch(from var(--color-base-20) l c h / 0.6);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__reward-amount {
+  color: var(--color-base-100);
+  text-shadow: 0 1px 3px oklch(from var(--color-base-40) l c h / 0.8);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__reward-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__pricing {
+  background: oklch(from var(--color-base-40) l c h / 0.75);
+  border: 1px solid oklch(from var(--color-base-20) l c h / 0.5);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__old-price {
+  color: oklch(from var(--color-base-90) l c h / 0.66);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__was-label {
+  color: oklch(from var(--color-base-90) l c h / 0.5);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__benefit-marker {
+  color: var(--color-base-90);
+  background: oklch(from var(--color-base-40) l c h / 0.62);
+  border-color: var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__benefit-text {
+  color: var(--color-base-90);
+}
+
+/* CTA: flat Spindoo yellow with black label */
+[data-app][data-brand='spindoo'] .flash-offer__primary-action {
+  color: var(--spindoo-primary-cta-fg);
+  background: var(--spindoo-primary-cta-bg);
+  border: 0;
+  border-radius: var(--radius-button);
+  text-shadow: none;
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__secondary-action {
+  color: var(--color-base-90);
+  background: transparent;
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__dismiss {
+  color: var(--color-base-90);
+  text-decoration-color: oklch(from var(--color-base-90) l c h / 0.4);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__dismiss:hover {
+  color: var(--color-base-100);
+  text-decoration-color: oklch(from var(--color-accent-primary) l c h / 0.6);
+}
+
+/* Checkout + processing: the content panel already carries
+   the dark surface, so the views go transparent */
+[data-app][data-brand='spindoo'] .flash-offer__checkout,
+[data-app][data-brand='spindoo'] .flash-offer__processing {
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: inherit;
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__timer-paused {
+  color: var(--color-base-90);
+  background-color: oklch(from var(--color-base-40) l c h / 0.75);
+  border-color: var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__checkout-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__checkout-offer-name {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__summary {
+  background: oklch(from var(--color-base-40) l c h / 0.75);
+  border-color: var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__summary-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__summary-value {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__summary-divider {
+  background: linear-gradient(90deg, transparent, var(--color-base-20), transparent);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-option {
+  background-color: oklch(from var(--color-base-40) l c h / 0.75);
+  border-color: var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-option:hover {
+  background-color: oklch(from var(--color-base-40) l c h / 0.9);
+  border-color: oklch(from var(--color-base-100) l c h / 0.3);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-option--selected,
+[data-app][data-brand='spindoo'] .flash-offer__payment-option--selected:hover {
+  background-color: oklch(from var(--color-accent-primary) l c h / 0.12);
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-radio {
+  border-color: var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-radio--selected {
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-radio-dot {
+  background-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__payment-name {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__processing-text {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='spindoo'] .flash-offer__spinner {
+  border-color: var(--color-base-20);
+  border-block-start-color: var(--color-accent-primary);
+  box-shadow: 0 0 12px oklch(from var(--color-accent-primary) l c h / 0.4);
+}
+
+/* ============================================
+   ACE BRAND SKIN
+   Ace remaps the base-* scale to dark indigo
+   hues with a non-monotonic ramp (base-10 is the
+   darkest well, base-25 the modal surface, and
+   base-100 pale periwinkle), so the neutral-ramp
+   defaults leave the view floating on the scrim
+   with dim indigo text. Repin to Ace's dialog
+   palette: indigo panel, red CTA accents, and
+   lime value highlights.
+   ============================================ */
+
+[data-app][data-brand='ace'] .flash-offer__content {
+  overflow: visible;
+  background: linear-gradient(180deg, var(--color-base-25) 0%, var(--color-base-10) 100%);
+  border: 1px solid var(--color-base-30);
+  border-radius: var(--brand-radius-card);
+  box-shadow:
+    inset 0 1px 0 oklch(from var(--color-base-100) l c h / 0.07),
+    0 18px 48px oklch(from var(--color-base-10) l c h / 0.7);
+}
+
+[data-app][data-brand='ace'] .flash-offer {
+  padding: var(--spacing-lg) 12px 12px;
+  background: radial-gradient(circle at 50% 0%, oklch(from var(--color-accent-primary) l c h / 0.1), transparent 36%);
+  border-radius: inherit;
+}
+
+[data-app][data-brand='ace'] .flash-offer__close {
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 34px;
+  min-inline-size: 0;
+  block-size: 34px;
+  color: var(--color-base-90);
+  background: oklch(from var(--color-base-10) l c h / 0.78);
+  border: 1px solid var(--color-base-30);
+  border-radius: var(--radius-full);
+}
+
+[data-app][data-brand='ace'] .flash-offer__close:hover {
+  color: var(--color-base-100);
+  background: var(--color-base-10);
+}
+
+/* Timer: lime value ring on the darkest indigo well
+   (base cyan-400 maps to the brand red on Ace, which
+   would false-signal urgency from the first second) */
+[data-app][data-brand='ace'] .flash-offer__timer::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-cyan-bright) l c h / 0.22) 0%,
+    oklch(from var(--color-cyan-bright) l c h / 0.11) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer--warning::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-warning) l c h / 0.3) 0%,
+    oklch(from var(--color-warning) l c h / 0.15) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer--critical::before {
+  background: radial-gradient(
+    circle,
+    oklch(from var(--color-error) l c h / 0.35) 0%,
+    oklch(from var(--color-error) l c h / 0.18) 42%,
+    transparent 78%
+  );
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer-ring {
+  background: conic-gradient(
+    var(--flash-offer-ring-color, var(--color-cyan-bright)) var(--flash-offer-progress, 360deg),
+    var(--color-base-10) 0deg
+  );
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer-ring::after {
+  background: var(--color-base-10);
+  box-shadow: inset 0 0 10px oklch(from var(--color-base-10) l c h / 0.6);
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer-text {
+  color: var(--color-base-100);
+  text-shadow: 0 0 12px oklch(from var(--color-cyan-bright) l c h / 0.3);
+  -webkit-text-stroke: 1.4px oklch(from var(--color-base-10) l c h / 0.85);
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer-text--urgent {
+  color: var(--color-warning);
+  text-shadow: 0 0 12px oklch(from var(--color-warning) l c h / 0.5);
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer-text--critical {
+  color: var(--color-error);
+  text-shadow: 0 0 12px oklch(from var(--color-error) l c h / 0.6);
+}
+
+/* Tagline: brand red pill with white label, matching the Ace CTA fill */
+[data-app][data-brand='ace'] .flash-offer__tagline {
+  color: var(--color-cta-text);
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  font-weight: 600;
+  box-shadow: 0 0 16px oklch(from var(--color-accent-primary) l c h / 0.25);
+}
+
+[data-app][data-brand='ace'] .flash-offer__title {
+  color: var(--color-base-100);
+  text-shadow: 0 1px 2px oklch(from var(--color-base-10) l c h / 0.8);
+}
+
+[data-app][data-brand='ace'] .flash-offer__card {
+  background: var(--color-base-10);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--brand-radius-card);
+  box-shadow: 0 14px 34px oklch(from var(--color-base-10) l c h / 0.55);
+}
+
+[data-app][data-brand='ace'] .flash-offer__card--urgent {
+  border-color: var(--color-warning);
+}
+
+[data-app][data-brand='ace'] .flash-offer__discount-badge {
+  color: var(--color-base-10);
+  background: var(--color-flash-offer-savings);
+  font-weight: 700;
+  box-shadow: 0 2px 12px oklch(from var(--color-base-10) l c h / 0.5);
+}
+
+[data-app][data-brand='ace'] .flash-offer__reward-item {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-border-default);
+}
+
+[data-app][data-brand='ace'] .flash-offer__reward-amount {
+  color: var(--color-base-100);
+  text-shadow: 0 1px 3px oklch(from var(--color-base-10) l c h / 0.8);
+}
+
+[data-app][data-brand='ace'] .flash-offer__reward-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='ace'] .flash-offer__pricing {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-border-default);
+}
+
+[data-app][data-brand='ace'] .flash-offer__old-price {
+  color: oklch(from var(--color-base-90) l c h / 0.7);
+}
+
+[data-app][data-brand='ace'] .flash-offer__was-label {
+  color: oklch(from var(--color-base-90) l c h / 0.55);
+}
+
+[data-app][data-brand='ace'] .flash-offer__benefit-marker {
+  color: var(--color-base-90);
+  background: oklch(from var(--color-base-10) l c h / 0.62);
+  border-color: var(--color-base-30);
+}
+
+[data-app][data-brand='ace'] .flash-offer__benefit-text {
+  color: var(--color-base-90);
+}
+
+/* CTA: flat Ace red with white label (weight comes from --btn-font-weight) */
+[data-app][data-brand='ace'] .flash-offer__primary-action {
+  color: var(--color-cta-text);
+  background: var(--color-cta-bg);
+  border: 0;
+  border-radius: var(--radius-button);
+  text-shadow: none;
+}
+
+[data-app][data-brand='ace'] .flash-offer__secondary-action {
+  color: var(--color-base-90);
+  background: transparent;
+}
+
+[data-app][data-brand='ace'] .flash-offer__dismiss {
+  color: var(--color-base-90);
+  text-decoration-color: oklch(from var(--color-base-90) l c h / 0.4);
+}
+
+[data-app][data-brand='ace'] .flash-offer__dismiss:hover {
+  color: var(--color-base-100);
+  text-decoration-color: oklch(from var(--color-accent-primary) l c h / 0.6);
+}
+
+/* Checkout + processing: the content panel already carries
+   the dark surface, so the views go transparent */
+[data-app][data-brand='ace'] .flash-offer__checkout,
+[data-app][data-brand='ace'] .flash-offer__processing {
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: inherit;
+}
+
+[data-app][data-brand='ace'] .flash-offer__timer-paused {
+  color: var(--color-base-90);
+  background-color: oklch(from var(--color-base-10) l c h / 0.75);
+  border-color: var(--color-base-30);
+}
+
+[data-app][data-brand='ace'] .flash-offer__checkout-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='ace'] .flash-offer__checkout-offer-name {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='ace'] .flash-offer__summary {
+  background: oklch(from var(--color-base-10) l c h / 0.75);
+  border-color: var(--color-base-30);
+}
+
+[data-app][data-brand='ace'] .flash-offer__summary-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='ace'] .flash-offer__summary-value {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='ace'] .flash-offer__summary-divider {
+  background: linear-gradient(90deg, transparent, var(--color-base-30), transparent);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-label {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-option {
+  background-color: oklch(from var(--color-base-10) l c h / 0.75);
+  border-color: var(--color-base-30);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-option:hover {
+  background-color: oklch(from var(--color-base-10) l c h / 0.9);
+  border-color: oklch(from var(--color-base-100) l c h / 0.3);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-option--selected,
+[data-app][data-brand='ace'] .flash-offer__payment-option--selected:hover {
+  background-color: oklch(from var(--color-accent-primary) l c h / 0.1);
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-radio {
+  border-color: var(--color-base-30);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-radio--selected {
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-radio-dot {
+  background-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='ace'] .flash-offer__payment-name {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='ace'] .flash-offer__processing-text {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='ace'] .flash-offer__spinner {
+  border-color: var(--color-base-20);
+  border-block-start-color: var(--color-accent-primary);
+  box-shadow: 0 0 12px oklch(from var(--color-accent-primary) l c h / 0.4);
+}
+
+/* ============================================
+   MEGABONANZA BRAND SKIN
+   MB keeps the neutral base-* ramp, so the base
+   colors resolve correctly — but the view floats
+   panel-less on the scrim and the bright lobby
+   banner bleeds through behind the timer/title.
+   Add the native MB dialog panel (near-black card,
+   base-20 borders, base-30 bottom edges) and bump
+   the dimmest gray text a step for contrast. The
+   flat green CTA is enforced by the shared MB
+   popup CTA guard.
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .flash-offer__content {
+  overflow: visible;
+  background: linear-gradient(180deg, var(--color-base-10) 0%, var(--color-modal-card-bg) 100%);
+  border: 1px solid var(--color-base-20);
+  border-radius: 0.625rem;
+  box-shadow: 0 18px 48px oklch(from var(--color-base-0) l c h / 0.6);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer {
+  padding: var(--spacing-lg) 12px 12px;
+  border-radius: inherit;
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__close {
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 34px;
+  min-inline-size: 0;
+  block-size: 34px;
+  color: var(--color-base-80);
+  background: oklch(from var(--color-base-0) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+  border-radius: var(--radius-full);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__close:hover {
+  color: var(--color-base-100);
+  background: var(--color-base-0);
+}
+
+/* Tagline: gold accent pill, matching MB gold feature titles */
+[data-app][data-brand='megabonanza'] .flash-offer__tagline {
+  color: var(--color-gold);
+  background: var(--color-base-10);
+  border-color: oklch(from var(--color-gold) l c h / 0.5);
+}
+
+/* Offer card + wells: MB questline panel treatment
+   (base-20 fills with a base-30 bottom edge) */
+[data-app][data-brand='megabonanza'] .flash-offer__card {
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-20);
+  border-block-end: 2px solid var(--color-base-30);
+  border-radius: 0.5rem;
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__card--urgent {
+  border-color: var(--color-warning);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__reward-item {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-20);
+  border-block-end: 2px solid var(--color-base-30);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__reward-label,
+[data-app][data-brand='megabonanza'] .flash-offer__benefit-text {
+  color: var(--color-base-60);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__old-price {
+  color: var(--color-base-50);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__was-label {
+  color: var(--color-base-50);
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__benefit-marker {
+  color: var(--color-base-70);
+  border-color: var(--color-base-30);
+}
+
+/* Checkout + processing: the content panel already carries
+   the dark surface, so the views go transparent */
+[data-app][data-brand='megabonanza'] .flash-offer__checkout,
+[data-app][data-brand='megabonanza'] .flash-offer__processing {
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: inherit;
+}
+
+[data-app][data-brand='megabonanza'] .flash-offer__timer-paused {
+  background-color: var(--color-base-10);
+  border-color: var(--color-base-20);
+  color: var(--color-base-70);
+}

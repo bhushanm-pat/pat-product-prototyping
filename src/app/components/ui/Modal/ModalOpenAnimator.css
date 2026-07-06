@@ -1,0 +1,20 @@
+/*
+ * Popup open/close animation flight surface.
+ *
+ * While a popup flies in from a home feature icon its reveal-gated content is
+ * still hidden, so the flying box needs a visible card surface (mirroring the
+ * reference modal-open `pf-mo-box`). The surface sits behind the content
+ * (negative z-index inside the transform stacking context) and fades out once
+ * the content reveal starts.
+ */
+
+[data-app] .popup-open-flight-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 16px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+}

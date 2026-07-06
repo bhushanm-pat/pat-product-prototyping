@@ -1,0 +1,112 @@
+.tabsRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  isolation: isolate;
+  gap: 0;
+  padding: 0 var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.tabIndicator {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+  will-change: transform, width;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+.tab {
+  appearance: none;
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 160ms ease;
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  border-radius: 6px;
+}
+
+.tab:hover:not(:disabled):not([data-active='true']) {
+  color: var(--ink-2);
+}
+
+.tab {
+  height: 40px;
+  padding: 0 var(--space-md);
+}
+
+.tab[data-active='true'] {
+  color: var(--ink);
+}
+
+.tabLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.tabErrorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--danger);
+  display: inline-block;
+}
+
+.tabBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.tab[data-active='true'] .tabBadge {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabIndicator,
+  .tabBadge,
+  .tab {
+    transition: none;
+  }
+}

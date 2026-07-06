@@ -1,0 +1,168 @@
+{
+  "rewardContent": "#bbb",
+
+  "segment": {
+    "fillStyles": [
+      {
+        "variant1": "#FECB65",
+        "variant2": "#FFAB05",
+        "entries": [
+          { "d": [0.11], "c": "variant2" },
+          { "d": [0.4, 0.8], "c": "variant1" },
+          { "d": [0.98], "c": "variant2" }
+        ]
+      },
+      {
+        "variant1": "#4B0193",
+        "variant2": "#930EBC",
+        "entries": [
+          { "d": [0.11], "c": "variant2" },
+          { "d": [0.4, 0.8], "c": "variant1" },
+          { "d": [0.95], "c": "variant2" }
+        ]
+      }
+    ],
+    "strokeStyle": "#270750",
+    "fontFillStyles": ["#270750", "#ffffff"],
+    "fontStrokeStyles": ["#FFE8B0", "rgba(0,0,0,0)"]
+  },
+
+  "button": {
+    "fontFillStyle": "#fff",
+    "layer1": {
+      "variant1": "#FEFDF3",
+      "variant2": "#EFB83D",
+      "variant3": "#E5A42E",
+      "entries": [
+        { "d": 0, "c": "variant1" },
+        { "d": 0.2, "c": "variant2" },
+        { "d": [0.6, 0.7], "c": "variant3" },
+        { "d": 0.8, "c": "variant2" },
+        { "d": 1, "c": "variant1" }
+      ]
+    },
+    "layer2": {
+      "variant1": "#FF30F3",
+      "variant2": "#D806B0",
+      "entries": [
+        { "d": 0, "c": "variant1" },
+        { "d": 1, "c": "variant2" }
+      ]
+    }
+  },
+
+  "border": {
+    "layer1": {
+      "variant1": "#FBE8D9",
+      "variant2": "#7C4A10",
+      "entries": [
+        { "d": 0, "c": "variant1" },
+        { "d": 1, "c": "variant2" }
+      ]
+    },
+
+    "layer2": {
+      "variant1": "#F7ECC8",
+      "variant2": "#B89457",
+      "variant3": "#6F4518",
+      "variant4": "black",
+      "entries": [
+        { "d": [0.2], "c": "variant1" },
+        { "d": [0.45, 0.55], "c": "variant3" },
+        { "d": [0.75, 0.85], "c": "variant1" },
+        { "d": [0.95], "c": "variant2" }
+      ]
+    },
+    "layer3": { "variant1": "#270750", "entries": [{ "d": 0, "c": "variant1" }] }
+  },
+
+  "lights": {
+    "variant1": "#FFFEF6",
+    "variant2": "#F8EDAD",
+    "entries": [
+      { "d": 0.05, "c": "variant1" },
+      { "d": [0.2, 0.3], "c": "variant2" },
+      { "d": 0.6, "c": "variant1" }
+    ]
+  },
+
+  "pointer": {
+    "layer1": {
+      "variant1": "#B63DFF",
+      "variant2": "#5E19A0",
+      "entries": [
+        { "d": 0, "c": "variant1" },
+        { "d": 1, "c": "variant2" }
+      ]
+    },
+    "layer2": {
+      "variant1": "#FFEFC6",
+      "variant2": "#FEC421",
+      "variant3": "#AF5E00",
+      "entries": [
+        { "d": 0.1, "c": "variant1" },
+        { "d": 0.5, "c": "variant2" },
+        { "d": 0.8, "c": "variant3" }
+      ]
+    },
+    "layer3": {
+      "variant1": "#FEC212",
+      "variant2": "#FFF9E4",
+      "variant3": "#F6AC00",
+      "entries": [
+        { "d": 0.11, "c": "variant1" },
+        { "d": 0.45, "c": "variant2" },
+        { "d": 0.75, "c": "variant3" }
+      ]
+    },
+    "layer4": {
+      "variant1": "#B26100",
+      "variant2": "#FFC733",
+      "variant3": "#FFFBEB",
+      "entries": [
+        { "d": 0.05, "c": "variant1" },
+        { "d": 0.42, "c": "variant2" },
+        { "d": 0.91, "c": "variant3" }
+      ]
+    },
+    "layer5": {
+      "variant1": "#672297",
+      "variant2": "#8347CE",
+      "entries": [
+        { "d": 0, "c": "variant1" },
+        { "d": 1, "c": "variant2" }
+      ]
+    }
+  },
+
+  "topBar": {
+    "layer1": {
+      "variant1": "#752DD1",
+      "variant2": "#DE71FF",
+      "entries": [
+        { "d": 0.1, "c": "variant1" },
+        { "d": 0.5, "c": "variant2" },
+        { "d": 0.9, "c": "variant1" }
+      ]
+    },
+    "layer2": {
+      "variant1": "#8C39DD",
+      "variant2": "#B53DFF",
+      "entries": [
+        { "d": 0.1, "c": "variant1" },
+        { "d": 0.5, "c": "variant2" },
+        { "d": 0.9, "c": "variant1" }
+      ]
+    },
+    "layer3": {
+      "variant1": "rgba(0,0,0,0)",
+      "variant2": "#000",
+      "entries": [
+        { "d": 0, "c": "variant1" },
+        { "d": [0.4, 0.6], "c": "variant2" },
+        { "d": 1, "c": "variant1" }
+      ]
+    },
+    "fontFillStyle": "#4A2188"
+  }
+}

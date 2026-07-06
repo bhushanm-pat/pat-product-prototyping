@@ -1,0 +1,70 @@
+/**
+ * BundleSection — premium bonus bundle area
+ *
+ * Shown BEFORE the coin packages — higher emotional value first.
+ * Bold header signals "more for your money" vs basic coin packs.
+ */
+
+/* Rendered only inside the MB/JP storefronts, which own the page gutter —
+   no inline padding here so bundle cards align with the package grid. */
+[data-app] .sn-bundles {
+  margin-block-start: 20px;
+  padding-block-start: 28px;
+  border-block-start: 1px solid color-mix(in oklch, var(--color-base-100) 5%, transparent);
+  position: relative;
+}
+
+/* Glowing separator line */
+[data-app] .sn-bundles::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-gc) 50%, transparent 100%);
+  opacity: 0.25;
+}
+
+/* ── HEADER ── */
+
+[data-app] .sn-bundles__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-end: 20px;
+}
+
+[data-app] .sn-bundles__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--color-gc);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-bundles__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-base-100);
+  margin: 0;
+  line-height: 1.1;
+}
+
+[data-app] .sn-bundles__subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-base-40);
+}
+
+/* ── CARD LIST ── */
+
+[data-app] .sn-bundles__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

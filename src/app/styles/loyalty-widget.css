@@ -1,0 +1,142 @@
+/**
+ * LOYALTY WIDGET STYLES
+ * Scoped to [data-app] for isolation
+ *
+ * Production values:
+ * - Widget width: 16.875rem (270px)
+ * - Progress bar height: 2rem (32px)
+ * - Level icon size: 3rem (48px)
+ */
+
+/* ============================================
+   LOYALTY WIDGET CONTAINER
+   ============================================ */
+
+[data-app] .loyalty-widget-container {
+  position: absolute;
+  inset-block-end: var(--feature-widget-margin-bottom, 86px);
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 20px 0;
+}
+
+[data-app] .loyalty-widget-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 5px;
+}
+
+/* ============================================
+   LOYALTY WIDGET
+   ============================================ */
+
+[data-app] .loyalty-widget {
+  --loyalty-widget-width: 16.875rem;
+  --loyalty-progress-bar-width: var(--loyalty-widget-width);
+  --loyalty-progress-bar-height: 2rem;
+  --loyalty-progress-bar-background: var(--color-base-10);
+  --loyalty-progress-bar-fill-color: var(--color-green-400);
+  --loyalty-progress-bar-border-radius: 1rem;
+  --loyalty-level-icon-size: 3rem;
+}
+
+/* ============================================
+   PROGRESS BAR WRAPPER
+   ============================================ */
+
+[data-app] .loyalty-widget__progress-wrapper {
+  position: relative;
+  overflow: visible;
+  width: var(--loyalty-widget-width);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+[data-app] .loyalty-widget__progress-bar {
+  width: var(--loyalty-progress-bar-width);
+  height: var(--loyalty-progress-bar-height);
+  background-color: var(--loyalty-progress-bar-background);
+  border-radius: var(--loyalty-progress-bar-border-radius);
+  overflow: hidden;
+  position: relative;
+}
+
+[data-app] .loyalty-widget__progress-fill {
+  width: calc(var(--loyalty-progress-value, 0) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--loyalty-progress-bar-fill-color);
+  transition: width 0.3s ease;
+}
+
+[data-app] .loyalty-widget__progress-text {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-base-100);
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-base-0) 50%, transparent);
+}
+
+/* ============================================
+   LEVEL ICONS
+   ============================================ */
+
+[data-app] .loyalty-widget__level-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .loyalty-widget__level-icon--current {
+  inset-inline-start: 0;
+  transform: translate(-50%, -50%);
+}
+
+[data-app] .loyalty-widget__level-icon--next {
+  inset-inline-end: 0;
+  transform: translate(50%, -50%);
+}
+
+[data-app] .loyalty-widget__level-img {
+  width: var(--loyalty-level-icon-size);
+  height: auto;
+}
+
+/* ─── Brand-DOM level badge: MB art is gold/textless, rank renders in DOM ─── */
+
+[data-app] .loyalty-sidebar-widget__level-rank {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .loyalty-sidebar-widget__level-img {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .loyalty-sidebar-widget__level-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 999px;
+  background: color-mix(
+    in oklch,
+    var(--color-album-accent, var(--color-accent-primary)) 85%,
+    var(--color-surface-base)
+  );
+  border: 2px solid var(--color-album-accent-bright, var(--color-accent-primary));
+  color: var(--color-surface-base);
+  font-size: 1rem;
+  font-weight: 900;
+}

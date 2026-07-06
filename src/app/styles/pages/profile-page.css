@@ -1,0 +1,1401 @@
+/**
+ * PROFILE PAGE STYLES
+ * Matches native PlayFame SettingsScreen component
+ *
+ * Native values (from theme.ts + SettingsScreen/styles.ts):
+ * - content padding: 12px horizontal, 16px vertical
+ * - sectionsBackground: #3a125d
+ * - sectionTitle: fontSize 16, fontWeight 600, paddingVertical 8
+ * - borderRadius: 16 (viewStyles.borderRadius)
+ * - text: #ECC3FF (native text color)
+ * - accentPrimary: #25ECFF (button borders, highlights)
+ * - inputBackground: #4E197D (input fields)
+ * - borderDividerFooter: #7A468E (dividers, disabled states)
+ *
+ * @see native/playfame-app/src/screens/SettingsScreen/
+ */
+
+/* ============================================
+   PROFILE PAGE CONTAINER
+   ============================================ */
+
+[data-app] .profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* sections have their own margin-bottom */
+  padding-block: 16px calc(var(--bottom-nav-height, 80px) + 32px);
+  padding-inline: 4px;
+}
+
+[data-app] .profile-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-app] .profile-tabs__tablist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+[data-app] .profile-tabs__tab {
+  min-block-size: 42px;
+  padding-block: 0;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .profile-tabs__tab:hover {
+  color: var(--color-text-primary);
+}
+
+[data-app] .profile-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+[data-app] .profile-tabs__tab--active {
+  background: var(--color-surface-raised);
+  border-color: var(--color-accent-primary);
+  color: var(--color-text-primary);
+}
+
+[data-app] .profile-tabs__tab--active:active {
+  transform: scale(0.98);
+}
+
+[data-app] .profile-tabs__panel,
+[data-app] .profile-page__me-panel,
+[data-app] .profile-page__account-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ============================================
+   PROFILE SECTION (Accordion Wrapper)
+   Native: ProfileSection/styles.ts
+   ============================================ */
+
+[data-app] .profile-section {
+  margin-bottom: var(--profile-section-margin-b);
+  padding: var(--profile-section-padding);
+  background-color: var(--profile-section-bg);
+  border-radius: var(--profile-section-radius);
+}
+
+[data-app] .profile-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .profile-section__header--non-expandable {
+  cursor: default;
+}
+
+[data-app] .profile-section__title {
+  flex: 1;
+  padding: var(--profile-section-title-padding-y) 0;
+  margin: 0;
+  font-size: var(--profile-section-title-size);
+  font-weight: var(--profile-section-title-weight);
+  color: var(--color-profile-text);
+}
+
+[data-app] .profile-section__right-icon {
+  display: flex;
+  align-items: center;
+}
+
+[data-app] .profile-section__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-normal) var(--ease-default);
+}
+
+[data-app] .profile-section__arrow--expanded {
+  transform: rotate(180deg);
+}
+
+[data-app] .profile-section__content {
+  overflow: hidden;
+}
+
+[data-app] .profile-section__content--collapsed {
+  display: none;
+}
+
+/* ============================================
+   ACCOUNT ID SECTION
+   Native: AccountIDSection/styles.ts
+   - root: flexDirection: 'row', alignItems: 'center'
+   - sectionTitle: fontSize 16, fontWeight 600, paddingVertical 8
+   - customerId: flex 1, marginHorizontal 8, color theme.text
+   - copyButton: height 34, paddingHorizontal 19, borderColor theme.accentPrimary
+   - copyButtonText: fontSize 14, lineHeight 18, fontWeight 900
+   ============================================ */
+
+[data-app] .account-id-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+[data-app] .account-id-section__label {
+  padding: var(--profile-section-title-padding-y) 0;
+  margin: 0;
+  font-size: var(--profile-section-title-size);
+  font-weight: var(--profile-section-title-weight);
+  color: var(--color-profile-text);
+}
+
+[data-app] .account-id-section__value {
+  flex: 1;
+  margin: 0 8px;
+  font-size: 14px;
+  color: var(--color-profile-text);
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-app] .account-id-section__copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 19px;
+  margin-inline-start: auto;
+  background: transparent;
+  border: 1px solid var(--color-cyan-bright); /* #25ECFF - native accentPrimary */
+  border-radius: var(--radius-pill);
+  color: var(--color-cyan-bright);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 18px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .account-id-section__copy-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app] .account-id-section__copy-btn--copied {
+  opacity: 0.5;
+}
+
+/* ============================================
+   PERSONAL INFO SECTION
+   Native: PersonalInfoSection/styles.ts + PersonalInfoInput/styles.ts
+   - input height: 48px, borderRadius: 16px
+   - label: fontSize 12, lineHeight 14, marginLeft 4, color theme.gray
+   - native uses InputText with bottom border styling
+   - disabled inputs have borderDividerFooter color
+   ============================================ */
+
+[data-app] .personal-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px; /* native formContainer marginBottom */
+}
+
+[data-app] .personal-info-section__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 14px; /* native label marginTop */
+}
+
+[data-app] .personal-info-section__row:first-child {
+  margin-top: 0;
+}
+
+[data-app] .personal-info-section__label {
+  margin-inline-start: 4px;
+  margin-bottom: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  color: var(--color-base-25); /* native theme.gray #999999 */
+}
+
+[data-app] .personal-info-section__value {
+  height: var(--profile-input-height);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-profile-disabled); /* disabled state color */
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-profile-divider);
+  border-radius: var(--profile-input-border-radius) var(--profile-input-border-radius) 0 0;
+}
+
+[data-app] .personal-info-section__footer-text {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--color-profile-placeholder);
+  line-height: 1.5;
+}
+
+[data-app] .personal-info-section__btn {
+  align-self: flex-end;
+  height: 40px;
+  padding: 0 24px;
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  color: var(--color-cyan-bright);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .personal-info-section__btn:hover {
+  opacity: 0.8;
+}
+
+/* ============================================
+   MEGABONANZA PROFILE PAGE
+   Production web profile structure adapted for the mobile mock container.
+   ============================================ */
+
+/* MB page gutter contract: the shared lobby container ships 24px inline
+   padding; zero it for the profile and apply a flat 12px inline gutter on the
+   page itself (matches production; no 24px-then-negative-margin hacks). */
+[data-app][data-brand='megabonanza']
+  .Layout_isFullWidthContainer
+  .main-container.limited:not([class*='footerContainer']):has(.mb-profile-page) {
+  padding: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-page {
+  padding-top: 20px;
+  padding-bottom: calc(var(--bottom-nav-height, 80px) + 32px);
+  padding-inline: 12px;
+  /* Match the brand's 16px (--spacing-lg) section rhythm used by the Account
+     tab; 12px read as "squeezed" against it. */
+  gap: 16px;
+}
+
+/* Space the Me/Account pills from their panel content on the brand rhythm. */
+[data-app][data-brand='megabonanza'] .mb-profile-page .profile-tabs {
+  gap: 16px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-page {
+  inline-size: calc(100% + 20px);
+  margin-inline: -10px;
+}
+
+/* Me/Account tabs styled as the MB lobby category pills: rounded dark-fill
+   pills, gold active border + label. Mirrors .category-pill--with-icon in
+   styles/lobby/megabonanza-lobby.css (radius 25px, base-20 fill, warning gold). */
+[data-app][data-brand='megabonanza'] .mb-profile-page .profile-tabs__tablist {
+  display: flex;
+  gap: 8px;
+  inline-size: 100%;
+  max-inline-size: 414px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-page .profile-tabs__tab {
+  flex: 1 1 0;
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: 20px;
+  border: 1px solid transparent;
+  border-radius: 25px;
+  background: var(--color-base-20);
+  color: var(--color-base-100);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-page .profile-tabs__tab:hover {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-page .profile-tabs__tab--active {
+  border-color: var(--color-warning);
+  background: var(--color-base-20);
+  color: var(--color-warning);
+}
+
+/* ============================================
+   MEGABONANZA MVP PROFILE — "Me" PANEL
+   Shippable baseline (gamified light-tower lives at /new-profile).
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-profile-me {
+  display: flex;
+  flex-direction: column;
+  /* 16px (--spacing-lg) to match the Account tab's section gap. */
+  gap: 16px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 45%, var(--color-border-subtle));
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklch, var(--color-accent-primary) 10%, var(--color-surface-card));
+  color: var(--color-text-primary);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify:hover {
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--color-accent-primary) 18%, var(--color-surface-base));
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify__copy {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify__copy strong {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify__copy span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-verify__chevron {
+  color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* A touch more breathing room top/bottom so the hero isn't cramped. */
+  padding-block: 8px;
+  /* Reserve room at the end so the overflow ("...") button never overlaps the
+     identity text. */
+  padding-inline-end: 2.5rem;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__avatar {
+  flex: 0 0 auto;
+  /* pf-avatar-edit defaults to 100% width; pin it to the frame so the
+     identity body keeps its inline space. */
+  inline-size: auto;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__identity-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  color: var(--color-accent-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name-edit-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name-input {
+  inline-size: 100%;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name-error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__name-actions {
+  display: flex;
+  gap: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 24px;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__badge[data-status='unverified'] {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__loyalty {
+  inline-size: 100%;
+}
+
+/* ============================================
+   MEGABONANZA ACCOUNT TAB
+   1:1 mirror of production web-megabonanza My Profile content (minus title).
+   Source: web-megabonanza/src/pageContainers/MyProfilePage.
+   profileBlock border #3a3030 (base-20), 25px pad; accordion title 20px/700
+   gold (--primary #fac21b); Save/Submit red (--secondary #fc1654).
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-account {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__block {
+  padding: 25px;
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__id-block {
+  display: flex;
+  align-items: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__id {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  padding: 10px 10px 10px 24px;
+  border-radius: 10px;
+  background: var(--color-base-100);
+  color: var(--color-base-0);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__id-label {
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__id-label::after {
+  content: ':';
+  margin-inline-end: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__id-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 40px;
+  min-inline-size: 64px;
+  margin-inline-start: auto;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 10px;
+  /* production tertiary button: --brand-accent-terciary-100 #17fc83 fill,
+     $subColor5 #127c44 text (exact mock token matches) */
+  background: var(--color-shop-tag-bg);
+  color: var(--color-shop-tag-subtitle);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__id-copy:active {
+  opacity: 0.85;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__acc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--profile-title-color);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__acc-title-text {
+  flex: 0 1 auto;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__acc-arrow {
+  flex: 0 0 auto;
+  color: var(--profile-title-color);
+  transition: transform 0.3s var(--ease-default);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__acc-arrow--up {
+  transform: rotate(180deg);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__acc-subtitle {
+  margin: 0;
+  padding-top: 8px;
+  color: var(--color-base-100);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__acc-body {
+  padding-top: 16px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__form {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__label {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--color-base-100);
+  font-size: 12px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__input,
+[data-app][data-brand='megabonanza'] .mb-account__select {
+  inline-size: 100%;
+  min-block-size: 48px;
+  margin-bottom: 12px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-base-20);
+  color: var(--color-base-100);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__input::placeholder {
+  color: var(--color-base-80);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__input:disabled,
+[data-app][data-brand='megabonanza'] .mb-account__select:disabled {
+  opacity: 1;
+  color: var(--color-base-80);
+  -webkit-text-fill-color: var(--color-base-80);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__row > * {
+  inline-size: calc(50% - 6px);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__note {
+  margin-block: 24px;
+  color: var(--color-base-90);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__note a {
+  color: var(--profile-title-color);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__btn-primary {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-pink-bright);
+  color: var(--color-base-100);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__btn-primary--mt {
+  margin-top: 16px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 50px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-base-100);
+  color: color-mix(in oklch, var(--color-pink-bright) 55%, var(--color-base-0));
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__google-icon {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__text {
+  margin: 0 0 12px;
+  color: var(--color-base-100);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__upload-history {
+  margin: 16px 0 0;
+  color: var(--color-base-100);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--color-base-100);
+  font-size: 14px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__info-icon {
+  flex: 0 0 auto;
+  color: var(--profile-title-color);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__rules {
+  margin: 0 0 16px;
+  padding-inline-start: 20px;
+  color: var(--color-base-100);
+  font-size: 14px;
+  line-height: 1.5;
+  list-style: disc;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__rules li + li {
+  margin-top: 8px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__footnote {
+  margin: 16px 0 0;
+  color: var(--color-base-90);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__prefs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__prefs-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-base-100);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__switch {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 40px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-base-40);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__switch--on {
+  background: color-mix(in oklch, var(--color-cyan-bright) 70%, var(--color-base-40));
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__switch-thumb {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-base-100);
+  transition: transform var(--duration-fast) var(--ease-default);
+}
+
+[data-app][data-brand='megabonanza'] .mb-account__switch--on .mb-account__switch-thumb {
+  transform: translateX(16px);
+  background: var(--color-cyan-bright);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace'])
+  .b2-brand-profile-page
+  .personal-info-section__label,
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace'])
+  .b2-brand-profile-page
+  .personal-info-section__footer-text {
+  color: color-mix(in oklch, var(--color-base-100) 76%, transparent);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace'])
+  .b2-brand-profile-page
+  .personal-info-section__value {
+  color: var(--color-base-100);
+  border-color: color-mix(in oklch, var(--color-base-100) 24%, transparent);
+}
+
+:is([data-app][data-brand='spindoo'], [data-app][data-brand='ace']) .b2-brand-profile-page .personal-info-section__btn {
+  color: var(--b2-brand-cta-bg);
+  font-weight: 900;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-page .personal-info-section__label,
+[data-app][data-brand='jackpota'] .jackpota-profile-page .personal-info-section__footer-text {
+  color: var(--color-text-secondary);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-page .personal-info-section__value {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-subtle);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-page .personal-info-section__btn {
+  color: var(--color-accent-primary);
+  font-weight: 800;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-page__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent-secondary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel {
+  display: grid;
+  gap: 10px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel__rows {
+  display: grid;
+  gap: 8px;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding-block: 8px;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel__label {
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+[data-app][data-brand='jackpota'] .jackpota-profile-panel__value {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: end;
+}
+
+/* ============================================
+   COMMUNICATION PREFERENCES SECTION
+   Native: CommunicationPrefsSection/styles.ts
+   - row: marginBottom 8, justifyContent space-between
+   - text: color theme.text (#ECC3FF)
+   - btnSave: alignSelf flex-end, paddingHorizontal 8, height 36
+   - btnSaveText: textTransform uppercase, fontSize 14, fontWeight bold, color accentPrimary
+   - btnSaveTextDisabled: color buttonLabelDisabled (#55878c)
+   - switch: transform scale(0.66)
+   ============================================ */
+
+[data-app] .comm-prefs-section {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-app] .comm-prefs-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+[data-app] .comm-prefs-item__label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-profile-text);
+}
+
+/* Toggle switch - matches native Switch scaled to 0.66 */
+[data-app] .comm-prefs-item__toggle {
+  position: relative;
+  /* Native switch is ~51x31 scaled by 0.66 = ~34x20 */
+  width: 34px;
+  height: 20px;
+  background-color: var(--color-base-20);
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .comm-prefs-item__toggle--active {
+  background-color: var(--color-cyan-bright);
+}
+
+[data-app] .comm-prefs-item__toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-app] .comm-prefs-item__toggle-knob {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform var(--duration-fast) var(--ease-default);
+  pointer-events: none;
+}
+
+[data-app] .comm-prefs-item__toggle--active .comm-prefs-item__toggle-knob {
+  transform: translateX(14px);
+}
+
+[data-app] .comm-prefs-section__save-btn {
+  align-self: flex-end;
+  min-width: 50px;
+  height: 36px;
+  margin-top: 8px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  color: var(--color-cyan-bright);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .comm-prefs-section__save-btn:disabled {
+  color: oklch(58% 0 0); /* native buttonLabelDisabled — achromatic gray */
+  cursor: not-allowed;
+}
+
+[data-app] .comm-prefs-section__save-btn:not(:disabled):hover {
+  opacity: 0.8;
+}
+
+/* ============================================
+   CHANGE PASSWORD SECTION
+   Native: ChangePassword/styles.ts
+   - inputContainer: marginHorizontal 0, width 100%
+   - button: width 70%, height 50, alignSelf flex-end
+   - Uses OutlineButton component styling
+   ============================================ */
+
+[data-app] .change-password-section {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-app] .change-password-section__input-container {
+  margin-bottom: 0;
+  width: 100%;
+}
+
+[data-app] .change-password-section__input {
+  width: 100%;
+  height: var(--profile-input-height);
+  padding: 0 12px;
+  background-color: var(--color-profile-input-bg);
+  border: none;
+  border-bottom: 1px solid var(--color-profile-divider);
+  border-radius: var(--profile-input-border-radius) var(--profile-input-border-radius) 0 0;
+  color: var(--color-profile-placeholder);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .change-password-section__input::placeholder {
+  color: var(--color-profile-placeholder);
+}
+
+[data-app] .change-password-section__input:focus {
+  border-bottom-color: var(--color-cyan-bright);
+}
+
+[data-app] .change-password-section__input--error {
+  border-bottom-color: var(--color-error);
+}
+
+[data-app] .change-password-section__error {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+/* Native button: width 70%, height 50, alignSelf flex-end */
+[data-app] .change-password-section__btn {
+  align-self: flex-end;
+  width: var(--profile-button-width);
+  height: var(--profile-button-height);
+  margin-top: 16px;
+  padding: 0 24px;
+  background: transparent;
+  border: 1px solid var(--color-cyan-bright);
+  border-radius: var(--radius-pill);
+  color: var(--color-cyan-bright);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .change-password-section__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-app] .change-password-section__btn:not(:disabled):hover {
+  opacity: 0.8;
+}
+
+/* ============================================
+   DELETE ACCOUNT SECTION
+   Native: DeleteAccountSection/styles.ts
+   ============================================ */
+
+[data-app] .delete-account-section {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-app] .delete-account-section__text {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+[data-app] .delete-account-section__select {
+  position: relative;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+[data-app] .delete-account-section__select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  background-color: var(--color-base-10);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .delete-account-section__select-trigger--placeholder {
+  color: var(--color-text-muted);
+}
+
+[data-app] .delete-account-section__select-dropdown {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: 10;
+  margin-top: 4px;
+  background-color: var(--color-base-10);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+[data-app] .delete-account-section__select-option {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .delete-account-section__select-option:hover {
+  background-color: var(--color-base-20);
+}
+
+/* ============================================
+   VERIFICATION STATUS TAG
+   Native: VerificationStatusTag component
+   ============================================ */
+
+[data-app] .verification-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+[data-app] .verification-tag--verified {
+  background-color: var(--color-success);
+  color: var(--color-base-0);
+}
+
+[data-app] .verification-tag--pending {
+  background-color: var(--color-warning);
+  color: var(--color-base-0);
+}
+
+[data-app] .verification-tag--unverified {
+  background-color: var(--color-text-muted);
+  color: var(--color-base-0);
+}
+
+/* ============================================
+   MEGABONANZA PROFILE — hero overflow ("...") menu
+   Quick actions on the Me-tab identity hero: jump to Account, open the
+   read-only public profile popup. Placed top-end so it never overlaps the
+   left-aligned avatar.
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__overflow {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: var(--z-dropdown);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__overflow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__overflow-button:hover {
+  background: var(--color-hover-overlay);
+  color: var(--color-text-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__overflow-menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--spacing-sm));
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 184px;
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  z-index: var(--z-dropdown);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__overflow-item {
+  padding: var(--spacing-md);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+[data-app][data-brand='megabonanza'] .mb-profile-me__overflow-item:hover {
+  background: var(--color-hover-overlay);
+}
+
+/* ============================================
+   MEGABONANZA PROFILE — public profile popup
+   Read-only "how others see you" card. No chat → no block/unblock, no menu.
+   ============================================ */
+
+[data-app][data-brand='megabonanza'] .mb-public-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  text-align: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__since {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__loyalty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-card-gold);
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__loyalty-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  object-fit: contain;
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__chip--gray {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
+}
+
+[data-app][data-brand='megabonanza'] .mb-public-profile__chip--gold {
+  background: color-mix(in oklch, var(--color-card-gold) 18%, transparent);
+  color: var(--color-card-gold);
+}
+
+/* ============================================
+   MEGABONANZA PROFILE — desktop preview
+   Activated on DESKTOP_PREVIEW_ROUTES when AppContainer makes .app-viewport a
+   named container. Constrain + centre the profile column for desktop widths.
+   ============================================ */
+
+@container app-viewport (min-width: 768px) {
+  [data-app][data-brand='megabonanza'] .mb-profile-page {
+    max-inline-size: 760px;
+    margin-inline: auto;
+    padding-inline: var(--spacing-2xl);
+  }
+
+  [data-app][data-brand='megabonanza'] .mb-profile-page .profile-tabs__tablist {
+    max-inline-size: none;
+  }
+}
+
+@container app-viewport (min-width: 1200px) {
+  [data-app][data-brand='megabonanza'] .mb-profile-page {
+    max-inline-size: 900px;
+  }
+}

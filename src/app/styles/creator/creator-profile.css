@@ -1,0 +1,1235 @@
+/**
+ * Creator Profile Page Styles
+ *
+ * PRODUCTION REFERENCE:
+ * - frontend/patrianna-ui-features/packages/creators-core/src/containers/CreatorProfilePage/
+ * - frontend/b2-playfame-ui/src/styles/variables/_common.scss (PlayFame color palette)
+ *
+ * MOBILE-FIRST: This file uses mobile styles as base since we're mocking a mobile portrait app.
+ * Production uses @media (max-width: $sm: 933px) for mobile - we use those styles as default.
+ *
+ * PlayFame Color Palette (from _common.scss):
+ * - $base5:  #3a125d (dark purple - card backgrounds)
+ * - $base10: #4e187c (medium purple)
+ * - $base20: #7a468e
+ * - $base30: #c47ae5 (light purple - muted text, handles)
+ * - $base50: #ecc3ff (very light purple - primary text, descriptions)
+ * - $base60: #efd7fa
+ * - $body-color: #231845 (page background)
+ * - $layoutBorderColor: #533b92
+ * - Stat/earnings value color: #ff7ce2 (pink)
+ *
+ * Typography (from _const.scss):
+ * - $fontSM: 12px
+ * - $fontMD: 14px
+ * - $fontLG: 16px
+ * - $font2XL: 24px
+ * - $lineMD: 140%
+ * - $lineLG: 120%
+ * - $font-weight-400: 400 (regular)
+ * - $font-weight-600: 600 (semibold)
+ * - $font-weight-700: 700 (bold)
+ *
+ * Spacing (from _const.scss):
+ * - $spacing0d5Rem: 8px
+ * - $spacing0d75Rem: 12px
+ * - $spacing1Rem: 16px
+ * - $spacing1d25Rem: 20px
+ * - $contentHorizontalPadding: 22px
+ */
+
+/* ===== CSS CUSTOM PROPERTIES FOR THIS PAGE ===== */
+/* These map production SCSS variables to CSS custom properties used in tokens.css */
+
+.creator-profile-page {
+  /* Page layout variables from CreatorProfilePage.module.scss */
+  --creator-image-height: 170px;
+  --creator-info-border-radius: 30px;
+  --creator-info-top-offset: calc(var(--creator-image-height) - var(--creator-info-border-radius));
+
+  /* PlayFame brand colors (matching _common.scss exactly) */
+  --creator-base5: var(--color-base-5);
+  --creator-base10: var(--color-base-10);
+  --creator-base20: var(--color-base-20);
+  --creator-base30: var(--color-base-30);
+  --creator-base40: var(--color-base-40);
+  --creator-base50: var(--color-base-50);
+  --creator-base60: var(--color-base-60);
+  --creator-body-color: var(--color-header-background);
+  --creator-layout-border: var(--color-header-border);
+  --creator-stat-value-color: var(--color-creator-stat-value);
+
+  /* Typography matching production */
+  --creator-font-sm: 12px;
+  --creator-font-md: 14px;
+  --creator-font-lg: 16px;
+  --creator-font-2xl: 24px;
+  --creator-line-md: 140%;
+  --creator-line-lg: 120%;
+
+  /* Spacing matching production */
+  --creator-spacing-2: 4px; /* $spacing0d25Rem */
+  --creator-spacing-8: 8px; /* $spacing0d5Rem */
+  --creator-spacing-12: 12px; /* $spacing0d75Rem */
+  --creator-spacing-16: 16px; /* $spacing1Rem */
+  --creator-spacing-18: 18px; /* gap in ProfileHeader */
+  --creator-spacing-20: 20px; /* $spacing1d25Rem */
+  --creator-spacing-22: 22px; /* $contentHorizontalPadding */
+  --creator-spacing-48: 48px; /* $spacing3Rem */
+
+  /* Border radius matching production */
+  --creator-radius-sm: 8px; /* $radiusSM - StatBlock, TestMode */
+  --creator-radius-md: 12px; /* $radiusMD - Accordion, Earnings */
+  --creator-radius-full: 200px;
+
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+}
+
+/* ===== BANNER SECTION ===== */
+/* Source: CreatorProfilePage.module.scss .userBannerContainer */
+
+.creator-banner-container {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--creator-info-top-offset);
+  /* Mobile: margin-top: -$spacing0d75Rem = -12px */
+  margin-block-start: calc(var(--creator-spacing-12) * -1);
+}
+
+.creator-banner-image {
+  inline-size: 100%;
+  block-size: var(--creator-image-height);
+  object-fit: cover;
+}
+
+/* Source: .userBannerUpload */
+.creator-banner-upload {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+}
+
+/* ===== PROFILE INFO CONTAINER ===== */
+/* Source: CreatorProfilePage.module.scss .profileInfoContainer */
+
+.creator-profile-info-container {
+  border-radius: var(--creator-info-border-radius) var(--creator-info-border-radius) 0 0;
+  border-block-start: 1px solid var(--creator-layout-border);
+  z-index: 1;
+  background-color: var(--creator-body-color);
+  /* padding: $spacing1d25Rem 18px $spacing3Rem $contentHorizontalPadding = 20px 18px 48px 22px */
+  padding: var(--creator-spacing-20) 18px var(--creator-spacing-48) var(--creator-spacing-22);
+  inline-size: 100%;
+}
+
+/* Source: .profileInfo */
+.creator-profile-info {
+  max-inline-size: 1160px; /* $maxContentWidth */
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-16);
+}
+
+/* ===== PROFILE HEADER ===== */
+/* Source: ProfileHeader.module.scss .profileHeader */
+
+.creator-profile-header {
+  display: flex;
+  gap: var(--creator-spacing-18); /* 18px */
+  padding-inline-start: 10px;
+  inline-size: 100%;
+}
+
+.creator-profile-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-12); /* $spacing0d75Rem = 12px */
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.creator-avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Source: AvatarPicture.module.scss .avatarPicture */
+.creator-avatar-image {
+  --creator-avatar-border-color: var(--color-base-40); /* $base40 - light purple */
+
+  position: relative;
+  max-inline-size: none;
+  inline-size: 70px; /* Mobile xxs size */
+  block-size: 70px;
+  border-radius: 50%;
+  border: 4px solid var(--creator-avatar-border-color);
+  object-fit: cover;
+  background: var(--creator-base5);
+}
+
+/* Source: ProfileHeader.module.scss .avatarUpload 
+   Mobile (xxs): top: 44px for 70px avatar */
+.creator-avatar-upload {
+  position: absolute;
+  inset-block-start: 44px;
+  inset-inline-end: 0;
+}
+
+.creator-display-name-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Source: .displayName - mobile xxs uses $fontMD (14px) */
+.creator-display-name {
+  margin: 0;
+  color: var(--creator-base50);
+  font-family: var(--font-display);
+  font-size: var(--creator-font-md); /* Mobile xxs: $fontMD = 14px */
+  font-weight: 400; /* $fontWeightPrimaryRegular */
+  line-height: var(--creator-line-md); /* $lineMD = 140% */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creator-settings-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  & img {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}
+
+/* Source: .handle */
+.creator-handle {
+  margin: 0;
+  color: var(--creator-base30); /* $base30 = #c47ae5 */
+  font-size: var(--creator-font-md); /* $fontMD = 14px */
+  font-weight: 600; /* $font-weight-600 */
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .description - mobile xxs uses $fontSM (12px) */
+.creator-description {
+  margin: 0;
+  color: var(--creator-base50); /* $base50 = #ecc3ff */
+  font-size: var(--creator-font-sm); /* Mobile xxs: $fontSM = 12px */
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .actionButtons 
+   In production, buttons wrap their TEXT to 2 lines, not the row into 2 rows */
+.creator-action-buttons {
+  display: flex;
+  gap: var(--creator-spacing-8); /* Reduced gap for mobile */
+  flex-wrap: nowrap; /* Keep buttons on same row */
+}
+
+/* ===== HEADER BUTTONS ===== */
+/* Source: ProfileHeader.module.scss .button, .editButton, .previewButton */
+
+/* Base button style - matches .button in ProfileHeader.module.scss 
+   Mobile xxs: padding 4px 10px, height auto, text can wrap */
+.creator-header-button {
+  --creator-profile-page-header-button-color: var(--creator-base50); /* #ecc3ff */
+  --creator-profile-page-header-button-font-size: 12px; /* $fontSM */
+  --creator-profile-page-header-button-font-weight: 700;
+  --creator-profile-page-header-button-line-height: 1.4; /* $lineMD = 140% */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--creator-profile-page-header-button-color);
+  font-size: var(--creator-profile-page-header-button-font-size);
+  font-weight: var(--creator-profile-page-header-button-font-weight);
+  line-height: var(--creator-profile-page-header-button-line-height);
+  /* Mobile xxs padding: 4px 10px */
+  padding: 4px 10px;
+  border: 1px solid var(--creator-base50);
+  text-transform: none;
+  text-align: center;
+  /* Mobile xxs: height auto to allow text wrapping */
+  block-size: auto;
+  min-block-size: 28px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* Allow button text to wrap to 2 lines */
+  white-space: normal;
+
+  &:hover {
+    color: var(--creator-base60); /* #efd7fa */
+    border-color: var(--creator-base60);
+  }
+}
+
+/* Preview button style - matches .previewButton in ProfileHeader.module.scss */
+.creator-header-button--preview {
+  --creator-profile-page-header-preview-button-background-color: var(--color-base-5);
+  --creator-profile-page-header-preview-button-border: none;
+
+  background: var(--creator-profile-page-header-preview-button-background-color);
+  border: var(--creator-profile-page-header-preview-button-border);
+
+  &:hover {
+    background: var(--color-base-20);
+    border: none;
+  }
+}
+
+/* ===== COLUMN LAYOUT ===== */
+/* Single column on mobile */
+
+.creator-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-8); /* $spacing0d5Rem = 8px */
+}
+
+.creator-column--self-start {
+  align-self: start;
+}
+
+/* ===== PROFILE STATS ===== */
+/* Source: ProfileStats.module.scss .profileStats */
+
+.creator-profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--creator-spacing-8); /* $spacing0d5Rem = 8px */
+  inline-size: 100%;
+}
+
+/* ===== STAT BLOCK ===== */
+/* Source: StatBlock.module.scss .statBlock */
+
+.creator-stat-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--creator-spacing-12) var(--creator-spacing-16); /* $spacing0d75Rem $spacing1Rem = 12px 16px */
+  background-color: var(--creator-base5); /* $base5 = #3a125d */
+  border-radius: var(--creator-radius-sm); /* 8px */
+  inline-size: 100%;
+}
+
+/* Source: .label */
+.creator-stat-block__label {
+  color: var(--creator-base50); /* $base50 = #ecc3ff */
+  font-size: var(--creator-font-md); /* $fontMD = 14px */
+  font-weight: 400; /* $font-weight-400 */
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .value - uses #ff7ce2 pink, $font2XL = 24px, $font-weight-700 */
+.creator-stat-block__value {
+  color: var(--creator-stat-value-color); /* #ff7ce2 - pink! */
+  font-size: var(--creator-font-2xl); /* $font2XL = 24px */
+  font-weight: 700; /* $font-weight-700 */
+  line-height: var(--creator-line-lg); /* $lineLG = 120% */
+}
+
+/* ===== REFERRAL BLOCK ===== */
+/* Source: ProfileStats.module.scss .referralBlock */
+
+.creator-referral-block {
+  grid-column: span 2;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--creator-spacing-12) var(--creator-spacing-16); /* 12px 16px */
+  background-color: var(--creator-base5); /* $base5 */
+  border-radius: var(--creator-radius-sm); /* 8px */
+  inline-size: 100%;
+  gap: var(--creator-spacing-8); /* $sizing0d5Rem = 8px */
+  flex-direction: column; /* Mobile: column layout */
+}
+
+.creator-referral-block__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-2); /* $sizing0d25Rem = 4px */
+}
+
+/* Source: .referralBlockLabel */
+.creator-referral-block__label {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md);
+  font-weight: 400;
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .referralLink */
+.creator-referral-block__link {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-sm); /* $fontSM = 12px */
+  font-weight: 700; /* $font-weight-700 */
+  line-height: var(--creator-line-md);
+  word-break: break-all;
+  text-decoration: none;
+}
+
+/* Copy button styling from production */
+.creator-referral-block .creator-copy-button {
+  color: var(--creator-base50);
+  border: 2px solid var(--creator-base50);
+  align-self: auto; /* Mobile: auto */
+  white-space: nowrap;
+}
+
+/* ===== TEST MODE SWITCHER ===== */
+/* Source: TestModeSwitcher.module.scss .block */
+
+.creator-test-mode {
+  grid-column: span 2;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--creator-spacing-8); /* $sizing0d5Rem = 8px */
+  background-color: var(--creator-base5); /* $base5 */
+  border-radius: var(--creator-radius-sm); /* 8px */
+  padding: var(--creator-spacing-12) var(--creator-spacing-16); /* 12px 16px */
+  inline-size: 100%;
+}
+
+.creator-test-mode__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-2); /* $sizing0d25Rem = 4px */
+}
+
+/* Source: .label */
+.creator-test-mode__label {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md); /* $fontMD = 14px */
+  font-weight: 600; /* $font-weight-600 */
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .description */
+.creator-test-mode__description {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-sm); /* $fontSM = 12px */
+  font-weight: 400;
+  line-height: var(--creator-line-md);
+  word-break: break-word;
+}
+
+/* ===== ACCORDION ===== */
+/* Source: Accordion.module.scss */
+
+.creator-accordion {
+  padding: 10px var(--creator-spacing-16); /* 10px 16px */
+  border-radius: var(--creator-radius-md); /* 12px */
+  background-color: var(--creator-base5); /* $base5 */
+}
+
+/* Source: .title - mobile has cursor: pointer and arrow */
+.creator-accordion__title {
+  /* Reset button styles */
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: start;
+  /* Must be full width for space-between to work */
+  inline-size: 100%;
+  /* Flex layout with chevron on right */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: var(--creator-line-md);
+  font-size: var(--creator-font-lg); /* Mobile: $fontLG = 16px */
+  font-weight: 700; /* $font-weight-700 */
+  color: var(--creator-base50);
+  cursor: pointer;
+}
+
+/* Arrow indicator for mobile (from .hasArrow) - using CSS border triangle */
+.creator-accordion__title::after {
+  content: '';
+  display: block;
+  inline-size: 10px;
+  block-size: 10px;
+  border-inline-end: 2px solid var(--creator-base50);
+  border-block-end: 2px solid var(--creator-base50);
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+  margin-block-start: -4px;
+}
+
+.creator-accordion__title--open::after {
+  transform: rotate(-135deg);
+  margin-block-start: 4px;
+}
+
+/* Source: .accordionBody - mobile: max-height: 0, overflow: hidden */
+.creator-accordion__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease-out;
+}
+
+.creator-accordion__body--expanded {
+  max-height: max-content;
+  transition: max-height 250ms ease-in;
+}
+
+/* Body content padding */
+.creator-accordion__body-content {
+  padding-block-start: var(--creator-spacing-16); /* $spacing1Rem = 16px */
+}
+
+/* ===== EARNINGS SECTION ===== */
+/* Source: EarningsSection.module.scss .earningsSection */
+
+.creator-earnings {
+  display: flex;
+  gap: var(--creator-spacing-2); /* $spacing0d25Rem = 4px */
+  padding: 12px var(--creator-spacing-16); /* 12px 16px */
+  background-color: var(--creator-base5); /* $base5 */
+  border-radius: var(--creator-radius-md); /* 12px */
+  inline-size: 100%;
+  flex-direction: column;
+}
+
+.creator-earnings__value-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--creator-spacing-2); /* $sizing0d25Rem = 4px */
+}
+
+/* Source: .title */
+.creator-earnings__title {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md); /* pMD-general uses 14px with 30px line-height, but we use 14px */
+  font-weight: 400;
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .earningsValue - uses #ff7ce2 pink! */
+.creator-earnings__value {
+  color: var(--creator-stat-value-color); /* #ff7ce2 */
+  font-size: var(--creator-font-2xl); /* $font2XL = 24px */
+  font-weight: 700; /* $font-weight-700 */
+  line-height: var(--creator-line-lg);
+}
+
+/* ===== STREAM INFO BLOCK ===== */
+/* Source: StreamInfoBlock.module.scss .infoBlock */
+
+.creator-stream-info {
+  border-radius: 6px;
+  border: 1px solid var(--creator-base20); /* $base20 = #7a468e */
+  background-color: var(--creator-base10); /* $base10 = #4e187c */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--creator-spacing-16) var(--creator-spacing-12); /* $spacing1Rem $spacing0d75Rem = 16px 12px */
+  gap: var(--creator-spacing-8); /* $spacing0d5Rem = 8px */
+  inline-size: 100%;
+}
+
+.creator-stream-info__text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Source: .topText */
+.creator-stream-info__top {
+  color: var(--creator-base60); /* $base60 = #efd7fa */
+  font-size: var(--creator-font-sm); /* $fontSM = 12px */
+  font-weight: 700;
+  line-height: var(--creator-line-md);
+}
+
+/* Source: .bottomText */
+.creator-stream-info__bottom {
+  color: var(--creator-base50); /* $base50 = #ecc3ff */
+  font-size: var(--creator-font-sm);
+  font-weight: 400;
+  line-height: var(--creator-line-md);
+}
+
+.creator-stream-info__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--creator-spacing-8);
+}
+
+/* Icon buttons for edit/delete actions */
+.creator-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  }
+}
+
+/* ===== STREAM KEYS ACCORDION ===== */
+/* Source: StreamKeysAccordion.module.scss */
+
+.creator-stream-keys-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-8); /* $spacing0d5Rem = 8px */
+  align-items: flex-end;
+}
+
+/* Copy button style from production */
+.creator-stream-keys-content .creator-copy-button {
+  color: var(--creator-base50);
+  border: 2px solid var(--creator-base50);
+}
+
+.creator-stream-keys-content .creator-copy-button:hover {
+  color: var(--creator-base60);
+  border-color: var(--creator-base60);
+}
+
+/* How to stream link wrapper */
+.creator-how-to-stream {
+  display: flex;
+  gap: var(--creator-spacing-8); /* $spacing0d5Rem = 8px */
+  margin-block-start: var(--creator-spacing-16); /* $spacing1Rem = 16px */
+}
+
+/* ===== IMAGE UPLOAD BUTTON ===== */
+/* Production upload icon from https://storage.googleapis.com/www.playfame.com/images/icons/upload.svg */
+/* The icon is a 32x32 circle with gradient background - no additional styling needed */
+
+.image-upload-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  /* Production icon is 32x32 with built-in circular gradient background */
+  & img {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+}
+
+/* Smaller variant for avatar upload */
+.image-upload-button--sm img {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+/* ===== INFO LINK ===== */
+/* Source: InfoLink.module.scss .infoLink */
+
+.creator-info-link {
+  display: flex;
+  gap: var(--creator-spacing-8); /* $spacing0d5Rem = 8px */
+  justify-content: center;
+  align-items: center;
+  color: var(--creator-base50);
+  font-weight: 700;
+  line-height: var(--creator-line-md);
+  text-decoration: none;
+  /* Reset for when used on <button> */
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.creator-info-link--md {
+  font-size: var(--creator-font-md); /* $fontMD = 14px */
+}
+
+.creator-info-link--sm {
+  font-size: var(--creator-font-sm); /* $fontSM = 12px */
+}
+
+.creator-info-link img {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* ===== LOADER ===== */
+/* Source: .loaderContainer */
+
+.creator-loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block-start: 25%;
+}
+
+/* ===== PAYMENT SECTION ===== */
+/* Source: payment-ui/libs/shared/feature/aeropay-routes/src/feature/switch-bank-route/src/lib/styles.module.scss
+   and payment-ui/libs/apps/payment/src/feature/main/src/shared/ui/provider-button/src/src/lib/styles.module.scss */
+
+.creator-payment-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-12);
+  padding: var(--creator-spacing-16);
+  background: var(--creator-base5);
+  border-radius: var(--creator-radius-md);
+}
+
+.creator-payment-section__title {
+  margin: 0;
+  color: var(--creator-base50);
+  font-size: var(--creator-font-lg);
+  font-weight: 600;
+  line-height: var(--creator-line-md);
+}
+
+.creator-payment-section__subtitle {
+  margin: 0;
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  line-height: var(--creator-line-md);
+}
+
+/* Empty state when no bank accounts */
+.creator-payment-section__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--creator-spacing-12);
+  padding: var(--creator-spacing-16) 0;
+}
+
+.creator-payment-section__empty-text {
+  margin: 0;
+  color: var(--creator-base30);
+  font-size: var(--creator-font-md);
+  text-align: center;
+}
+
+/* Bank accounts list */
+.creator-bank-accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-12);
+}
+
+/* Individual bank account card */
+/* Source: provider-button styles.module.scss .root */
+.creator-bank-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-12);
+  padding: var(--creator-spacing-12);
+  background: var(--creator-base10);
+  border-radius: var(--creator-radius-sm);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.creator-bank-account-card--selected,
+.creator-bank-account-card--default {
+  border-color: var(--creator-base30);
+}
+
+.creator-bank-account-card__info {
+  display: flex;
+  align-items: center;
+  gap: var(--creator-spacing-8);
+}
+
+.creator-bank-account-card__logo {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: var(--creator-base20);
+  padding: 4px;
+}
+
+.creator-bank-account-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.creator-bank-account-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--creator-spacing-8);
+}
+
+.creator-bank-account-card__name {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md);
+  font-weight: 500;
+  line-height: var(--creator-line-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creator-bank-account-card__account {
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  line-height: var(--creator-line-md);
+}
+
+.creator-bank-account-card__holder {
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  line-height: var(--creator-line-md);
+}
+
+.creator-bank-account-card__actions {
+  display: flex;
+  flex-direction: row;
+  gap: var(--creator-spacing-8);
+  flex-wrap: wrap;
+}
+
+/* Default payout badge */
+.creator-bank-account-card__default-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: var(--creator-base20);
+  border-radius: 9999px;
+  color: var(--creator-stat-value-color);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* No default selected state */
+.creator-payment-section__no-default {
+  display: flex;
+  align-items: center;
+  gap: var(--creator-spacing-8);
+  padding: var(--creator-spacing-8) var(--creator-spacing-12);
+  background: color-mix(in oklch, var(--creator-stat-value-color) 10%, transparent);
+  border-radius: var(--creator-radius-sm);
+  color: var(--creator-stat-value-color);
+  font-size: var(--creator-font-sm);
+  font-weight: 500;
+}
+
+/* Link to add bank account */
+.creator-payment-section__add-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--creator-spacing-8);
+  color: var(--creator-base50);
+  font-size: var(--creator-font-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-block-start: var(--creator-spacing-8);
+}
+
+.creator-payment-section__add-link:hover {
+  color: var(--creator-base60);
+}
+
+/* Section divider */
+.creator-payment-section__divider {
+  block-size: 1px;
+  background: var(--creator-layout-border);
+  margin-block: var(--creator-spacing-8);
+}
+
+/* OTP Dialog mock styles */
+.creator-otp-dialog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--color-base-0) 80%, transparent);
+  z-index: 1000;
+}
+
+.creator-otp-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-16);
+  padding: var(--creator-spacing-20);
+  background: var(--creator-body-color);
+  border-radius: var(--creator-radius-md);
+  border: 1px solid var(--creator-layout-border);
+  max-inline-size: 320px;
+  inline-size: 100%;
+}
+
+.creator-otp-dialog__title {
+  margin: 0;
+  color: var(--creator-base50);
+  font-size: var(--creator-font-lg);
+  font-weight: 600;
+  text-align: center;
+}
+
+.creator-otp-dialog__description {
+  margin: 0;
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  text-align: center;
+}
+
+.creator-otp-dialog__input {
+  padding: var(--creator-spacing-12);
+  background: var(--creator-base5);
+  border: 1px solid var(--creator-layout-border);
+  border-radius: var(--creator-radius-sm);
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md);
+  text-align: center;
+  letter-spacing: 8px;
+}
+
+.creator-otp-dialog__input:focus {
+  outline: none;
+  border-color: var(--creator-base30);
+}
+
+.creator-otp-dialog__actions {
+  display: flex;
+  gap: var(--creator-spacing-8);
+}
+
+/* Bank details view dialog */
+.creator-bank-details-dialog__row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--creator-spacing-8) 0;
+  border-block-end: 1px solid var(--creator-layout-border);
+}
+
+.creator-bank-details-dialog__row:last-child {
+  border-block-end: none;
+}
+
+.creator-bank-details-dialog__label {
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+}
+
+.creator-bank-details-dialog__value {
+  color: var(--creator-base50);
+  font-size: var(--creator-font-sm);
+  font-weight: 500;
+}
+
+/* ===== ADD BANK ACCOUNT DIALOG ===== */
+/* Source: payment-ui/libs/shared/feature/aeropay-routes/src/feature/new-route/src/feature/phone-number/ */
+
+.creator-add-bank-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-16);
+  padding: var(--creator-spacing-20);
+  background: var(--creator-body-color);
+  border-radius: var(--creator-radius-md);
+  border: 1px solid var(--creator-layout-border);
+  max-inline-size: 320px;
+  inline-size: 100%;
+}
+
+.creator-add-bank-dialog__input {
+  padding: var(--creator-spacing-12);
+  background: var(--creator-base5);
+  border: 1px solid var(--creator-layout-border);
+  border-radius: var(--creator-radius-sm);
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md);
+}
+
+.creator-add-bank-dialog__input:focus {
+  outline: none;
+  border-color: var(--creator-base30);
+}
+
+.creator-add-bank-dialog__input:disabled {
+  opacity: 0.6;
+}
+
+.creator-add-bank-dialog__banks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-8);
+}
+
+.creator-add-bank-dialog__bank-item {
+  display: flex;
+  align-items: center;
+  gap: var(--creator-spacing-12);
+  padding: var(--creator-spacing-12);
+  background: var(--creator-base5);
+  border: 1px solid var(--creator-layout-border);
+  border-radius: var(--creator-radius-sm);
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.creator-add-bank-dialog__bank-item:hover:not(:disabled) {
+  background: var(--creator-base10);
+  border-color: var(--creator-base30);
+}
+
+.creator-add-bank-dialog__bank-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.creator-add-bank-dialog__bank-logo {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.creator-add-bank-dialog__loading {
+  margin: 0;
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  text-align: center;
+  font-style: italic;
+}
+
+.creator-add-bank-dialog__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--creator-spacing-12);
+  padding: var(--creator-spacing-16) 0;
+}
+
+.creator-add-bank-dialog__success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  background: oklch(from var(--color-coverage-excellent-light) l c h / 0.2); /* $success with alpha */
+  color: var(--color-coverage-excellent-light);
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+/* AeroSync Widget header */
+.creator-add-bank-dialog__widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--creator-spacing-8);
+  padding: var(--creator-spacing-8);
+  background: var(--creator-base5);
+  border-radius: var(--creator-radius-sm);
+  color: var(--creator-base40);
+  font-size: var(--creator-font-sm);
+  font-weight: 600;
+  margin-block-end: var(--creator-spacing-8);
+}
+
+.creator-add-bank-dialog__widget-logo {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.creator-add-bank-dialog__secure-note {
+  margin: var(--creator-spacing-8) 0;
+  padding: var(--creator-spacing-8);
+  background: color-mix(in oklch, var(--color-green-400) 10%, transparent);
+  border-radius: var(--creator-radius-sm);
+  color: var(--creator-base50);
+  font-size: var(--creator-font-sm);
+  text-align: center;
+}
+
+/* ===== SWITCH BANK DIALOG ===== */
+/* Source: payment-ui/libs/shared/feature/aeropay-routes/src/feature/switch-bank-route/ */
+
+.creator-switch-bank-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-16);
+  padding: var(--creator-spacing-20);
+  background: var(--creator-body-color);
+  border-radius: var(--creator-radius-md);
+  border: 1px solid var(--creator-layout-border);
+  max-inline-size: 320px;
+  inline-size: 100%;
+}
+
+/* ===== STANDARD ACH FORM FIELDS ===== */
+/* Form fields for manual bank account entry */
+
+.creator-ach-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--creator-spacing-2);
+}
+
+.creator-ach-form__label {
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  font-weight: 500;
+}
+
+.creator-ach-form__error {
+  color: var(--color-error);
+  font-size: 11px;
+  margin-block-start: 2px;
+}
+
+.creator-add-bank-dialog__input--error {
+  border-color: var(--color-error) !important;
+}
+
+.creator-ach-form__radio-group {
+  display: flex;
+  gap: var(--creator-spacing-16);
+}
+
+.creator-ach-form__radio {
+  display: flex;
+  align-items: center;
+  gap: var(--creator-spacing-8);
+  color: var(--creator-base50);
+  font-size: var(--creator-font-md);
+  cursor: pointer;
+}
+
+.creator-ach-form__radio input[type='radio'] {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--creator-stat-value-color);
+}
+
+/* ===== METHOD BADGE ===== */
+/* Badge indicating which bank linking method is active (Standard ACH vs AeroPay) */
+
+.creator-payment-section__method-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--creator-spacing-8);
+  padding: var(--creator-spacing-2) var(--creator-spacing-12);
+  background: var(--creator-base5);
+  border: 1px solid var(--creator-layout-border);
+  border-radius: var(--creator-radius-full);
+  font-size: var(--creator-font-sm);
+  font-weight: 500;
+  margin-block-end: var(--creator-spacing-12);
+}
+
+.creator-payment-section__method-badge-text {
+  color: var(--creator-base50);
+}
+
+.creator-payment-section__method-badge-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.creator-payment-section__method-badge--aeropay {
+  background: linear-gradient(
+    135deg,
+    oklch(from var(--color-coverage-excellent-light) l c h / 0.15),
+    oklch(from var(--color-coverage-excellent-light) l c h / 0.05)
+  );
+  border-color: oklch(from var(--color-coverage-excellent-light) l c h / 0.3);
+}
+
+.creator-payment-section__method-badge--aeropay .creator-payment-section__method-badge-text {
+  color: var(--color-coverage-excellent-light);
+}
+
+/* ===== AEROPAY BADGE IN DIALOG ===== */
+
+.creator-aeropay-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--creator-spacing-8);
+  padding: var(--creator-spacing-8);
+  background: linear-gradient(
+    135deg,
+    oklch(from var(--color-coverage-excellent-light) l c h / 0.15),
+    oklch(from var(--color-coverage-excellent-light) l c h / 0.05)
+  );
+  border: 1px solid oklch(from var(--color-coverage-excellent-light) l c h / 0.3);
+  border-radius: var(--creator-radius-sm);
+  color: var(--color-coverage-excellent-light);
+  font-size: var(--creator-font-sm);
+  font-weight: 600;
+}
+
+.creator-aeropay-badge__icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* ===== EARNINGS SECTION: SUBTITLE & FOOTER LINKS ===== */
+/* Additions to the existing .creator-earnings block                           */
+/* These live inside .creator-profile-page so --creator-* vars are in scope   */
+
+.creator-earnings__subtitle {
+  color: var(--creator-base30);
+  font-size: var(--creator-font-sm);
+  margin-block-start: 2px;
+}
+
+/* Footer row — both links sit here, pushed to opposite ends */
+.creator-earnings__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--creator-spacing-8);
+  margin-block-start: var(--creator-spacing-8);
+}

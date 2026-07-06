@@ -1,0 +1,71 @@
+.listShell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 100%;
+  container-type: inline-size;
+  container-name: list-shell;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  box-sizing: border-box;
+
+  /* Flat surface — the Retool canvas owns page chrome. Mirrors
+   * `EditorSurface` so list and editor pages share one design language. */
+}
+
+.listShell * {
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--min-shell-height);
+}
+
+.errorBanner {
+  border-bottom: 1px solid var(--danger);
+  background: var(--danger-weak);
+  color: var(--danger-ink);
+  padding: var(--space-sm) 20px;
+  font-size: var(--text-sm);
+}

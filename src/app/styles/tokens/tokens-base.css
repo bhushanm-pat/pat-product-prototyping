@@ -1,0 +1,338 @@
+/**
+ * STRUCTURAL DESIGN TOKENS — Shared across all brands
+ * Scoped to [data-app]. Contains only brand-independent tokens:
+ * sizing, spacing, typography scale, transitions, z-index, breakpoints,
+ * and component-level dimensions/padding/margins/font-sizes/font-weights.
+ *
+ * Visual tokens (colors, gradients, fonts, shadows, border-radii) live in per-brand files.
+ */
+
+[data-app] {
+  /* ===== TYPOGRAPHY SCALE ===== */
+  /* Fluid typography using clamp() */
+  --text-xs: clamp(0.625rem, 0.6rem + 0.15vw, 0.75rem);
+  --text-sm: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-base: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-lg: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+  --text-xl: clamp(1.125rem, 1rem + 0.6vw, 1.25rem);
+  --text-2xl: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+
+  /* Line heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.4;
+  --leading-relaxed: 1.6;
+
+  /* Font weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* ===== SPACING ===== */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem; /* 8px */
+  --spacing-md: 0.75rem; /* 12px */
+  --spacing-14: 0.875rem; /* 14px - native specific */
+  --spacing-lg: 1rem; /* 16px */
+  --spacing-xl: 1.25rem; /* 20px */
+  --spacing-2xl: 1.5rem; /* 24px */
+  --spacing-28: 1.75rem; /* 28px - native dialog header margin */
+  --spacing-3xl: 2rem; /* 32px */
+  --spacing-4xl: 2.5rem; /* 40px */
+  --spacing-5xl: 3rem; /* 48px */
+
+  /* ===== BUTTON SIZE TOKENS ===== */
+  --btn-height-sm: 2rem; /* 32px */
+  --btn-height-md: 2.75rem; /* 44px */
+  --btn-height-lg: 3.25rem; /* 52px */
+  --btn-padding-x-sm: 0.75rem; /* 12px */
+  --btn-padding-x-md: 1rem; /* 16px */
+  --btn-padding-x-lg: 1.25rem; /* 20px */
+  --btn-font-size-sm: 0.75rem; /* 12px */
+  --btn-font-size-md: 0.875rem; /* 14px */
+  --btn-font-size-lg: 1rem; /* 16px */
+  --btn-icon-size-sm: 1rem; /* 16px */
+  --btn-icon-size-md: 1.25rem; /* 20px */
+  --btn-icon-size-lg: 1.5rem; /* 24px */
+
+  /* ===== BORDER WIDTHS ===== */
+  --border-thin: 1px;
+  --border-default: 2px;
+  --border-thick: 4px;
+
+  /* ===== TRANSITIONS ===== */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== Z-INDEX SCALE ===== */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 50;
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-popover: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ===== CONTAINER BREAKPOINTS ===== */
+  --container-xs: 20rem; /* 320px */
+  --container-sm: 24rem; /* 384px */
+  --container-md: 25.875rem; /* 414px - mobile max */
+  --container-lg: 40rem; /* 640px */
+
+  /* ===== HOURLY DRAW STRUCTURAL ===== */
+  --draw-timer-font-size: 16px;
+  --draw-timer-font-weight: 900;
+  --draw-timer-padding: 4px 12px;
+  --draw-prize-font-size: clamp(1.5rem, 4vw, 2.5rem);
+  --draw-countdown-font-size: clamp(2rem, 5vw, 3rem);
+
+  /* ===== INPUT STRUCTURAL ===== */
+  --input-height: 2.25rem; /* 36px - h-9 */
+  --input-padding-x: 0.75rem; /* 12px */
+  --input-padding-y: 0.25rem; /* 4px */
+  --input-font-size: 0.875rem; /* 14px */
+
+  /* ===== PROFILE PAGE STRUCTURAL ===== */
+  --profile-content-padding-x: 12px; /* native paddingHorizontal */
+  --profile-content-padding-y: 16px; /* native paddingVertical */
+  --profile-section-margin-b: 16px; /* native marginBottom */
+  --profile-section-padding: 16px; /* native padding */
+  --profile-section-title-size: 16px; /* native fontSize */
+  --profile-section-title-weight: 600; /* native fontWeight */
+  --profile-section-title-padding-y: 8px; /* native paddingVertical */
+  --profile-input-height: 48px; /* native input height */
+  --profile-button-height: 50px; /* native ChangePassword button height */
+  --profile-button-width: 70%; /* native ChangePassword button width */
+
+  /* ===== HOME ICON GRID STRUCTURAL ===== */
+  --home-icon-width: 84px;
+  --home-icon-height: 98px;
+  --home-icon-grid-height: 360px;
+  --home-icon-gap: 4px;
+  --home-icon-padding: 16px;
+
+  /* ===== IN-PLAY HEADER ICON STRUCTURAL ===== */
+  --in-play-icon-size: 50px;
+  --in-play-icon-inner-size: 48px;
+  --in-play-icon-progress-stroke: 4px;
+  --in-play-icon-timer-height: 16px;
+  --in-play-icon-timer-font-size: 10px;
+  --in-play-icon-gap: 10px;
+
+  /* ===== HOME ICON PROGRESS BAR & TIMER STRUCTURAL ===== */
+  --home-icon-progress-width: 50px;
+  --home-icon-progress-height: 9px;
+  --home-icon-progress-bottom: 30px;
+  --home-icon-progress-fill-height: 7px;
+  --home-icon-progress-margin: 1px 0 4px;
+  --home-icon-timer-bottom: -8px;
+  --home-icon-timer-height: 20px;
+  --home-icon-timer-min-width: 55px;
+  --home-icon-timer-padding-x: 4px;
+  --home-icon-timer-padding-y: 1px;
+  --home-icon-timer-font-size: 16px;
+  --home-icon-timer-font-weight: 900;
+  --home-icon-timer-line-height: 1;
+  --home-icon-timer-wrapper-padding: 1px;
+
+  /* ===== SWIMLANE STRUCTURAL ===== */
+  --swimlane-padding-x: 16px; /* contentHorizontalPadding for mobile */
+  --swimlane-row-padding-top: 4px; /* paddingTop in root */
+  --swimlane-header-margin-x: 16px; /* header inline margin */
+  --swimlane-header-min-height: 32px; /* min-height for mobile */
+  --swimlane-header-margin-b: 8px; /* margin-bottom on header */
+  --swimlane-row-padding-bottom: 26px; /* padding-bottom from .root */
+  --swimlane-link-height: 24px; /* height in link for mobile */
+  --swimlane-link-padding-x: 10px; /* paddingHorizontal in link */
+  --swimlane-link-font-size: 14px; /* fontSize in link */
+  --swimlane-link-font-weight: 600; /* fontWeight in link */
+  --swimlane-title-font-size: 20px; /* fontSize in title for mobile */
+  --swimlane-title-font-weight: 700; /* fontWeight bold */
+
+  /* ===== GAME TILE STRUCTURAL ===== */
+  --tile-min-width-mobile: 112px; /* $min-tile-width-mobile */
+  --tile-min-height-mobile: 150px; /* $min-tile-height-mobile */
+  --tile-min-width-small-mobile: 80px; /* $min-small-tile-width-mobile */
+  --tile-min-height-small-mobile: 106px; /* $min-small-tile-height-mobile */
+  --tile-aspect-ratio: 3 / 4; /* $ar-tile */
+  --tile-gap: 8px; /* $gap-mobile from SlotsRow/styles.module.scss */
+
+  /* Grid column widths for mobile (480px breakpoint)
+   * Formula: calc((100% / (N - 0.6)) - ((N - 1) * gap / N))
+   * Shows partial item to indicate scrollability */
+  --grid-col-default: calc((100% / 3.4) - 6px); /* 4 cols, shows ~3.4 items */
+  --grid-col-large: calc((100% / 2.4) - 5.33px); /* 3 cols, shows ~2.4 items */
+  --grid-col-small: calc((100% / 4.4) - 6.4px); /* 5 cols, shows ~4.4 items */
+
+  /* ===== HEADER STRUCTURAL ===== */
+  --header-padding-x: 12px;
+  --header-border-width: 1px;
+  --header-logo-width: 120px;
+  --header-logo-height: 60px;
+
+  /* ===== BOTTOM TAB BAR STRUCTURAL ===== */
+  --bottom-nav-height: 68px;
+  --bottom-tab-icon-size: 20px;
+  --bottom-tab-label-font-size: 11px;
+  --bottom-tab-label-font-weight: 600;
+  --bottom-tab-cta-height: 72px;
+  --bottom-tab-buttons-margin: 25px;
+
+  /* ===== SIDEBAR/MENU DRAWER STRUCTURAL ===== */
+  --sidebar-width: min(90%, 350px); /* native: width * 0.9, max 350px for mock */
+  --sidebar-max-width: calc(100% - 40px); /* native fallback */
+  --sidebar-header-height: 56px; /* native minHeight in topLogoBlock area */
+  --sidebar-header-padding: 4px 16px 0;
+  --sidebar-logo-width: 125px; /* native Logo default */
+  --sidebar-search-size: 28px; /* native Search size={28} */
+  --sidebar-padding-bottom: 68px; /* $mobileMenuHeight - accounts for bottom tab bar */
+  --sidebar-section-padding: 16px;
+  --sidebar-section-padding-secondary: 30px; /* native secondaryMenuLinks paddingHorizontal */
+  --sidebar-links-gap: 4px; /* gap between menu items */
+  --sidebar-link-padding: 8px 14px 8px 16px; /* native: paddingVertical: 8, paddingRight: 14, paddingLeft: 16 */
+  --sidebar-link-icon-size: 24px;
+  --sidebar-link-text-gap: 12px; /* paddingLeft on text */
+  --sidebar-link-font-size: 14px;
+  --sidebar-link-font-weight: 600;
+  --sidebar-version-padding: 2px 15px 10px; /* native: paddingTop: 2, paddingHorizontal: 15, paddingBottom: 10 */
+  --sidebar-version-font-size: 10px;
+  --sidebar-social-padding: 20px 15px; /* native socialLinksWrap */
+
+  /* ===== GET COINS BUTTON STRUCTURAL ===== */
+  --get-coins-font-size: 16px;
+  --get-coins-font-weight: 700;
+  --get-coins-padding-x: 10px;
+  --get-coins-padding-y: 4px;
+
+  /* ===== OFFER CHAIN STRUCTURAL ===== */
+  --offer-chain-padding: 12px;
+  --offer-chain-header-margin-x: 28px;
+  --offer-chain-header-margin-b: 14px;
+  --offer-chain-list-gap: 12px;
+  --offer-chain-body-gap: 12px;
+
+  /* ===== QUESTLINE STRUCTURAL ===== */
+  --questline-header-img-margin-b: 14px;
+  --questline-timer-wrapper-margin-b: 12px;
+  --questline-description-margin-b: 24px;
+  --questline-card-margin-b: 6px;
+  --questline-card-padding: 8px;
+  --questline-card-padding-b: 12px;
+  --questline-card-border-top-padding-y: 8px;
+  --questline-terms-margin-t: 14px;
+
+  /* ===== LOYALTY STRUCTURAL ===== */
+  --loyalty-content-margin-y: 8px;
+  --loyalty-content-gap: 8px;
+  --loyalty-stats-wrapper-padding-t: 10px;
+  --loyalty-stats-wrapper-padding-x: 12px;
+  --loyalty-stats-wrapper-padding-b: 24px;
+  --loyalty-current-level-gap: 15px;
+  --loyalty-current-level-margin-b: 12px;
+  --loyalty-stats-margin-t: 8px;
+  --loyalty-stats-gap: 8px;
+  --loyalty-stats-margin-b: 18px;
+
+  /* ===== SHOP TILE STRUCTURAL ===== */
+  --shop-tile-height: 218px;
+  --shop-tile-container-height: 244px;
+  --shop-tile-border-width: 3px;
+  --shop-tile-header-height: 41px;
+  --shop-tile-badge-size: 42px;
+  --shop-tile-badge-offset: -4px;
+  --shop-tile-button-height: 50px;
+  --shop-tile-button-width: 140px;
+  --shop-tile-button-offset: -24px;
+  --shop-tile-margin-v: 16px;
+  --shop-tile-margin-h: 8px;
+
+  /* ===== SHOP PAGE STRUCTURAL ===== */
+  --shop-page-padding: 16px;
+  --shop-section-margin-t: 16px;
+  --shop-section-margin-b: 16px;
+  --shop-section-margin-x: 22px; /* native marginHorizontal */
+  --shop-section-title-size: 20px; /* native fontSize */
+  --shop-section-title-weight: 600;
+  --shop-grid-gap: 0px; /* tiles have their own margin */
+
+  /* ===== SHOP FREE ADD-ON STRUCTURAL ===== */
+  --shop-free-addon-font-size: 12px;
+  --shop-free-addon-font-weight: 500;
+  --shop-free-addon-line-height: 19px;
+  --shop-free-addon-text-gap: 4px;
+  --shop-free-addon-padding-v: 12px;
+  --shop-free-addon-padding-left: 6px;
+
+  /* ===== CREATOR CARD STRUCTURAL ===== */
+  --creator-card-width: 160px; /* mobile size */
+  --creator-card-height: 220px; /* mobile size */
+  --creator-card-width-sm: 130px; /* xxs breakpoint */
+  --creator-card-height-sm: 185px; /* xxs breakpoint */
+  --creator-card-border-width: 1px;
+  --creator-card-border-width-active: 2px;
+
+  /* Creator card content */
+  --creator-card-content-padding: 12px;
+  --creator-card-content-padding-sm: 10px;
+  --creator-card-footer-padding: 12px;
+  --creator-card-footer-padding-sm: 10px;
+  --creator-card-title-size: 16px;
+  --creator-card-title-size-sm: 14px;
+  --creator-card-title-weight: 700;
+  --creator-card-date-size: 14px;
+
+  /* Creator status badge */
+  --creator-status-badge-height: 20px;
+  --creator-status-badge-min-width: 56px;
+  --creator-status-badge-padding-x: 6px;
+  --creator-status-badge-font-size: 12px;
+  --creator-status-badge-font-weight: 800;
+  --creator-status-badge-top: 12px;
+  --creator-status-badge-right: 12px;
+  --creator-status-badge-top-sm: 10px;
+  --creator-status-badge-right-sm: 10px;
+
+  /* Creators swimlane */
+  --creators-swimlane-gap: 12px;
+  --creators-swimlane-gap-sm: 8px;
+
+  /* Play icon in status badge */
+  --creator-play-icon-size: 6px;
+  --creator-play-icon-margin: 4px;
+
+  /* ===== SHOP NEW STRUCTURAL ===== */
+  --shop-new-grid-cols: 2;
+  --shop-new-grid-gap: 12px;
+
+  /* Card dimensions */
+  --shop-new-card-min-height: 310px;
+  --shop-new-card-border: 2px;
+  --shop-new-card-best-value-border: 3px;
+  --shop-new-card-premium-border: 3px;
+  --shop-new-card-padding: 10px;
+
+  /* Section heights */
+  --shop-new-hero-height: 260px;
+  --shop-new-daily-reward-height: 64px;
+  --shop-new-bundle-height: 200px;
+
+  /* Buy button */
+  --shop-new-buy-height: 40px;
+  --shop-new-buy-color: var(--shop-new-daily-btn-color);
+
+  /* Pill badges */
+  --shop-new-pill-height: 20px;
+  --shop-new-badge-height: 20px;
+}

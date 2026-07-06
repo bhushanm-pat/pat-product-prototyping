@@ -1,0 +1,28 @@
+.editorSurface {
+  /* Plain block so children inherit the slot's width naturally (a flex
+   * column subtly fights with Retool's wrapper, leaving the surface at
+   * its content's intrinsic width — collapses the editor pane). */
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  /* Inner layouts (rail + pane, paneGrid, RewardPicker formsGrid) react
+   * to the surface's actual width via @container queries — viewport
+   * media queries can't see Retool's component-slot width. */
+  container-type: inline-size;
+  container-name: editor-surface;
+  /* Contain any inner overflow so the Retool slot never grows beyond its
+   * allocation — without this a wide DistributionBar or RewardPicker forces
+   * a horizontal scrollbar inside the component AND the page. */
+  overflow-x: clip;
+  min-height: var(--min-shell-height);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  /* No outer border / radius — the Retool canvas owns page chrome. */
+  box-sizing: border-box;
+}
+
+.editorSurface * {
+  box-sizing: border-box;
+}

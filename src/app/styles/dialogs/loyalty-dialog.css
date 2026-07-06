@@ -1,0 +1,360 @@
+/**
+ * LOYALTY DIALOG STYLES
+ * Styles specific to the Loyalty Dialog component
+ */
+
+/* ============================================
+   LOYALTY DIALOG COMPONENTS
+   ============================================ */
+
+[data-app] .loyalty-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 480px;
+  max-block-size: 90vh;
+  margin: auto;
+  padding: var(--spacing-lg);
+  background-color: var(--color-surface-card);
+  border: none;
+  border-radius: var(--radius-xl);
+  color: var(--color-base-100);
+  overflow: hidden;
+}
+
+[data-app] .loyalty-dialog .close-button {
+  position: absolute;
+  inset-block-start: var(--spacing-lg);
+  inset-inline-end: var(--spacing-lg);
+}
+
+[data-app] .loyalty-dialog__container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-block-size: 0;
+  gap: var(--loyalty-content-gap);
+}
+
+[data-app] .loyalty-dialog__header {
+  text-align: center;
+  margin-block: var(--loyalty-content-margin-y);
+}
+
+[data-app] .loyalty-dialog__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-base-100);
+  margin: 0;
+}
+
+[data-app] .loyalty-dialog__tabs {
+  display: flex;
+  gap: 0;
+  inline-size: 100%;
+  margin-block-end: var(--spacing-xl);
+  padding: 0;
+}
+
+[data-app] .loyalty-dialog__tab {
+  flex: 1;
+  min-block-size: 40px;
+  padding-block: var(--spacing-md);
+  padding-inline: var(--spacing-lg);
+  background-color: var(--color-base-10);
+  border: none;
+  color: var(--color-base-50);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-default);
+  text-transform: capitalize;
+}
+
+[data-app] .loyalty-dialog__tab:hover {
+  color: var(--color-base-100);
+}
+
+[data-app] .loyalty-dialog__tab--active {
+  color: var(--color-base-100);
+  border: 1px solid var(--color-base-30);
+  border-block-end: none;
+}
+
+[data-app] .loyalty-dialog__tab:not(.loyalty-dialog__tab--active) {
+  border: none;
+}
+
+[data-app] .loyalty-dialog__content {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  position: relative;
+  padding: 0;
+}
+
+[data-app] .loyalty-dialog__my-level {
+  position: relative;
+  padding: 0;
+  min-block-size: 280px;
+  overflow: hidden;
+}
+
+[data-app] .loyalty-dialog__background {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+[data-app] .loyalty-dialog__level-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--loyalty-current-level-gap);
+  padding-inline: var(--loyalty-stats-wrapper-padding-x);
+  padding-block-start: var(--loyalty-stats-wrapper-padding-t);
+  padding-block-end: var(--loyalty-stats-wrapper-padding-b);
+}
+
+[data-app] .loyalty-dialog__progress-wrapper {
+  inline-size: 100%;
+  max-block-size: 25px;
+  margin-block-end: var(--loyalty-stats-margin-b);
+  position: relative;
+}
+
+[data-app] .loyalty-dialog__description {
+  text-align: center;
+  color: var(--color-base-100);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  margin: 0;
+  padding: 0;
+}
+
+[data-app] .loyalty-dialog__how-to-earn {
+  padding: 0;
+  min-block-size: 200px;
+}
+
+[data-app] .loyalty-dialog__earn-card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-2xl);
+  border: 1px solid var(--color-border-default);
+}
+
+[data-app] .loyalty-dialog__earn-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-base-100);
+  margin: 0 0 var(--spacing-lg);
+  text-align: center;
+}
+
+[data-app] .loyalty-dialog__earn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+[data-app] .loyalty-dialog__earn-list li {
+  position: relative;
+  padding-block: var(--spacing-sm);
+  padding-inline-start: var(--spacing-2xl);
+  color: var(--color-base-60);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+[data-app] .loyalty-dialog__earn-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: 8px;
+  block-size: 8px;
+  background-color: var(--color-accent-secondary);
+  border-radius: var(--radius-full);
+}
+
+[data-app] .loyalty-dialog__footer {
+  padding: var(--spacing-sm);
+  text-align: center;
+}
+
+[data-app] .loyalty-dialog__terms-link {
+  color: var(--color-base-70);
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  text-decoration: underline;
+  transition: color var(--duration-normal) var(--ease-default);
+}
+
+[data-app] .loyalty-dialog__terms-link:hover {
+  color: var(--color-base-100);
+}
+
+/* Loyalty Progress Bar */
+[data-app] .loyalty-progress-bar {
+  position: relative;
+  overflow: visible;
+  inline-size: 100%;
+}
+
+[data-app] .loyalty-progress-bar__track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 1.5rem;
+  background-color: var(--color-base-20);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-base-30);
+  overflow: hidden;
+}
+
+[data-app] .loyalty-progress-bar__fill {
+  inline-size: var(--progress-percentage, 0%);
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--color-accent-secondary);
+  transition: inline-size var(--duration-slow) var(--ease-out);
+}
+
+[data-app] .loyalty-progress-bar__text {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-base-100);
+  text-align: center;
+  text-shadow: var(--shadow-text);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-normal);
+  z-index: 1;
+}
+
+[data-app] .loyalty-progress-bar__next-level {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--spacing-lg);
+  transform: translate(50%, -50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .loyalty-progress-bar__next-icon {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  object-fit: contain;
+}
+
+[data-app] .loyalty-progress-bar__next-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.6875rem;
+  block-size: 2.5rem;
+  position: relative;
+}
+
+[data-app] .loyalty-progress-bar__next-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-progress);
+  border: 2px solid var(--color-base-30);
+  border-radius: var(--radius-md);
+  z-index: 0;
+}
+
+[data-app] .loyalty-progress-bar__next-number {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-normal);
+  color: var(--color-base-100);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-app] .loyalty-progress-bar--numbered .loyalty-progress-bar__next-level {
+  inset-inline-end: 6%;
+}
+
+/* Loyalty Level Icon */
+[data-app] .loyalty-level-icon {
+  position: relative;
+  inline-size: 6.75rem;
+  block-size: 6.25rem;
+  object-fit: contain;
+  z-index: 1;
+  margin-block-start: var(--spacing-lg);
+  margin-inline: auto;
+}
+
+[data-app] .loyalty-level-icon__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  z-index: 0;
+}
+
+[data-app] .loyalty-level-icon__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  position: relative;
+}
+
+[data-app] .loyalty-level-icon__number {
+  position: relative;
+  z-index: 1;
+  color: var(--color-base-100);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-normal);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 color-mix(in oklch, var(--color-base-0) 85%, transparent);
+}
+
+[data-app] .loyalty-level-icon--default .loyalty-level-icon__badge {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-base-5) 80%, transparent) 0%,
+    color-mix(in oklch, var(--color-base-0) 80%, transparent) 100%
+  );
+  border: 2px solid var(--color-accent-secondary);
+  border-radius: var(--radius-full);
+}
+
+/* Loyalty Level Name */
+[data-app] .loyalty-level-name {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: var(--font-bold);
+  color: var(--color-base-100);
+  text-align: center;
+  line-height: 0.9;
+  text-shadow: 2px 2px 0 color-mix(in oklch, var(--color-base-0) 85%, transparent);
+  margin: 0 0 var(--spacing-lg) 0;
+}

@@ -1,0 +1,9 @@
+.tagChips {
+  display: inline-flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.empty {
+  color: var(--ink-3);
+}

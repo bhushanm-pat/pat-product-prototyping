@@ -1,0 +1,36 @@
+.statusSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px dashed var(--border);
+  margin-top: var(--space-sm);
+}
+
+.statusHeading {
+  margin: 0;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.toggleRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggleDescription {
+  margin-left: var(--space-xl);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.rewardsCardHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}

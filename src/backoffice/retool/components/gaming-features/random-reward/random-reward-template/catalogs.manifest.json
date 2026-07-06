@@ -1,0 +1,38 @@
+[
+  {
+    "stateName": "miniGames",
+    "label": "Mini games",
+    "binding": "miniGameTypesList",
+    "rowType": "MiniGameTypeRow",
+    "fetchEvent": "fetchMiniGames",
+    "hookName": "useMiniGameTypesCatalog",
+    "autoFetched": true
+  },
+  {
+    "stateName": "miniGameThemes",
+    "label": "Mini game themes",
+    "binding": "miniGameThemesForTemplateList",
+    "rowType": "MiniGameThemeRow",
+    "fetchEvent": "fetchMiniGameThemes",
+    "hookName": "useMiniGameThemesCatalog",
+    "autoFetched": false
+  },
+  {
+    "stateName": "prizeTables",
+    "label": "Prize tables",
+    "binding": "prizeTablesPicker",
+    "rowType": "PrizeTableRow",
+    "fetchEvent": "fetchPrizeTables",
+    "hookName": "usePrizeTablesCatalog",
+    "autoFetched": false
+  },
+  {
+    "stateName": "placementTypes",
+    "label": "Placement types",
+    "binding": "placementTypesList",
+    "rowType": "PlacementTypeRow",
+    "fetchEvent": "fetchPlacementTypes",
+    "hookName": "usePlacementTypesCatalog",
+    "autoFetched": true
+  }
+]

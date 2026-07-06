@@ -1,0 +1,313 @@
+/**
+ * LOYALTY SWIMLANE STYLES
+ * Scoped styles for the LoyaltySwimlane component
+ * Using BEM naming convention: loyalty-swimlane__element--modifier
+ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ============================================ */
+
+.loyalty-swimlane {
+  /* Root container tokens */
+  --loyalty-swimlane-padding: 0.875rem;
+  --loyalty-swimlane-padding-desktop: 1.25rem;
+  --loyalty-swimlane-background: color-mix(in oklch, var(--color-base-5) 85%, transparent); /* base-5 with alpha */
+  --loyalty-swimlane-border-radius: 0.5rem;
+  --loyalty-swimlane-border: 1px solid var(--color-border-default);
+  --loyalty-swimlane-box-shadow: 0 0 2rem 0 color-mix(in oklch, var(--color-base-0) 50%, transparent);
+  --loyalty-swimlane-margin-top: 1rem;
+
+  /* Typography tokens */
+  --loyalty-swimlane-font-family: Lato, 'Segoe UI', sans-serif;
+  --loyalty-swimlane-text-color: var(--color-base-50);
+
+  /* Title tokens */
+  --loyalty-swimlane-title-font-size: 1.25rem;
+  --loyalty-swimlane-title-font-weight: 700;
+  --loyalty-swimlane-title-line-height: 120%;
+
+  /* Description tokens */
+  --loyalty-swimlane-description-font-size: 0.875rem;
+  --loyalty-swimlane-description-font-weight: 400;
+  --loyalty-swimlane-description-line-height: 140%;
+  --loyalty-swimlane-description-margin-bottom: 0.5rem;
+
+  /* Details link tokens */
+  --loyalty-swimlane-details-link-font-size: 0.875rem;
+  --loyalty-swimlane-details-link-font-weight: 700;
+  --loyalty-swimlane-details-link-padding: 0.125rem 0.625rem;
+  --loyalty-swimlane-details-link-border-radius: 3.75rem;
+  --loyalty-swimlane-details-link-margin-top: 0.75rem;
+
+  /* Logo tokens */
+  --loyalty-swimlane-logo-max-width: 16rem;
+  --loyalty-swimlane-logo-margin-top: -3.75rem;
+  --loyalty-swimlane-logo-background-width: calc(100% + 2rem);
+
+  /* Level icon tokens */
+  --loyalty-swimlane-level-icon-width: 6.75rem;
+  --loyalty-swimlane-level-icon-height: 6.25rem;
+
+  /* Progress card tokens */
+  --loyalty-swimlane-progress-card-padding: 2rem 0.25rem 2.25rem 0.75rem;
+  --loyalty-swimlane-progress-card-background: var(--color-base-10);
+  --loyalty-swimlane-progress-card-border-radius: 0.5rem;
+  --loyalty-swimlane-progress-card-level-name-color: var(--color-green-400);
+
+  /* Progress bar tokens */
+  --loyalty-swimlane-progress-bar-height: 1.625rem;
+  --loyalty-swimlane-progress-bar-background: var(--color-base-10);
+  --loyalty-swimlane-progress-bar-fill-color: var(--color-green-400);
+  --loyalty-swimlane-progress-bar-border-radius: 6.25rem;
+  --loyalty-swimlane-progress-bar-border: 0.0625rem solid var(--color-border-default);
+  --loyalty-swimlane-progress-bar-text-size: 1rem;
+
+  /* Next level icon tokens */
+  --loyalty-swimlane-next-level-icon-width: 2.75rem;
+  --loyalty-swimlane-next-level-icon-height: 2.75rem;
+}
+
+/* ============================================
+   ROOT CONTAINER
+   ============================================ */
+
+.loyalty-swimlane {
+  position: relative;
+  overflow: visible;
+  width: 100%;
+  padding: var(--loyalty-swimlane-padding);
+  background: var(--loyalty-swimlane-background);
+  border-radius: var(--loyalty-swimlane-border-radius);
+  border: var(--loyalty-swimlane-border);
+  font-family: var(--loyalty-swimlane-font-family);
+  box-shadow: var(--loyalty-swimlane-box-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  /* Logo overflows by 3.75rem, so add 4rem top margin + 1rem bottom */
+  margin: 3.125rem 0 1rem 0;
+}
+
+.loyalty-swimlane--clickable {
+  cursor: pointer;
+}
+
+/* ============================================
+   LOGO SECTION
+   ============================================ */
+
+.loyalty-swimlane__logo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  max-width: var(--loyalty-swimlane-logo-max-width);
+  margin-top: var(--loyalty-swimlane-logo-margin-top);
+}
+
+.loyalty-swimlane__logo-background {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  height: auto;
+  width: var(--loyalty-swimlane-logo-background-width);
+}
+
+.loyalty-swimlane__logo-background-image {
+  width: 100%;
+  height: 100%;
+  filter: blur(0.125rem);
+  object-fit: contain;
+}
+
+.loyalty-swimlane__logo-image {
+  position: relative;
+}
+
+/* ============================================
+   TEXT CONTAINER SECTION
+   ============================================ */
+
+.loyalty-swimlane__text-container {
+  max-width: 21.5rem;
+  gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.loyalty-swimlane__title {
+  color: var(--loyalty-swimlane-text-color);
+  font-family: var(--loyalty-swimlane-font-family);
+  font-size: var(--loyalty-swimlane-title-font-size);
+  font-weight: var(--loyalty-swimlane-title-font-weight);
+  line-height: var(--loyalty-swimlane-title-line-height);
+  text-align: center;
+  margin: 0;
+}
+
+.loyalty-swimlane__description {
+  color: var(--loyalty-swimlane-text-color);
+  font-family: var(--loyalty-swimlane-font-family);
+  font-size: var(--loyalty-swimlane-description-font-size);
+  font-weight: var(--loyalty-swimlane-description-font-weight);
+  line-height: var(--loyalty-swimlane-description-line-height);
+  margin-bottom: var(--loyalty-swimlane-description-margin-bottom);
+  text-align: center;
+  margin-top: 0;
+}
+
+.loyalty-swimlane__details-link {
+  color: var(--loyalty-swimlane-text-color);
+  font-family: var(--loyalty-swimlane-font-family);
+  font-size: var(--loyalty-swimlane-details-link-font-size);
+  font-style: normal;
+  font-weight: var(--loyalty-swimlane-details-link-font-weight);
+  display: flex;
+  padding: var(--loyalty-swimlane-details-link-padding);
+  align-items: center;
+  gap: 0.625rem;
+  z-index: 1;
+  margin-top: var(--loyalty-swimlane-details-link-margin-top);
+  text-decoration: none;
+  border-radius: var(--loyalty-swimlane-details-link-border-radius);
+  border: 0.0625rem solid var(--loyalty-swimlane-text-color);
+  line-height: 140%;
+}
+
+.loyalty-swimlane__details-link:hover {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+/* ============================================
+   PROGRESS CARD SECTION
+   ============================================ */
+
+.loyalty-swimlane__progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: var(--loyalty-swimlane-progress-card-padding);
+  background-color: var(--loyalty-swimlane-progress-card-background);
+  border-radius: var(--loyalty-swimlane-progress-card-border-radius);
+  overflow: hidden;
+  position: relative;
+  width: calc(100% + 0.25rem);
+}
+
+.loyalty-swimlane__progress-card-bg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -1rem;
+  width: 14rem;
+}
+
+.loyalty-swimlane__progress-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.loyalty-swimlane__level-icon {
+  position: relative;
+  width: var(--loyalty-swimlane-level-icon-width);
+  height: var(--loyalty-swimlane-level-icon-height);
+  object-fit: contain;
+  z-index: 1;
+}
+
+.loyalty-swimlane__progress-card-title-container {
+  flex: 1;
+}
+
+.loyalty-swimlane__progress-card-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-base-100);
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.loyalty-swimlane__progress-card-level-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--loyalty-swimlane-progress-card-level-name-color);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-base-0) 60%, transparent);
+  -webkit-text-stroke-width: 0.03125rem;
+  -webkit-text-stroke-color: var(--color-base-5);
+  line-height: 120%;
+  margin: 0;
+}
+
+/* ============================================
+   PROGRESS BAR SECTION
+   ============================================ */
+
+.loyalty-swimlane__progress-bar-wrapper {
+  position: relative;
+  overflow: visible;
+  width: 100%;
+}
+
+.loyalty-swimlane__progress-bar {
+  width: calc(100% - 0.625rem);
+  height: var(--loyalty-swimlane-progress-bar-height);
+  background-color: var(--loyalty-swimlane-progress-bar-background);
+  border-radius: var(--loyalty-swimlane-progress-bar-border-radius);
+  border: var(--loyalty-swimlane-progress-bar-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.loyalty-swimlane__progress-bar-fill {
+  /* Progress value set dynamically: use CSS custom property --loyalty-progress-value */
+  width: calc(var(--loyalty-progress-value, 84) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--loyalty-swimlane-progress-bar-fill-color);
+  transition: width 0.3s ease;
+}
+
+.loyalty-swimlane__progress-bar-text {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-base-100);
+  text-align: center;
+  text-shadow: 0 0.0625rem 0.125rem color-mix(in oklch, var(--color-base-0) 80%, transparent);
+  -webkit-text-stroke-width: 0.03125rem;
+  -webkit-text-stroke-color: var(--color-base-5);
+  font-family: Lato, sans-serif;
+  font-size: var(--loyalty-swimlane-progress-bar-text-size);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 140%;
+}
+
+.loyalty-swimlane__next-level-icon-container {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 1rem;
+  transform: translate(50%, -50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loyalty-swimlane__next-level-icon {
+  width: var(--loyalty-swimlane-next-level-icon-width);
+  height: var(--loyalty-swimlane-next-level-icon-height);
+  object-fit: contain;
+}
