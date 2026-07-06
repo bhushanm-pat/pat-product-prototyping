@@ -1,0 +1,163 @@
+/**
+ * CREATOR BAR STYLES
+ * Based on production: frontend/patrianna-ui-features/packages/creators-core/src/containers/CreatorStreamState
+ *
+ * Scoped to [data-app] for isolation
+ */
+
+/* ============================================
+   MAIN WRAPPER
+   Based on: CreatorStreamState.module.scss .wrapper
+   ============================================ */
+
+[data-app] .creator-bar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px; /* $spacing0d75Rem = 0.75rem = 12px */
+  padding: 0 12px;
+}
+
+/* ============================================
+   HEADER CREATOR MODE
+   When creator mode is on, show only the creator bar
+   ============================================ */
+
+[data-app] .header--creator {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+[data-app] .header--creator .header__wrapper {
+  display: none;
+}
+
+/* ============================================
+   LIVE INDICATOR
+   Based on: LiveIndicator.module.scss
+   ============================================ */
+
+[data-app] .creator-bar__live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* $spacing0d5Rem = 0.5rem = 8px */
+}
+
+[data-app] .creator-bar__live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+}
+
+[data-app] .creator-bar__live-text {
+  font-size: 14px; /* $fontMD */
+  font-weight: 600; /* $fontWeightPrimarySemiBold */
+  line-height: 20px; /* $lineMD */
+  color: var(--color-text-secondary, var(--color-base-70));
+}
+
+[data-app] .creator-bar__live-text--live {
+  text-transform: uppercase;
+}
+
+/* Live state - green dot with pulse animation */
+[data-app] .creator-bar__live-indicator--live .creator-bar__live-dot {
+  background: var(--color-success); /* $success - green */
+  animation: creator-bar-pulse 2s infinite;
+}
+
+/* Offline state - red dot */
+[data-app] .creator-bar__live-indicator--offline .creator-bar__live-dot {
+  background: var(--color-error); /* $error - red */
+}
+
+@keyframes creator-bar-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 oklch(from var(--color-success) l c h / 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px oklch(from var(--color-success) l c h / 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 oklch(from var(--color-success) l c h / 0);
+  }
+}
+
+/* ============================================
+   COPY BUTTON
+   Based on: CopyButton.module.scss
+   ============================================ */
+
+[data-app] .creator-bar__copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+[data-app] .creator-bar__copy-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app] .creator-bar__copy-btn img {
+  display: block;
+}
+
+/* ============================================
+   WHITELIST INDICATOR
+   Based on: WhiteListIndicator.module.scss
+   Now a button that opens the Play Together Assistant
+   ============================================ */
+
+[data-app] .creator-bar__whitelist {
+  display: flex;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+[data-app] .creator-bar__whitelist:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+[data-app] .creator-bar__whitelist:active {
+  transform: scale(0.98);
+}
+
+[data-app] .creator-bar__whitelist svg {
+  display: block;
+}
+
+/* ============================================
+   PLAYERS COUNT
+   Based on: PlayersCount.module.scss
+   ============================================ */
+
+[data-app] .creator-bar__players {
+  display: flex;
+  align-items: center;
+}
+
+[data-app] .creator-bar__players img {
+  display: block;
+}
+
+[data-app] .creator-bar__players-count {
+  color: var(--color-base-100); /* $base100 */
+  font-size: 14px; /* $fontMD */
+  font-weight: 600; /* $font-weight-600 */
+  line-height: 20px; /* $lineMD */
+  margin-left: 4px;
+}

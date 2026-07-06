@@ -1,0 +1,106 @@
+/**
+ * ShopPage Styles (Web Redesign)
+ *
+ * Layout for the redesigned shop page matching PlayFame web.
+ * Two sections: special offers carousel, then 2-col grid of packages.
+ *
+ * @see frontend/b2-playfame-ui/app/[locale]/(pages)/gold-coins/
+ */
+
+[data-app] .shop-page {
+  position: relative;
+  z-index: 0;
+  padding-block: 8px 32px;
+  padding-inline: 0;
+}
+
+/* ============================================
+   SECTION HEADER
+   Title + Free Add-Ons button
+   ============================================ */
+
+[data-app] .shop-page__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-block-start: 8px;
+  margin-block-end: 16px;
+  margin-inline: var(--shop-tile-margin-h);
+  padding-inline: 8px;
+}
+
+[data-app] .shop-page__title {
+  font-size: var(--shop-section-title-size);
+  font-weight: var(--shop-section-title-weight);
+  color: var(--color-cyan-bright);
+  line-height: 1.44;
+  margin: 0;
+}
+
+/* Free Add-Ons info button */
+[data-app] .shop-page__info-btn {
+  position: absolute;
+  inset-inline-end: 6px;
+  display: flex;
+  align-items: center;
+  gap: var(--shop-free-addon-text-gap);
+  padding-block: var(--shop-free-addon-padding-v);
+  padding-inline-start: var(--shop-free-addon-padding-left);
+  padding-inline-end: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: var(--shop-free-addon-font-size);
+  font-weight: var(--shop-free-addon-font-weight);
+  line-height: var(--shop-free-addon-line-height);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .shop-page__info-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app] .shop-page__info-btn svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   OFFERS GRID
+   Flex-wrap, 2 columns on mobile (our focus)
+   Production: 4 cols → 3 cols → 2 cols
+   ============================================ */
+
+[data-app] .shop-page__grid {
+  --grid-gap: 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--grid-gap);
+  padding-inline: 16px;
+  margin-block-end: 24px;
+}
+
+/* Each tile takes ~50% minus gap */
+[data-app] .shop-page__grid > * {
+  flex: 0 0 calc(50% - var(--grid-gap) / 2);
+  min-inline-size: 0;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+[data-app] .shop-page__footer {
+  margin-block-start: 24px;
+  padding-inline: 16px;
+  text-align: center;
+}
+
+[data-app] .shop-page__disclaimer {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}

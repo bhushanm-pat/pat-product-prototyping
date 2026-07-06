@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <defs>
+    <linearGradient id="mb-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="50%" stop-color="#FFA500"/>
+      <stop offset="100%" stop-color="#FF8C00"/>
+    </linearGradient>
+    <linearGradient id="mb-text" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B3"/>
+      <stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <filter id="mb-glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background pill -->
+  <rect x="2" y="2" width="196" height="56" rx="28" fill="#1a0f2e" stroke="url(#mb-grad)" stroke-width="2"/>
+  <!-- Star accent left -->
+  <polygon points="24,30 28,22 32,30 28,38" fill="#FFD700" opacity="0.8"/>
+  <!-- Brand text -->
+  <text x="100" y="25" text-anchor="middle" font-family="'Poppins','Helvetica',sans-serif" font-size="13" font-weight="800" fill="url(#mb-text)" filter="url(#mb-glow)" letter-spacing="1.5">MEGA</text>
+  <text x="100" y="45" text-anchor="middle" font-family="'Poppins','Helvetica',sans-serif" font-size="16" font-weight="900" fill="url(#mb-grad)" filter="url(#mb-glow)" letter-spacing="2">BONANZA</text>
+  <!-- Star accent right -->
+  <polygon points="168,30 172,22 176,30 172,38" fill="#FFD700" opacity="0.8"/>
+</svg>

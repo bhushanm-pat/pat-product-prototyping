@@ -1,0 +1,250 @@
+/**
+ * PurchaseSuccess Styles — Premium celebration overlay
+ *
+ * Readable receipt-style close to the purchase flow.
+ */
+
+[data-app] .sn-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: min(336px, calc(100% - 32px));
+  padding: 28px 22px;
+  position: relative;
+  min-block-size: 360px;
+  border: 1px solid var(--shop-new-card-border-color);
+  border-radius: var(--radius-2xl);
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--shop-new-gold) 10%, transparent), transparent 34%),
+    var(--color-surface-card);
+  box-shadow:
+    0 18px 48px color-mix(in oklch, var(--color-base-0) 65%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 10%, transparent);
+}
+
+[data-app] .sn-success__check {
+  margin-block-end: 10px;
+}
+
+[data-app] .sn-success__particle {
+  position: absolute;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  background: var(--shop-new-coin-particle-bg);
+  top: 35%;
+  left: 50%;
+}
+
+[data-app] .sn-success__amount {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--color-accent-primary); /* brand gold: MB yellow, Jackpota gold */
+  margin-block-start: 8px;
+  text-align: center;
+}
+
+/* Count-up layout stability: the hidden sizer holds the final text's box;
+   the live number animates in an absolute overlay, so nothing below shifts. */
+[data-app] .sn-success__amount,
+[data-app] .sn-success__ld-bonus {
+  position: relative;
+}
+
+[data-app] .sn-success__count-sizer {
+  visibility: hidden;
+}
+
+[data-app] .sn-success__count-live {
+  position: absolute;
+  inset: 0;
+}
+
+[data-app] .sn-success__title {
+  margin: 0;
+  color: var(--color-base-100);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+[data-app] .sn-success__sc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--shop-new-sc-text-color);
+  margin-block-start: 4px;
+  text-align: center;
+}
+
+[data-app] .sn-success__receipt {
+  display: grid;
+  gap: 8px;
+  inline-size: 100%;
+  margin: 18px 0 0;
+  padding: 12px;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklch, var(--color-base-0) 18%, transparent);
+  font-family: var(--font-body);
+}
+
+[data-app] .sn-success__receipt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-app] .sn-success__receipt dt {
+  color: var(--color-base-40);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+[data-app] .sn-success__receipt dd {
+  margin: 0;
+  color: var(--color-base-100);
+  font-size: 12px;
+  font-weight: 900;
+  text-align: end;
+}
+
+/* ─── Lucky Drop strike ─── */
+
+/* Slot reserves its space from first paint so nothing below ever shifts. */
+[data-app] .sn-success__ld-slot {
+  display: grid;
+  place-items: center;
+  block-size: 40px;
+  inline-size: 100%;
+  margin-block-start: 6px;
+}
+
+[data-app] .sn-success__ld-slot--hero {
+  block-size: 56px;
+}
+
+[data-app] .sn-success__ld-badge {
+  padding: 5px 16px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--shop-new-gold) 78%, var(--color-base-100)),
+    var(--shop-new-gold) 45%,
+    color-mix(in oklch, var(--shop-new-gold) 72%, transparent)
+  );
+  color: var(--color-surface-card);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 18px color-mix(in oklch, var(--shop-new-gold) 45%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 35%, transparent);
+}
+
+[data-app] .sn-success__ld-badge--hero {
+  position: relative;
+  padding: 8px 22px;
+  font-size: 24px;
+}
+
+/* 5x ring pulse: two passes, then settles */
+[data-app] .sn-success__ld-badge--hero:not(.sn-success__ld-badge--static)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--shop-new-gold);
+  border-radius: var(--radius-xl);
+  animation: sn-ld-ring 0.9s ease-out 2;
+  pointer-events: none;
+}
+
+@keyframes sn-ld-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+[data-app] .sn-success__ld-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2xl);
+  background: radial-gradient(
+    circle at 50% 36%,
+    color-mix(in oklch, var(--shop-new-gold) 55%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+[data-app] .sn-success__ld-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2xl);
+  background: radial-gradient(
+    circle at 50% 30%,
+    color-mix(in oklch, var(--shop-new-gold) 22%, transparent),
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+[data-app] .sn-success__ld-bonus {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: color-mix(in oklch, var(--shop-new-gold) 88%, var(--color-base-100));
+  margin-block-start: 2px;
+  text-align: center;
+  transition: transform 0.3s ease-out;
+}
+
+[data-app] .sn-success__ld-bonus--struck {
+  transform: scale(1.06);
+}
+
+[data-app] .sn-success__receipt-ld {
+  color: color-mix(in oklch, var(--shop-new-gold) 88%, var(--color-base-100));
+}
+
+[data-app] .sn-success__ld-explainer {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  /* base-60 keeps the disclosure above the 4.5:1 small-text floor on the dark card */
+  color: var(--color-base-60);
+  text-align: center;
+}
+
+[data-app] .sn-success__live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-app] .sn-success__continue {
+  margin-block-start: 24px;
+  padding: 12px 36px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--shop-new-buy-bg);
+  color: var(--shop-new-buy-color);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0;
+}

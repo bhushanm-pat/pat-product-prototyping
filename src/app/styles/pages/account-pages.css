@@ -1,0 +1,239 @@
+/**
+ * Logged-in account route styles.
+ * Mobile-first for mock phone viewport; no production viewport media queries.
+ */
+
+[data-app] .account-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 16px calc(var(--bottom-nav-height) + 18px);
+  padding-inline: 12px;
+  color: var(--color-text-primary);
+}
+
+[data-app] .account-page__panel {
+  padding: 16px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+[data-app] .account-page__panel--hero {
+  background:
+    linear-gradient(var(--color-surface-card), var(--color-surface-card)) padding-box,
+    linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary)) border-box;
+  border: 1px solid transparent;
+}
+
+[data-app] .account-page__eyebrow {
+  margin: 0 0 6px;
+  color: var(--color-text-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+[data-app] .account-page__title,
+[data-app] .account-page__compact-title,
+[data-app] .account-page__section-heading h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+[data-app] .account-page__title {
+  margin-block-end: 8px;
+  font-size: 22px;
+}
+
+[data-app] .account-page__compact-title,
+[data-app] .account-page__section-heading h2 {
+  font-size: 16px;
+}
+
+[data-app] .account-page__copy {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+[data-app] .account-page__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px;
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+[data-app] .account-page__tab {
+  min-block-size: 40px;
+  padding: 0 10px;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-transform: none;
+}
+
+[data-app] .account-page__tab[aria-selected='true'] {
+  color: var(--shop-new-buy-color, var(--color-base-0));
+  background: var(--shop-new-buy-bg, var(--color-cyan-400));
+}
+
+[data-app] .account-page__filter-row,
+[data-app] .account-page__section-heading,
+[data-app] .account-page__definition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-app] .account-page__filter-row {
+  padding-block-end: 12px;
+  margin-block-end: 12px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+[data-app] .account-page__filter-row strong,
+[data-app] .account-page__section-heading span,
+[data-app] .account-page__status {
+  color: var(--color-text-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+[data-app] .account-page__list,
+[data-app] .account-page__definition-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+[data-app] .account-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-app] .account-page__record {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+[data-app] .account-page__record-main,
+[data-app] .account-page__record-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+[data-app] .account-page__record-side {
+  align-items: flex-end;
+  flex: 0 0 96px;
+  text-align: end;
+}
+
+[data-app] .account-page__record-title,
+[data-app] .account-page__record-amount {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+[data-app] .account-page__record-meta,
+[data-app] .account-page__record-date,
+[data-app] .account-page__definition-row dt {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+[data-app] .account-page__record-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .account-page__definition-list {
+  margin-block-start: 12px;
+}
+
+[data-app] .account-page__definition-row {
+  padding-block: 12px;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+[data-app] .account-page__definition-row dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: end;
+}
+
+[data-app] .account-page__tool-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-app] .account-page__tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-app] .account-page__support-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 40px;
+  padding-inline: 16px;
+  margin-block-start: 14px;
+  color: var(--shop-new-buy-color, var(--color-base-0));
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  background: var(--shop-new-buy-bg, var(--color-cyan-400));
+  border-radius: var(--radius-button);
+}
+
+[data-app] .account-page__support-link:focus-visible,
+[data-app] .account-page__tab:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* MegaBonanza: the page shell header already titles the page — hide the
+   panel's duplicated heading (same duplicate-title cleanup as profile). */
+[data-app][data-brand='megabonanza'] .transactions-page .account-page__title,
+[data-app][data-brand='megabonanza'] .player-safety-page .account-page__title {
+  display: none;
+}

@@ -1,0 +1,17 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md) var(--space-lg);
+  min-width: 0;
+}
+
+/* Field-wrapped controls (Input / Select / Textarea) grow to fill the row
+ * and wrap onto new lines when narrower than the basis. Pills like
+ * TriStateFilter / TagsLogicField — which contain only buttons or whose
+ * inputs sit deeper — fall through to the default flex behaviour and
+ * stay at their natural content width. */
+.row > :where(:has(input), :has(select), :has(textarea)) {
+  flex: 1 1 220px;
+  min-width: 0;
+}

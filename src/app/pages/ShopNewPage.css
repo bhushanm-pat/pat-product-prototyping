@@ -1,0 +1,99 @@
+/**
+ * ShopNewPage - focused mobile shop surface.
+ */
+
+/* The brand shells pad .main-container per production chrome (MB 24px,
+   JP 12px). The shop breaks out and owns one tight gutter itself —
+   stacked shell + storefront padding wasted 22-34px per side. */
+[data-app][data-brand='megabonanza']
+  .Layout_isFullWidthContainer
+  .main-container.limited:not([class*='footerContainer']):has(.shop-new-page),
+[data-app][data-brand='jackpota']
+  .Layout_isFullWidthContainer
+  .main-container.limited:not([class*='footerContainer']):has(.shop-new-page) {
+  padding: 0;
+}
+
+[data-app] .shop-new-page {
+  /* Anchor cqi units and @container queries in the storefront CSS to the
+     mock phone width — in device/fixed-width harness modes no ancestor
+     establishes a container, so cqi would fall back to the desktop
+     browser viewport and pin every clamp() at its max. */
+  container-type: inline-size;
+  container-name: shop-page;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 100%;
+  padding-block-end: 36px;
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--shop-new-gold) 5%, transparent), transparent 220px),
+    var(--color-surface-base);
+}
+
+[data-app] .shop-new-page--has-selected {
+  padding-block-end: 164px;
+}
+
+/* Keep the bundle/grid CTAs scrollable above the fixed top-up bar */
+[data-app] .shop-new-page--has-upsell {
+  padding-block-end: 140px;
+}
+
+[data-app] .shop-new-page__footer {
+  margin-block-start: 28px;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+[data-app] .shop-new-page > .sn-bundles {
+  margin-inline: 8px;
+}
+
+[data-app] .shop-new-page__disclaimer {
+  margin: 0 0 14px;
+  color: var(--color-base-50);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+[data-app] .shop-new-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+}
+
+[data-app] .shop-new-page__link {
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--color-base-60);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-decoration: underline;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-socard__cta:focus-visible,
+[data-app] .sn-card__buy:focus-visible,
+[data-app] .sn-daily__btn:focus-visible,
+[data-app] .sn-upsell__cta:focus-visible,
+[data-app] .sn-upsell__dismiss:focus-visible,
+[data-app] .shop-new-page__link:focus-visible,
+[data-app] .sn-success__continue:focus-visible {
+  outline: 2px solid var(--color-gc);
+  outline-offset: 2px;
+}
+
+[data-app] .shop-new-page__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--shop-new-overlay-bg);
+}

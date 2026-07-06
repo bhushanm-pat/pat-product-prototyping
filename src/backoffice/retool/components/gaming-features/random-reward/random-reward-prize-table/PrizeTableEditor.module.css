@@ -1,0 +1,59 @@
+/* ── Detail pane (right side of the editor grid) ────────────────────── */
+
+/* Padding + gap + overflow are owned by `ListDetail`'s flush variant. This
+ * class only carries the layout primitives the inner content needs. */
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paneHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paneLead {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.panePath {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.panePath strong {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.paneGrid {
+  /* Flex-wrap so the Name + Probability fields stack vertically when the
+   * pane is narrow, side-by-side when wide. Better than a hard 1fr+200px
+   * grid which crushes the Name field below 50px on narrow panes. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.paneGrid > :first-child {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.paneGrid > :nth-child(2) {
+  flex: 0 1 200px;
+  min-width: 180px;
+}
+
+.probabilityRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}

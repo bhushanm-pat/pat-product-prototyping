@@ -1,0 +1,139 @@
+/**
+ * DESIGN TOKENS - Single source of truth for Demo UI
+ * Scoped to [data-demo-ui] for complete isolation from PlayFame
+ */
+
+[data-demo-ui] {
+  /* NEUTRAL SCALE (Slate) */
+  --token-slate-0: oklch(99% 0.003 245);
+  --token-slate-50: oklch(97% 0.004 245);
+  --token-slate-100: oklch(92% 0.006 245);
+  --token-slate-200: oklch(87% 0.008 245);
+  --token-slate-300: oklch(80% 0.012 245);
+  --token-slate-400: oklch(70% 0.02 245);
+  --token-slate-500: oklch(55% 0.03 245);
+  --token-slate-600: oklch(45% 0.03 245);
+  --token-slate-700: oklch(35% 0.03 245);
+  --token-slate-800: oklch(25% 0.025 245);
+  --token-slate-900: oklch(15% 0.02 245);
+  --token-slate-950: oklch(10% 0.02 245);
+  --token-slate-1000: oklch(5% 0.015 245);
+
+  /* STATUS COLORS - DANGER (Red) */
+  --token-red-300: oklch(72% 0.19 25);
+  --token-red-400: oklch(65% 0.22 25);
+  --token-red-500: oklch(60% 0.22 25);
+  --token-red-600: oklch(55% 0.22 25);
+  --token-red-700: oklch(45% 0.18 25);
+  --token-red-900: oklch(25% 0.08 25);
+
+  /* STATUS COLORS - SUCCESS (Green) */
+  --token-green-300: oklch(78% 0.16 145);
+  --token-green-400: oklch(72% 0.18 145);
+  --token-green-500: oklch(65% 0.18 145);
+  --token-green-600: oklch(55% 0.16 145);
+  --token-green-900: oklch(25% 0.06 145);
+
+  /* STATUS COLORS - WARNING (Amber) */
+  --token-amber-300: oklch(85% 0.14 85);
+  --token-amber-400: oklch(80% 0.16 85);
+  --token-amber-500: oklch(75% 0.16 85);
+  --token-amber-600: oklch(65% 0.14 85);
+  --token-amber-900: oklch(30% 0.06 85);
+
+  /* ACCENT TOKEN COMPONENTS - Default cyan */
+  --token-accent-h: 200;
+  --token-accent-c: 0.14;
+  --token-accent-l: 70%;
+
+  /* PRIZE COLORS */
+  --token-prize-gc: oklch(85% 0.15 85); /* Gold coin yellow */
+  --token-prize-sc: oklch(80% 0.18 145); /* Sweeps coin green */
+  --token-prize-free-spins: oklch(70% 0.18 290);
+  --token-prize-xp: oklch(70% 0.14 260);
+  --token-prize-offer: oklch(65% 0.2 25);
+  --token-prize-collectible: oklch(70% 0.16 200);
+  --token-prize-avatar: oklch(67% 0.13 315);
+  --token-prize-no-win: oklch(55% 0.03 250);
+
+  /* ACCENT GLOW OVERRIDES — per-accent glow colors */
+  --token-glow-cyan: oklch(70% 0.14 200);
+  --token-glow-green: oklch(75% 0.18 145);
+  --token-glow-magenta: oklch(70% 0.22 330);
+  --token-glow-orange: oklch(75% 0.18 40);
+  --token-glow-blue: oklch(70% 0.14 260);
+  --token-glow-violet: oklch(70% 0.18 290);
+  --token-glow-red: oklch(65% 0.2 25);
+}
+
+/* ACCENT COLOR DEFINITIONS */
+[data-demo-ui][data-accent='cyan'] {
+  --token-accent-h: 200;
+  --token-accent-c: 0.14;
+  --token-accent-l: 70%;
+}
+
+[data-demo-ui][data-accent='green'] {
+  --token-accent-h: 145;
+  --token-accent-c: 0.18;
+  --token-accent-l: 75%;
+}
+
+[data-demo-ui][data-accent='magenta'] {
+  --token-accent-h: 330;
+  --token-accent-c: 0.22;
+  --token-accent-l: 70%;
+}
+
+[data-demo-ui][data-accent='orange'] {
+  --token-accent-h: 40;
+  --token-accent-c: 0.18;
+  --token-accent-l: 75%;
+}
+
+[data-demo-ui][data-accent='blue'] {
+  --token-accent-h: 260;
+  --token-accent-c: 0.14;
+  --token-accent-l: 70%;
+}
+
+[data-demo-ui][data-accent='violet'] {
+  --token-accent-h: 290;
+  --token-accent-c: 0.18;
+  --token-accent-l: 70%;
+}
+
+[data-demo-ui][data-accent='red'] {
+  --token-accent-h: 25;
+  --token-accent-c: 0.2;
+  --token-accent-l: 65%;
+}
+
+/* LIGHT MODE ACCENT ADJUSTMENTS */
+[data-demo-ui][data-mode='light'][data-accent='cyan'] {
+  --token-accent-l: 45%;
+}
+
+[data-demo-ui][data-mode='light'][data-accent='green'] {
+  --token-accent-l: 50%;
+}
+
+[data-demo-ui][data-mode='light'][data-accent='magenta'] {
+  --token-accent-l: 50%;
+}
+
+[data-demo-ui][data-mode='light'][data-accent='orange'] {
+  --token-accent-l: 55%;
+}
+
+[data-demo-ui][data-mode='light'][data-accent='blue'] {
+  --token-accent-l: 45%;
+}
+
+[data-demo-ui][data-mode='light'][data-accent='violet'] {
+  --token-accent-l: 50%;
+}
+
+[data-demo-ui][data-mode='light'][data-accent='red'] {
+  --token-accent-l: 50%;
+}

@@ -1,0 +1,71 @@
+/**
+ * PlayFame Mock Styles
+ * All styles scoped to [data-app] for complete isolation from Demo UI
+ */
+
+@import './tokens/tokens-base.css';
+@import './tokens/tokens-playfame.css';
+@import './tokens/tokens-megabonanza.css';
+@import './tokens/tokens-jackpota.css';
+@import './tokens/tokens-spindoo.css';
+@import './tokens/tokens-ace.css';
+@import './header.css';
+@import './creator/creator-bar.css';
+@import './lobby.css';
+@import './lobby/category-nav.css';
+@import './lobby/megabonanza-lobby.css';
+@import './lobby/jackpota-lobby.css';
+@import './lobby/b2-brand-lobby.css';
+@import './lobby/loyalty-swimlane.css';
+@import './lobby/creators-swimlane.css';
+@import './feature-swimlane.css';
+@import './prototypes/favorite-hotlist.css';
+@import './prototypes/last-game-reentry.css';
+@import './prototypes/session-momentum.css';
+@import './prototypes/search-rescue.css';
+@import './prototypes/style-series.css';
+@import './prototypes/welcome-back.css';
+@import './prototypes/series-frames.css';
+@import './prototypes/streak-shield.css';
+@import './prototypes/return-ticket.css';
+@import './prototypes/play-pace.css';
+@import './prototypes/coin-drop.css';
+@import './prototypes/frontier-trail.css';
+@import './prototypes/profile-gamification.css';
+@import './loyalty-widget.css';
+@import './loyalty-sidebar-widget.css';
+@import './loyalty-level-up.css';
+@import './lottery.css';
+@import './bottom-navigation.css';
+@import './mb-bottom-bar.css';
+@import './mb-sidebar-drawer.css';
+@import './components.css';
+@import './components/avatar.css';
+@import './components/avatar-picker-modal.css';
+@import './components/achievement.css';
+@import './components/phone-frame.css';
+
+/* Dialog styles */
+@import './dialogs/dialog-base.css';
+@import './dialogs/chain-offer-dialog.css';
+@import './dialogs/loyalty-dialog.css';
+@import './dialogs/sidebar-drawer.css';
+@import './dialogs/following-swimlane.css';
+@import './dialogs/inbox-dialog.css';
+@import './dialogs/random-reward-dialog.css';
+@import './dialogs/play-together-assistant.css';
+@import './dialogs/deal-history-dialog.css';
+@import './dialogs/megabonanza-questline.css';
+@import './dialogs/megabonanza-popup-cta.css';
+@import './dialogs/ace-timer.css';
+
+/* Page styles */
+@import './pages/games-category-page.css';
+@import './pages/search-page.css';
+@import './pages/promotions-page.css';
+@import './pages/refer-friend-page.css';
+@import './pages/account-pages.css';
+@import './pages/profile-page.css';
+@import './pages/new-profile-page.css';
+@import './creator/creator-livestream.css'; /* Redeem dialog styles */
+@import './redeem-dialog.css';

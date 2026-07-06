@@ -1,0 +1,168 @@
+/**
+ * RANDOM REWARD DIALOG STYLES
+ * Styles specific to the Random Reward Dialog component
+ *
+ * Theme support:
+ * - default: Purple/cyan PlayFame brand colors
+ * - loyalty_wheel: Blue tones for loyalty rewards
+ * - playfame_birthday: Orange/gold celebration colors
+ */
+
+/* ============================================
+   RANDOM REWARD DIALOG COMPONENTS
+   ============================================ */
+
+[data-app] .random-reward-dialog {
+  margin: auto;
+  max-inline-size: var(--container-md);
+  padding: var(--spacing-lg);
+  inline-size: 100%;
+  border: none;
+  background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100vh - 40px);
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Theme: Default */
+[data-app] .random-reward-dialog--default {
+  --rr-backdrop: var(--color-random-reward-backdrop);
+  --rr-accent: var(--color-cyan-bright);
+  --rr-secondary: var(--color-base-10);
+}
+
+/* Theme: Loyalty Wheel (Blue) */
+[data-app] .random-reward-dialog--loyalty_wheel {
+  --rr-backdrop: var(--color-rr-loyalty-backdrop);
+  --rr-accent: var(--color-rr-loyalty-accent);
+  --rr-secondary: var(--color-rr-loyalty-secondary);
+}
+
+/* Theme: PlayFame Birthday (Orange/Gold) */
+[data-app] .random-reward-dialog--playfame_birthday {
+  --rr-backdrop: var(--color-rr-birthday-backdrop);
+  --rr-accent: var(--color-rr-birthday-accent);
+  --rr-secondary: var(--color-rr-birthday-secondary);
+}
+
+/* Prize Container */
+[data-app] .random-reward-prizes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2xl);
+  padding-block: var(--spacing-lg);
+  padding-inline: var(--spacing-md);
+  background: var(--color-base-5) / 50%;
+  border-radius: var(--radius-xl);
+}
+
+/* Individual Prize Item */
+[data-app] .random-reward-prize {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+/* Prize Icon */
+[data-app] .random-reward-prize__icon {
+  display: block;
+  inline-size: auto;
+  max-block-size: 48px;
+  aspect-ratio: 150 / 84;
+  object-fit: contain;
+}
+
+/* Prize Icon Fallback */
+[data-app] .random-reward-prize__icon-fallback {
+  font-size: 40px;
+  inline-size: 56px;
+  block-size: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prize Label */
+[data-app] .random-reward-prize__label {
+  color: var(--color-base-100);
+  text-align: center;
+  font-weight: var(--font-bold);
+  line-height: 1.2;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+}
+
+/* Prize Label Color Variants */
+[data-app] .random-reward-prize--gc .random-reward-prize__label {
+  color: var(--color-cyan-bright);
+  text-shadow: var(--shadow-text);
+}
+
+[data-app] .random-reward-prize--sc .random-reward-prize__label {
+  color: var(--color-green-400);
+}
+
+[data-app] .random-reward-prize--free_spins .random-reward-prize__label,
+[data-app] .random-reward-prize--xp .random-reward-prize__label {
+  color: var(--color-base-95);
+}
+
+[data-app] .random-reward-prize--purchase_offer .random-reward-prize__label {
+  color: var(--color-pink-400);
+}
+
+[data-app] .random-reward-prize--no_win .random-reward-prize__label {
+  color: var(--color-base-70);
+}
+
+/* Claim Button Container */
+[data-app] .random-reward-dialog__button-container {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--spacing-lg);
+}
+
+/* Terms Link */
+[data-app] .random-reward-dialog__terms-link {
+  color: var(--color-base-40);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  text-decoration: underline;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .random-reward-dialog__terms-link:hover {
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   CELEBRATION ANIMATIONS
+   ============================================ */
+
+@keyframes random-reward-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+[data-app] .random-reward-dialog--claimed .random-reward-prize__icon {
+  animation: random-reward-shimmer 2s linear infinite;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--color-base-100) 20%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}

@@ -1,0 +1,1 @@
+export { GamificationConfigEditor } from './GamificationConfigEditor'

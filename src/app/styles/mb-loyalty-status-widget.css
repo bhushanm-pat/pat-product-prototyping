@@ -1,0 +1,188 @@
+/**
+ * MB Loyalty status widget — the redesigned, identity-first loyalty card.
+ *
+ * Replaces the bare logo+bar widget. Uses the MB gradient-border card treatment
+ * (matching the Refer-a-Friend widget) and only existing MB tokens. The progress
+ * bar echoes the original widget's pill + current/next knobs and adds a "keep"
+ * marker at the retain threshold. Scoped to [data-app]. Used in the MB sidebar
+ * drawer and the MB profile "Me" tab.
+ */
+
+/* ===== Card shell ===== */
+[data-app] .mbl-card {
+  display: flex;
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--color-base-0), var(--color-base-0)) padding-box,
+    var(--gradient-drawer-card-border) border-box;
+  cursor: pointer;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-fast) var(--ease-default);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+/* Countdown chip */
+[data-app] .mbl-card__clock {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--color-accent-secondary-75);
+}
+
+[data-app] .mbl-card__clock-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+/* ===== Status card layout ===== */
+[data-app] .mbl-status {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+}
+
+[data-app] .mbl-status__badge {
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+}
+
+[data-app] .mbl-status__body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+[data-app] .mbl-status__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+[data-app] .mbl-status__name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--color-card-gold);
+}
+
+[data-app] .mbl-status__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+[data-app] .mbl-status__count {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-base-100);
+}
+
+[data-app] .mbl-status__goal {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: end;
+  color: var(--color-text-muted);
+}
+
+/* Bar modeled on the original widget: pill track flanked by overlapping
+   current/next knobs, plus a "keep" marker at the retain threshold. */
+[data-app] .mbl-status__progress {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-inline: 0.4375rem; /* room for the overlapping end knobs */
+}
+
+[data-app] .mbl-status__track {
+  position: relative;
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-loyalty-progress-track);
+}
+
+[data-app] .mbl-status__fill {
+  display: block;
+  width: var(--mb-loyalty-fill, 0%);
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-loyalty-level-next);
+  transition: width 0.3s var(--ease-default);
+}
+
+/* "Keep your tier" marker, standing slightly proud of the track */
+[data-app] .mbl-status__keep {
+  position: absolute;
+  top: -0.1875rem;
+  bottom: -0.1875rem;
+  inset-inline-start: var(--mb-loyalty-keep, 40%);
+  z-index: 2;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-base-100);
+  box-shadow: 0 0 0 1px var(--color-base-0);
+  transform: translateX(-50%);
+}
+
+[data-app] .mbl-status__knob {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+[data-app] .mbl-status__knob--current {
+  inset-inline-start: 0;
+  background: var(--color-loyalty-level-current);
+  border: 2px solid var(--color-base-100);
+}
+
+[data-app] .mbl-status__knob--next {
+  inset-inline-end: 0;
+  background: var(--color-loyalty-level-next);
+}
+
+/* Retain status — secured (positive) vs. how much is missing (urgent) */
+[data-app] .mbl-status__retain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+[data-app] .mbl-status__retain.is-safe {
+  color: var(--color-text-success);
+}
+
+[data-app] .mbl-status__retain.is-risk {
+  color: var(--color-loyalty-red);
+}
+
+[data-app] .mbl-status__retain-check {
+  font-weight: 900;
+  line-height: 1;
+}

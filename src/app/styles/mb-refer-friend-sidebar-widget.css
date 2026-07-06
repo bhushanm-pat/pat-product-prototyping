@@ -1,0 +1,83 @@
+/**
+ * MBReferFriendSidebarWidget Styles — MegaBonanza Refer a Friend sidebar
+ *
+ * Mirrors the native ReferAFriendWidget: a gradient-border card (shared
+ * GradientBorderBox treatment) with a bottom-anchored cowboys+coins image on
+ * the left and the reward copy on the right. Scoped to [data-app].
+ *
+ * @see native/mobile-megabonanza/src/components/ReferAFriendWidget/styles.ts
+ */
+
+[data-app] .mb-raf-widget {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  padding-inline: 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--color-base-0), var(--color-base-0)) padding-box,
+    var(--gradient-drawer-card-border) border-box;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-fast) var(--ease-default);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+/* Left: bottom-anchored cowboys + coins image (native: imageContainer flex:1) */
+[data-app] .mb-raf-widget__image-wrap {
+  position: relative;
+  flex: 0 0 38%;
+  align-self: stretch;
+  min-height: 4.75rem;
+}
+
+[data-app] .mb-raf-widget__image {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Right: reward copy (native: textContainer paddingVertical 20) */
+[data-app] .mb-raf-widget__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
+  padding-block: 0.875rem;
+}
+
+[data-app] .mb-raf-widget__title {
+  font-size: 1.1875rem; /* ~19px — emphasised first line */
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--color-base-100);
+}
+
+[data-app] .mb-raf-widget__subtitle {
+  font-size: 0.9375rem; /* ~15px */
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-base-100);
+}
+
+[data-app] .mb-raf-widget__reward {
+  font-size: 1.0625rem; /* ~17px */
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-card-gold);
+}

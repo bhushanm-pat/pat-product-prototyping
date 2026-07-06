@@ -1,0 +1,278 @@
+/**
+ * HEADER STYLES - PlayFame Mobile Header
+ * Scoped to [data-app] for isolation
+ *
+ * Production values:
+ * - Height: 48px (mobile)
+ * - Padding: 12px horizontal
+ * - Logo height: 40px
+ */
+
+/* ============================================
+   HEADER CONTAINER
+   ============================================ */
+
+[data-app] .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background-color: transparent;
+  box-sizing: border-box;
+}
+
+[data-app] .header--solid {
+  background-color: var(--color-surface-base);
+}
+
+/* ============================================
+   HEADER WRAPPER
+   ============================================ */
+
+[data-app] .header__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: 12px;
+}
+
+[data-app] .header__mobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+/* ============================================
+   LOGO COLUMN
+   ============================================ */
+
+[data-app] .header__logo-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-app] .header__logo-link {
+  display: flex;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+[data-app] .header__logo {
+  width: auto;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* ============================================
+   RIGHT COLUMN
+   ============================================ */
+
+[data-app] .header__right-col {
+  display: flex;
+  align-items: center;
+}
+
+[data-app] .header__search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+[data-app] .header__search-btn img {
+  width: 28px;
+  height: 28px;
+}
+
+/* ============================================
+   NOTIFICATION BUTTON
+   Based on native: components/Header/index.tsx
+   ============================================ */
+
+[data-app] .header__notification-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: 4px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .header__notification-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app] .header__notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background-color: var(--color-pink-400); /* #ff5981 - native buttonColor */
+  color: var(--color-base-100);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ============================================
+   WALLET WIDGET
+   ============================================ */
+
+[data-app] .wallet {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-inline-start: 6px;
+  gap: 8px;
+}
+
+[data-app] .wallet__balance-wrap {
+  margin-inline-start: 10px;
+}
+
+[data-app] .wallet__container {
+  display: flex;
+  position: relative;
+  width: auto;
+  padding: 0;
+  background-color: transparent;
+  align-items: center;
+}
+
+[data-app] .wallet__labels {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+[data-app] .wallet__label {
+  display: block;
+  font-size: 14px;
+  cursor: default;
+}
+
+/* ============================================
+   CURRENCY PILLS
+   ============================================ */
+
+[data-app] .currency {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 17px;
+  padding-inline-start: 16px;
+  padding-inline-end: 4px;
+  border-radius: 50px;
+  border: 0.5px solid;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 0.75rem;
+  white-space: nowrap;
+}
+
+[data-app] .currency img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -6px;
+  width: auto;
+  height: 16px;
+}
+
+[data-app] .currency__name {
+  font-size: 12px;
+}
+
+/* Gold Coins */
+[data-app] .currency--gc {
+  color: var(--color-cyan-bright);
+  border-color: var(--color-base-30);
+  background: linear-gradient(180deg, var(--color-base-10), var(--color-accent-primary-40));
+}
+
+/* Free SC */
+[data-app] .currency--sc {
+  color: var(--color-shop-label);
+  border-color: var(--color-green-400);
+  background: var(--gradient-shop-sc);
+}
+
+/* ============================================
+   TITLE HEADER VARIANT
+   Used for settings/profile pages with back button
+   Native: LayoutWithHeader
+   ============================================ */
+
+[data-app] .header__mobile--title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 48px;
+}
+
+[data-app] .header__back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .header__back-btn:hover {
+  opacity: 0.8;
+}
+
+[data-app] .header__title {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+[data-app] .header__spacer {
+  width: 40px;
+  height: 40px;
+}
+
+[data-app] .header__right-element {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 40px; /* Ensure minimum width matching spacer if element is small */
+  justify-content: flex-end;
+}

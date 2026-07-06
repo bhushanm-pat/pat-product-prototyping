@@ -1,0 +1,306 @@
+/**
+ * Promotions page styles.
+ * MegaBonanza mirrors production builder promo preview structure.
+ */
+
+[data-app][data-brand='megabonanza']
+  .Layout_isFullWidthContainer
+  .main-container.limited:not([class*='footerContainer']):has(.mb-promotions-page) {
+  padding: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-block: 16px calc(var(--bottom-nav-height) + 18px);
+  padding-inline: 12px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__title,
+[data-app][data-brand='megabonanza'] .mb-promotions-page__section-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 800;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__title {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__section-title {
+  margin-block-end: 10px;
+  font-size: 16px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__specials {
+  overflow: hidden;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 4px 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-rail::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-card {
+  display: flex;
+  flex: 0 0 224px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  scroll-snap-align: start;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-coin {
+  inline-size: 52px;
+  block-size: 52px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-free,
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-sc,
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-title,
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-gc,
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-addon-title {
+  margin: 0;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-free {
+  color: var(--color-accent-primary);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-sc {
+  color: var(--color-base-100);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-title {
+  color: var(--color-base-100);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-gc {
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-cta {
+  min-height: 32px;
+  margin-block-start: 2px;
+  padding-inline: 14px;
+  align-self: stretch;
+  color: var(--color-action-text);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: none;
+  background: var(--gradient-action);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-addon-title {
+  margin-block-start: 4px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-addon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-addon img {
+  inline-size: 12px;
+  block-size: 12px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-card--recommend {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-recommend-img {
+  inline-size: 143px;
+  block-size: 60px;
+  object-fit: contain;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-title--recommend {
+  text-align: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-copy {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 16px;
+  color: var(--color-action-text);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: none;
+  background: var(--gradient-action);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-copy img {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__top-offer-addon--recommend {
+  justify-content: center;
+  text-align: center;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__card-img,
+[data-app][data-brand='megabonanza'] .mb-promotions-page__detail-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.82 / 1;
+  object-fit: cover;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__card-badge {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 46px;
+  height: 19px;
+  inset-block-start: -2px;
+  inset-inline-start: 7px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__card-title {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding-block: 18px 10px;
+  padding-inline: 12px;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: start;
+  background: linear-gradient(to top, var(--color-surface-base), transparent);
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__detail {
+  overflow: hidden;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__eyebrow {
+  margin: 0;
+  color: var(--color-accent-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__detail-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__copy {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+[data-app][data-brand='megabonanza'] .mb-promotions-page__cta {
+  align-self: flex-start;
+  min-height: 36px;
+  padding-inline: 14px;
+  color: var(--color-action-text);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: none;
+  background: var(--gradient-action);
+  border: 0;
+  border-radius: var(--radius-md);
+}

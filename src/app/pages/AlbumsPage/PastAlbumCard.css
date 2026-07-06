@@ -1,0 +1,327 @@
+/* ═══════════════════════════════════════════════════
+   PastAlbumCard — collapsible accordion card for past
+   (completed/expired) albums, plus the Previous Seasons
+   section wrapper. State variants use --completed /
+   --expired modifier classes; dynamic progress widths and
+   album fonts stay as inline bridges in the component.
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Card shell ─── */
+
+[data-app] .past-album {
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-black-alpha-30);
+  overflow: hidden;
+}
+
+/* ─── Collapsed header ───
+   The header layout (display/gap/padding/color) stays inline on
+   <Pressable> because that component applies its own inline style
+   resets (padding: 0, color: inherit) that would override a class. */
+
+[data-app] .past-album__thumb {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+[data-app] .past-album__thumb--expired {
+  filter: brightness(0.7) saturate(0.5);
+}
+
+[data-app] .past-album__header-text {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+[data-app] .past-album__title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-text-on-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .past-album__status {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-white-alpha-10);
+  color: var(--color-white-alpha-45);
+  align-self: flex-start;
+}
+
+[data-app] .past-album__status--completed {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+[data-app] .past-album__stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+[data-app] .past-album__count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-white-alpha-70);
+}
+
+[data-app] .past-album__count--completed {
+  color: var(--color-success);
+}
+
+[data-app] .past-album__mini-track {
+  inline-size: 48px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--color-white-alpha-15);
+  overflow: hidden;
+}
+
+[data-app] .past-album__mini-fill {
+  block-size: 100%;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-album-accent, var(--color-cyan-400)),
+    var(--color-album-accent-strong, var(--color-cyan-500))
+  );
+}
+
+[data-app] .past-album__mini-fill--completed {
+  background: var(--color-success);
+}
+
+[data-app] .past-album__chevron {
+  inline-size: 18px;
+  block-size: 18px;
+  flex-shrink: 0;
+}
+
+/* ─── Expanded content ─── */
+
+[data-app] .past-album__expanded {
+  overflow: hidden;
+}
+
+[data-app] .past-album__expanded-inner {
+  padding: 0 14px 16px;
+}
+
+[data-app] .past-album__set-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 6px;
+  justify-items: center;
+}
+
+[data-app] .past-album__set-cell--dimmed {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+/* ─── Expanded banner ─── */
+
+[data-app] .past-album__banner {
+  position: relative;
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+  margin-block-end: 10px;
+}
+
+[data-app] .past-album__banner-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+[data-app] .past-album__banner-img--expired {
+  filter: brightness(0.6) saturate(0.5);
+}
+
+[data-app] .past-album__banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  gap: 4px;
+}
+
+[data-app] .past-album__banner-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--color-text-on-dark);
+  text-align: center;
+  -webkit-text-stroke: 1.5px var(--color-base-5);
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 6px color-mix(in oklch, var(--color-base-0) 60%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+[data-app] .past-album__banner-subtitle {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-text-on-dark);
+  text-align: center;
+  -webkit-text-stroke: 0.8px var(--color-base-5);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 4px color-mix(in oklch, var(--color-base-0) 60%, transparent);
+}
+
+[data-app] .past-album__banner-rewards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--color-white-alpha-40);
+  border-radius: 10px;
+  border: 1px solid var(--color-white-alpha-25);
+  padding: 8px 16px;
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--color-base-0) 8%, transparent);
+}
+
+[data-app] .past-album__banner-reward-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+[data-app] .past-album__banner-reward-img {
+  inline-size: 34px;
+  block-size: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px color-mix(in oklch, var(--color-base-0) 15%, transparent));
+}
+
+[data-app] .past-album__banner-reward-img--expired {
+  filter: grayscale(0.5) opacity(0.7) drop-shadow(0 1px 3px color-mix(in oklch, var(--color-base-0) 20%, transparent));
+}
+
+[data-app] .past-album__banner-reward-amount {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--color-base-5);
+  line-height: 1;
+}
+
+[data-app] .past-album__banner-reward-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-base-20);
+  line-height: 1;
+}
+
+/* ─── Expanded progress bar ─── */
+
+[data-app] .past-album__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+[data-app] .past-album__progress-label {
+  color: var(--color-white-alpha-45);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-app] .past-album__progress-label--completed {
+  color: var(--color-success);
+}
+
+[data-app] .past-album__progress-track {
+  flex: 1;
+  block-size: 18px;
+  border-radius: 9px;
+  background: var(--color-progress-track);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-app] .past-album__progress-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    var(--color-album-accent, var(--color-cyan-400)),
+    var(--color-album-accent-strong, var(--color-cyan-500))
+  );
+}
+
+[data-app] .past-album__progress-fill--completed {
+  background: linear-gradient(90deg, var(--color-green-600), var(--color-success));
+}
+
+[data-app] .past-album__progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-progress-text);
+  text-shadow: 0 1px 2px var(--color-progress-text-shadow);
+  letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════════════════════════
+   PREVIOUS SEASONS SECTION
+   ═══════════════════════════════════════════════════ */
+
+[data-app] .previous-seasons {
+  padding-block-end: var(--spacing-6, 24px);
+}
+
+[data-app] .previous-seasons__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+[data-app] .previous-seasons__rule {
+  flex: 1;
+  block-size: 1px;
+  background: var(--color-white-alpha-15);
+}
+
+[data-app] .previous-seasons__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white-alpha-45);
+  white-space: nowrap;
+}
+
+[data-app] .previous-seasons__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

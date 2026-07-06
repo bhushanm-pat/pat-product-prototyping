@@ -1,0 +1,1 @@
+export { PlayerIdentityCard } from './PlayerIdentityCard'

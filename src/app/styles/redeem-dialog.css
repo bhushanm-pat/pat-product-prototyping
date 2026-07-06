@@ -1,0 +1,648 @@
+/**
+ * Redeem Dialog Styles
+ *
+ * PRODUCTION REFERENCE:
+ * - frontend/payment-ui/libs/apps/redeem/src/feature/withdraw-dialog/src/lib/styles.module.scss
+ * - frontend/payment-ui/libs/apps/redeem/src/shared/feature/caption/src/lib/styles.module.scss
+ *
+ * MOBILE BEHAVIOR:
+ * On mobile (our mock is always mobile), this is a FULL-PAGE VIEW that:
+ * 1. Takes over the entire phone container (absolute inset: 0)
+ * 2. Has a fixed header with back button at the top
+ * 3. Content scrolls independently with padding for the fixed header
+ * 4. Slides in from the left (animation handled by motion/react)
+ *
+ * Uses PlayFame theme tokens from tokens.css
+ */
+
+/* ===== Full-Page Container ===== */
+/* Uses position: fixed to match sidebar-drawer and be in the same stacking context */
+/* Scoped with [data-app] to match sidebar-drawer.css pattern */
+[data-app] .redeem-dialog-fullpage {
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* Above sidebar drawer (z-index: 101) and overlay (z-index: 100) */
+  display: flex;
+  flex-direction: column;
+  background: var(--color-base-0); /* --withdraw-background-mb: --base0 */
+  color: var(--color-base-100); /* --withdraw-text-color */
+  pointer-events: auto;
+}
+
+/* ===== Mobile Header with Back Button ===== */
+/* Matches: frontend/payment-ui/libs/apps/redeem/src/shared/feature/caption/src/lib/styles.module.scss */
+[data-app] .redeem-dialog__mobile-header {
+  position: sticky;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
+  padding: 0 var(--spacing-md); /* --redeem-caption-header-pading-mb: 12px */
+  background: var(--color-base-0); /* --redeemHeaderBg or transparent */
+}
+
+[data-app] .redeem-dialog__back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: var(--spacing-md); /* margin: 0 12px 0 0 */
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--color-base-60); /* --base60 */
+  cursor: pointer;
+}
+
+[data-app] .redeem-dialog__back-button:hover {
+  color: var(--color-base-100);
+}
+
+[data-app] .redeem-dialog__back-button svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+[data-app] .redeem-dialog__mobile-title {
+  margin: 0;
+  color: var(--color-base-100); /* --redeem-caption-title-color */
+  font-weight: 600; /* --font-weight-500 */
+  font-size: 1rem; /* --redeem-caption-title-font-size-mobile */
+  line-height: 1.2rem; /* --redeem-caption-title-line-height */
+  text-align: start;
+}
+
+/* ===== Scrollable Content Area ===== */
+[data-app] .redeem-dialog-fullpage__content {
+  flex-grow: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== Legacy Modal Dialog Container (for desktop, not used in mock) ===== */
+.redeem-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-base-10); /* --withdraw-background: --base10 */
+  inline-size: 100%;
+  max-inline-size: 560px; /* --redeem-modal-max-width */
+  margin: auto;
+  border-radius: var(--radius-lg); /* --redeem-modal-border-radius */
+  border: none; /* --redeem-modal-border */
+  color: var(--color-base-100); /* --withdraw-text-color */
+  padding: 0; /* --redeem-modal-padding */
+}
+
+/* ===== Desktop Header (hidden in mobile full-page mode) ===== */
+.redeem-dialog__header {
+  position: relative;
+  display: none; /* Hidden in mobile full-page mode */
+  inline-size: 100%;
+  min-block-size: 56px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 0 var(--spacing-lg);
+}
+
+.redeem-dialog__header::after {
+  content: '';
+  display: block;
+  position: absolute;
+  border-block-end: 1px solid var(--color-base-20);
+  inset-block-end: 0;
+  inset-inline-start: 1rem;
+  inline-size: calc(100% - 2rem);
+}
+
+.redeem-dialog__title {
+  margin: 0;
+  color: var(--color-base-100);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2rem;
+  text-align: start;
+  padding: var(--spacing-xl) 0;
+}
+
+.redeem-dialog__close {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 0;
+  display: none; /* Hidden in mobile full-page mode */
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 56px;
+  background: transparent;
+  border: none;
+  color: var(--color-base-60);
+  cursor: pointer;
+}
+
+.redeem-dialog__close:hover {
+  color: var(--color-base-100);
+}
+
+.redeem-dialog__close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* ===== Logo ===== */
+.redeem-dialog__logo {
+  margin: var(--spacing-2xl) var(--spacing-lg) 0; /* --redeem-main-dialog-logo-margin */
+  text-align: center;
+}
+
+.redeem-dialog__logo img {
+  max-block-size: 40px;
+}
+
+/* ===== Body Content ===== */
+.redeem-dialog__body {
+  padding: var(--spacing-lg); /* --redeem-modal-inner-padding */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* ===== Balance Description Section ===== */
+/* PRODUCTION: --redeem-card-border: var(--redeem-main-dialog-divider-border) = none for PlayFame */
+.redeem-balance-description {
+  background: var(--color-base-5); /* --redeem-card-background */
+  border-radius: var(--radius-md); /* --redeem-border-card-radius */
+  border: none; /* PlayFame theme: --redeem-main-dialog-divider-border: none */
+  padding: var(--spacing-md); /* --sizing0d75Rem = 12px */
+}
+
+.redeem-balance-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem; /* --fontSM */
+  line-height: 1.4;
+  margin-block-end: var(--spacing-md); /* --sizing0d75Rem */
+}
+
+.redeem-balance-row:last-child {
+  margin-block-end: 0;
+}
+
+.redeem-balance-value {
+  font-weight: 500; /* --font-weight-500 */
+  color: var(--color-base-100);
+}
+
+.redeem-balance-value--redeemable {
+  color: var(--color-sc); /* --redeem-main-dialog-sc-color: --brandAccentSecondary */
+}
+
+/* ===== Crypto Info Banner ===== */
+/* PRODUCTION: Uses same card styling without border for PlayFame */
+.redeem-crypto-info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-base-5);
+  border-radius: var(--radius-md);
+  border: none; /* PlayFame theme: no border on cards */
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-base-70);
+}
+
+.redeem-crypto-info__icon {
+  flex-shrink: 0;
+  color: var(--color-cyan-500);
+}
+
+/* ===== Redemption Options Grid ===== */
+/* PRODUCTION: .paymentWayRow uses grid-auto-columns: calc(50% - $gap/2) */
+.redeem-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* minmax(0,1fr) prevents overflow */
+  gap: var(--spacing-md); /* $gap: 12px */
+  margin-block-start: var(--spacing-3xl); /* margin-top: 32px */
+  text-align: center;
+}
+
+/* ===== Individual Redemption Option Card ===== */
+/* PRODUCTION: .column - border: var(--redeem-payment-way-border, var(--redeem-card-border, 0)) */
+/* For PlayFame: --redeem-card-border: none, so no border */
+.redeem-option {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: var(--spacing-md); /* --redeem-payment-way-padding-mb: 16px for mobile */
+  background: var(--color-base-5); /* --redeem-payment-way-background */
+  border-radius: var(--radius-md); /* --redeem-border-card-radius: 8px */
+  border: none; /* PlayFame theme: no border */
+  gap: 0; /* --redeem-payment-way-gap */
+  overflow: hidden; /* Prevent children from overflowing */
+  min-inline-size: 0; /* Allow flex items to shrink below content size */
+}
+
+.redeem-option--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* PRODUCTION: .icon margin: var(--redeem-method-image-margin, -32px auto 0) */
+/* For PlayFame: --redeem-method-image-margin: -12px auto 0px */
+.redeem-option__image {
+  margin: -12px auto 0; /* --redeem-method-image-margin for PlayFame */
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%; /* Prevent overflow */
+  block-size: 70px; /* Smaller for mobile */
+  object-fit: contain;
+}
+
+.redeem-option__title {
+  font-size: 1.2rem; /* From production .title */
+  line-height: 1.2;
+  color: var(--color-base-100); /* --redeem-main-dialog-option-title-color */
+  font-weight: 500; /* --redeem-main-dialog-option-title-font-weight */
+  margin: var(--spacing-sm) 0 var(--spacing-xs); /* margin: 8px 0 4px */
+}
+
+.redeem-option__subtitle {
+  color: var(--color-base-70); /* --redeem-main-dialog-option-text-color: --base80 */
+  line-height: 1.4;
+  font-size: 0.75rem;
+  margin: 0 0 auto; /* Push button to bottom */
+  min-block-size: 36px;
+}
+
+/* Redemption Option Buttons - Using Button component */
+/* PRODUCTION: buttons should wrap text if needed */
+/* --redeem-main-dialog-option-button-text-transform: uppercase; */
+/* --redeem-main-dialog-option-button-border-radius: 50px; */
+.redeem-option__button {
+  margin: var(--spacing-sm) 0 var(--spacing-md); /* margin: 8px 0 12px */
+}
+
+/* Override Button styles for redeem options to allow text wrapping */
+.redeem-option .redeem-option__button {
+  text-wrap: wrap; /* Allow button text to wrap */
+  white-space: normal; /* Override button's white-space: nowrap */
+  min-block-size: 36px; /* Ensure enough height for wrapped text */
+  block-size: auto; /* Allow height to grow with wrapped text */
+  line-height: 1.2;
+  font-size: 0.75rem; /* --redeem-main-dialog-option-button-font-size */
+  text-transform: uppercase; /* --redeem-main-dialog-option-button-text-transform */
+}
+
+.redeem-option__min {
+  font-size: 0.625rem; /* --redeem-main-dialog-option-bottom-text-font-size */
+  font-weight: 400; /* --redeem-main-dialog-option-bottom-text-font-weight */
+  color: var(--color-base-70); /* --redeem-main-dialog-option-text-color */
+  margin: 0;
+}
+
+.redeem-option__processing {
+  font-size: 10px; /* --paragraph-pXS-general */
+  text-align: center;
+  margin-block-start: var(--spacing-xs); /* margin-top: 6px */
+  color: var(--color-base-70); /* --redeem-main-dialog-option-processing-time-color */
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ===== Pending Redemptions Section ===== */
+.redeem-pending {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--spacing-lg); /* --spacing1Rem */
+  margin-block-end: var(--spacing-3xl); /* --redeem-list-items-margin-bottom: --spacing2Rem */
+}
+
+.redeem-pending__title {
+  font-size: 1rem; /* --headlines-headlineH5-general */
+  margin: var(--spacing-md) 0 var(--spacing-lg); /* --spacing0d75Rem 0 --spacing1Rem */
+  color: var(--color-base-100); /* --redeem-list-items-title-color */
+  font-weight: 600;
+}
+
+/* PRODUCTION: For PlayFame, no border on list items card */
+.redeem-pending__empty {
+  font-size: 0.875rem; /* --text-highlight-thMD-general */
+  background: var(--color-base-5); /* --redeem-list-items-card-background */
+  padding: var(--spacing-lg) var(--spacing-md); /* --spacing1Rem --spacing0d75Rem */
+  border-radius: var(--radius-sm); /* --redeem-list-items-not-content-wrapper-border-card-radius */
+  color: var(--color-base-60); /* --redeem-list-items-not-content-wrapper-color for PlayFame: --base60 */
+  text-align: center;
+  border: none; /* PlayFame theme: no border */
+}
+
+.redeem-pending__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm); /* --spacing0d5Rem */
+}
+
+.redeem-pending__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-base-5);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  border: none; /* PlayFame theme: no border */
+  font-size: 0.875rem;
+  color: var(--color-base-100);
+}
+
+.redeem-pending__status {
+  color: var(--color-warning);
+  text-transform: capitalize;
+}
+
+/* PRODUCTION: .redeemHistoryLink font-weight: var(--redeem-list-items-history-button-font-weight, var(--font-weight-500)) */
+/* For PlayFame: default --font-weight-500 = 500 (medium, NOT bold) */
+.redeem-pending__history-link {
+  font-size: 0.875rem; /* --text-link-tlMD-general */
+  background-color: transparent;
+  margin: var(--spacing-xl) auto var(--spacing-lg);
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--color-base-100);
+  font-weight: 500; /* --font-weight-500 = medium, NOT bold */
+  cursor: pointer;
+  border: none;
+  text-decoration: none; /* Production doesn't have underline by default */
+}
+
+.redeem-pending__history-link:hover {
+  color: var(--color-cyan-400);
+}
+
+/* ===== Sub-Flow Containers ===== */
+.redeem-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+}
+
+.redeem-flow--success {
+  align-items: center;
+  text-align: center;
+}
+
+.redeem-flow__title {
+  margin: 0;
+  color: var(--color-base-100);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.redeem-flow__description {
+  margin: 0;
+  color: var(--color-base-70);
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.redeem-flow__input {
+  padding: var(--spacing-md);
+  background: var(--color-base-5);
+  border: none; /* PlayFame theme: no border */
+  border-block-end: 1px solid var(--color-base-50); /* Underline style like PlayFame form inputs */
+  border-radius: 0; /* No border radius for underline style */
+  color: var(--color-base-100);
+  font-size: 1rem;
+}
+
+.redeem-flow__input::placeholder {
+  color: var(--color-base-30);
+}
+
+.redeem-flow__input:focus {
+  outline: none;
+  border-color: var(--color-cyan-400);
+}
+
+.redeem-flow__input--otp {
+  text-align: center;
+  letter-spacing: 8px;
+  font-size: 1.5rem;
+}
+
+.redeem-flow__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.redeem-flow__widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  color: var(--color-base-40);
+  font-weight: 600;
+}
+
+.redeem-flow__widget-logo {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.redeem-flow__banks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.redeem-flow__bank-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-base-5);
+  border: none; /* PlayFame theme: no border */
+  border-radius: var(--radius-sm);
+  color: var(--color-base-100);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.redeem-flow__bank-item:hover {
+  background-color: var(--color-base-10);
+}
+
+.redeem-flow__bank-logo {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.redeem-flow__last-used {
+  color: var(--color-base-30);
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+.redeem-flow__add-link {
+  background: none;
+  border: none;
+  color: var(--color-cyan-400);
+  font-size: 0.875rem;
+  text-align: center;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+}
+
+.redeem-flow__add-link:hover {
+  text-decoration: underline;
+}
+
+.redeem-flow__confirm-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  background: var(--color-base-5);
+  border-radius: var(--radius-sm);
+  border: none; /* PlayFame theme: no border */
+}
+
+.redeem-flow__confirm-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-base-100);
+  font-size: 0.875rem;
+}
+
+.redeem-flow__confirm-value {
+  font-weight: 600;
+  color: var(--color-base-40);
+}
+
+.redeem-flow__note {
+  margin: 0;
+  color: var(--color-base-30);
+  font-size: 0.75rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.redeem-flow__success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-green-500), var(--color-green-600));
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* ===== Link Bank Sub-flow ===== */
+.redeem-link-bank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+}
+
+/* ===== METHOD BADGE FOR REDEEM FLOW ===== */
+/* Badge indicating which bank linking method is active (Standard ACH vs AeroPay) */
+
+.redeem-flow__method-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 4px var(--spacing-md);
+  background: var(--color-base-5);
+  border: 1px solid var(--color-base-10);
+  border-radius: 100px;
+  color: var(--color-base-60);
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-block-end: var(--spacing-sm);
+}
+
+.redeem-flow__method-badge-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.redeem-flow__method-badge--aeropay {
+  background: linear-gradient(
+    135deg,
+    oklch(from var(--color-green-500) l c h / 15%),
+    oklch(from var(--color-green-500) l c h / 5%)
+  );
+  border-color: oklch(from var(--color-green-500) l c h / 30%);
+  color: var(--color-green-500);
+}
+
+/* ===== STANDARD ACH FORM FIELDS ===== */
+/* Form fields for manual bank account entry in redeem flow */
+
+.redeem-flow__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.redeem-flow__label {
+  color: var(--color-base-30);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.redeem-flow__input--error {
+  border-color: var(--color-error) !important;
+}
+
+.redeem-flow__error {
+  color: var(--color-error);
+  font-size: 0.6875rem;
+  margin-block-start: 2px;
+}
+
+.redeem-flow__radio-group {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.redeem-flow__radio {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-base-100);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.redeem-flow__radio input[type='radio'] {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--color-cyan-400);
+}
+
+.redeem-flow__secure-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin: var(--spacing-sm) 0;
+  padding: var(--spacing-sm);
+  background: oklch(from var(--color-green-500) l c h / 10%);
+  border-radius: var(--radius-sm);
+  color: var(--color-base-60);
+  font-size: 0.75rem;
+  text-align: center;
+}

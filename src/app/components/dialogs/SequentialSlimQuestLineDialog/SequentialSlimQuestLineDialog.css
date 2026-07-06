@@ -1,0 +1,718 @@
+/**
+ * Sequential Slim Questline brand skins.
+ * Shared component stays behavior-neutral; brand visual differences live in scoped CSS.
+ *
+ * jackpota / ace / spindoo are structural clones of the MegaBonanza skin below:
+ * transparent borderless popup, neutral cards, hidden quest index, staggered reveal
+ * left to the component. Only the colors (brand tokens) and the footer button (the
+ * brand's bottom-bar GET COINS button) change per brand.
+ */
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__content {
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog {
+  color: var(--color-base-100);
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__header {
+  background: transparent;
+  border-block-end: 0;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__header-image {
+  block-size: 8.75rem;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__close {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  color: var(--color-base-80);
+  background: oklch(from var(--color-base-0) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__close:hover {
+  color: var(--color-accent-primary);
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__info {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__info-button {
+  color: var(--color-base-80);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__info-button:hover {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__quest-shell {
+  margin-block-end: 0.25rem;
+  border-block-end: 0;
+  border-radius: 0;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__quest-list {
+  max-block-size: 21.25rem;
+  padding-block: 1rem 2rem;
+  padding-inline: 1rem;
+  background: transparent;
+  border-radius: 0;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__reward-rail {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-20);
+  border-block-end: 2px solid var(--color-base-30);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__quest-panel--active,
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__reward-rail--active {
+  background: var(--color-base-20);
+  border-color: var(--color-base-30);
+  border-block-end-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 1px oklch(from var(--color-accent-primary) l c h / 0.24);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__quest-index {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__quest-title,
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__reward-text {
+  color: var(--color-base-100);
+  font-weight: 700;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__reward-text {
+  text-transform: none;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__progress-track {
+  block-size: 1rem;
+  background: var(--color-questline-progress-bg);
+  border: 1px solid var(--color-questline-progress-bg);
+  border-radius: 0.25rem;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__progress-fill {
+  background: var(--gradient-loyalty-progress);
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__complete-label {
+  color: var(--color-base-0);
+  background: var(--color-questline-step-completed);
+  border-color: var(--color-questline-step-completed);
+}
+
+[data-app][data-brand='jackpota']
+  .sequential-slim-dialog__quest-card[data-status='completed']
+  .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='jackpota']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel {
+  background: var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel
+  > div {
+  background: oklch(from var(--color-base-0) l c h / 0.85);
+  backdrop-filter: blur(2px);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__reward-connector {
+  background: var(--color-base-20);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__footer {
+  padding-block-end: 0.75rem;
+  background: transparent;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__primary-action {
+  max-inline-size: 23.75rem;
+  block-size: 2.625rem;
+  color: var(--color-base-0);
+  letter-spacing: 0;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-weight: 900;
+  text-transform: none;
+  text-shadow: none;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__primary-action--none {
+  opacity: 0.5;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__primary-action > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__terms {
+  color: var(--color-base-60);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-decoration-color: var(--color-base-60);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__timer {
+  background: var(--gradient-home-icon-timer);
+  border: 1px solid var(--color-home-icon-timer-border);
+}
+
+[data-app][data-brand='jackpota'] .sequential-slim-dialog__timer .questline-timer__text {
+  background: linear-gradient(0deg, var(--color-home-icon-timer-text) 0%, var(--color-base-100) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__content {
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog {
+  color: var(--color-base-100);
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__header {
+  background: transparent;
+  border-block-end: 0;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__header-image {
+  block-size: 8.75rem;
+  object-fit: contain;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__close {
+  color: var(--color-base-80);
+  background: oklch(from var(--color-base-0) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__close:hover {
+  color: var(--color-game-details-accent);
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__quest-shell {
+  margin-block-end: 0.25rem;
+  border-block-end: 0;
+  border-radius: 0;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__quest-list {
+  max-block-size: 21.25rem;
+  padding-block: 1rem 2rem;
+  padding-inline: 1rem;
+  background: transparent;
+  border-radius: 0;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__reward-rail {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-20);
+  border-block-end: 2px solid var(--color-base-30);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__quest-panel--active,
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__reward-rail--active {
+  background: var(--color-base-20);
+  border-color: var(--color-base-30);
+  border-block-end-color: var(--color-game-details-accent);
+  box-shadow: 0 0 0 1px oklch(from var(--color-game-details-accent) l c h / 0.24);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__quest-index {
+  display: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__info {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__close {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__info-button {
+  color: var(--color-base-80);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__info-button:hover {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__quest-title,
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__reward-text {
+  color: var(--color-base-100);
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__reward-text {
+  text-transform: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__progress-track {
+  block-size: 1rem;
+  background: var(--color-questline-progress-bg);
+  border: 1px solid var(--color-questline-progress-bg);
+  border-radius: 0.25rem;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__progress-fill {
+  background: var(--gradient-loyalty-progress);
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__complete-label {
+  color: var(--color-base-0);
+  background: var(--color-questline-step-completed);
+  border-color: var(--color-questline-step-completed);
+}
+
+[data-app][data-brand='megabonanza']
+  .sequential-slim-dialog__quest-card[data-status='completed']
+  .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='megabonanza']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel {
+  background: var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel
+  > div {
+  background: oklch(from var(--color-base-0) l c h / 0.85);
+  backdrop-filter: blur(2px);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__reward-connector {
+  background: var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__footer {
+  padding-block-end: 0.75rem;
+  background: transparent;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action {
+  max-inline-size: 23.75rem;
+  block-size: 2.625rem;
+  color: var(--color-base-100);
+  letter-spacing: 0;
+  background: var(--color-pink-bright);
+  border: 0;
+  box-shadow: 0.1875rem 0.25rem 0 0 var(--color-pink-600);
+  text-transform: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action--go {
+  color: var(--color-pink-bright);
+  background: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action--close {
+  color: var(--color-base-100);
+  background: var(--color-base-20);
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action--none {
+  color: var(--color-base-0);
+  background: var(--color-base-80);
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__primary-action > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='megabonanza'] .sequential-slim-dialog__terms {
+  color: var(--color-base-60);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-decoration-color: var(--color-base-60);
+}
+
+/* ===== ACE — clone of MegaBonanza skin; colors only (navy/red/gold) + GET COINS button ===== */
+[data-app][data-brand='ace'] .sequential-slim-dialog__content {
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog {
+  color: var(--color-base-100);
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__header {
+  background: transparent;
+  border-block-end: 0;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__header-image {
+  block-size: 8.75rem;
+  object-fit: contain;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__close {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  color: var(--color-base-80);
+  background: oklch(from var(--color-base-10) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__close:hover {
+  color: var(--color-accent-primary);
+  background: var(--color-base-10);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__info {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__info-button {
+  color: var(--color-base-80);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__info-button:hover {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__quest-shell {
+  margin-block-end: 0.25rem;
+  border-block-end: 0;
+  border-radius: 0;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__quest-list {
+  max-block-size: 21.25rem;
+  padding-block: 1rem 2rem;
+  padding-inline: 1rem;
+  background: transparent;
+  border-radius: 0;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='ace'] .sequential-slim-dialog__reward-rail {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-20);
+  border-block-end: 2px solid var(--color-base-30);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__quest-panel--active,
+[data-app][data-brand='ace'] .sequential-slim-dialog__reward-rail--active {
+  background: var(--color-base-20);
+  border-color: var(--color-base-30);
+  border-block-end-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 1px oklch(from var(--color-accent-primary) l c h / 0.24);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__quest-index {
+  display: none;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__quest-title,
+[data-app][data-brand='ace'] .sequential-slim-dialog__reward-text {
+  color: var(--color-base-100);
+  font-weight: 700;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__reward-text {
+  text-transform: none;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__progress-track {
+  block-size: 1rem;
+  background: var(--color-questline-progress-bg);
+  border: 1px solid var(--color-questline-progress-bg);
+  border-radius: 0.25rem;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__progress-fill {
+  background: var(--gradient-loyalty-progress);
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__complete-label {
+  color: var(--color-base-10);
+  background: var(--color-questline-step-completed);
+  border-color: var(--color-questline-step-completed);
+}
+
+[data-app][data-brand='ace']
+  .sequential-slim-dialog__quest-card[data-status='completed']
+  .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='ace']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel {
+  background: var(--color-base-20);
+}
+
+[data-app][data-brand='ace']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel
+  > div {
+  background: oklch(from var(--color-base-10) l c h / 0.85);
+  backdrop-filter: blur(2px);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__reward-connector {
+  background: var(--color-base-20);
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__footer {
+  padding-block-end: 0.75rem;
+  background: transparent;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__primary-action {
+  max-inline-size: 23.75rem;
+  block-size: 2.625rem;
+  color: var(--b2-brand-cta-fg);
+  letter-spacing: 0;
+  background: var(--b2-brand-cta-bg);
+  border: var(--b2-brand-cta-border-width, 1px) solid var(--b2-brand-cta-bg);
+  border-radius: var(--b2-brand-control-radius, 0.625rem);
+  font-weight: var(--b2-brand-cta-weight, 900);
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__primary-action--none {
+  opacity: 0.5;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__primary-action > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='ace'] .sequential-slim-dialog__terms {
+  color: var(--color-base-60);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-decoration-color: var(--color-base-60);
+}
+
+/* ===== SPINDOO — clone of MegaBonanza skin; colors only (deep purple/gold/lime) + GET COINS button ===== */
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__content {
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog {
+  color: var(--color-base-100);
+  background: transparent;
+  border: 0;
+  border-radius: 0.625rem;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__header {
+  background: transparent;
+  border-block-end: 0;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__header-image {
+  block-size: 8.75rem;
+  object-fit: contain;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__close {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  color: var(--color-base-90);
+  background: oklch(from var(--color-base-40) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__close:hover {
+  color: var(--color-accent-primary);
+  background: var(--color-base-40);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__info {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__info-button {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__info-button:hover {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__quest-shell {
+  margin-block-end: 0.25rem;
+  border-block-end: 0;
+  border-radius: 0;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__quest-list {
+  max-block-size: 21.25rem;
+  padding-block: 1rem 2rem;
+  padding-inline: 1rem;
+  background: transparent;
+  border-radius: 0;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__reward-rail {
+  background: var(--color-base-25);
+  border: 1px solid var(--color-base-25);
+  border-block-end: 2px solid var(--color-base-20);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__quest-panel--active,
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__reward-rail--active {
+  background: var(--color-base-25);
+  border-color: var(--color-base-20);
+  border-block-end-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 1px oklch(from var(--color-accent-primary) l c h / 0.24);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__quest-index {
+  display: none;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__quest-title,
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__reward-text {
+  color: var(--color-base-100);
+  font-weight: 700;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__reward-text {
+  text-transform: none;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__progress-track {
+  block-size: 1rem;
+  background: var(--color-questline-progress-bg);
+  border: 1px solid var(--color-questline-progress-bg);
+  border-radius: 0.25rem;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__progress-fill {
+  background: var(--gradient-loyalty-progress);
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__complete-label {
+  color: var(--color-base-40);
+  background: var(--color-questline-step-completed);
+  border-color: var(--color-questline-step-completed);
+}
+
+[data-app][data-brand='spindoo']
+  .sequential-slim-dialog__quest-card[data-status='completed']
+  .sequential-slim-dialog__quest-panel,
+[data-app][data-brand='spindoo']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel {
+  background: var(--color-base-25);
+}
+
+[data-app][data-brand='spindoo']
+  .sequential-slim-dialog__quest-card[data-status='locked']
+  .sequential-slim-dialog__quest-panel
+  > div {
+  background: oklch(from var(--color-base-40) l c h / 0.85);
+  backdrop-filter: blur(2px);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__reward-connector {
+  background: var(--color-base-25);
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__footer {
+  padding-block-end: 0.75rem;
+  background: transparent;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__primary-action {
+  max-inline-size: 23.75rem;
+  block-size: 2.625rem;
+  color: var(--b2-brand-cta-fg);
+  letter-spacing: 0;
+  background: var(--b2-brand-cta-bg);
+  border: var(--b2-brand-cta-border-width, 1px) solid var(--b2-brand-cta-bg);
+  border-radius: var(--b2-brand-control-radius, 0.625rem);
+  font-weight: var(--b2-brand-cta-weight, 900);
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__primary-action--none {
+  opacity: 0.5;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__primary-action > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='spindoo'] .sequential-slim-dialog__terms {
+  color: var(--color-base-60);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-decoration-color: var(--color-base-60);
+}

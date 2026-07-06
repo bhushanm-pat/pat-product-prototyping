@@ -1,0 +1,376 @@
+{
+  "categories": [
+    {
+      "code": "recently-played",
+      "title": "Recently Played",
+      "icon": "clock.svg",
+      "type": "default",
+      "style": "small",
+      "index": 0,
+      "products": [
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        {
+          "code": "evo_6386",
+          "title": "Piggy Bank: 3 Pots Bonanza",
+          "supplierCode": "evoplay",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "oa_aztec_fire", "title": "Aztec Fire", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        { "code": "rp_733", "title": "Mad Hit Diamonds", "supplierCode": "rubyplay", "tags": ["top"] },
+        { "code": "pls_solar_queen", "title": "Solar Queen", "supplierCode": "playson", "tags": ["new"] }
+      ]
+    },
+    {
+      "code": "recommend",
+      "title": "Recommended",
+      "icon": "star.svg",
+      "type": "default",
+      "style": "large",
+      "index": 1,
+      "products": [
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "oa_aztec_fire", "title": "Aztec Fire", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        { "code": "oa_black_wolf", "title": "Black Wolf", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        {
+          "code": "evo_6386",
+          "title": "Piggy Bank: 3 Pots Bonanza",
+          "supplierCode": "evoplay",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "pls_diamonds_power_xxl", "title": "Diamonds Power XXL", "supplierCode": "playson", "tags": ["HAW"] },
+        { "code": "rp_733", "title": "Mad Hit Diamonds", "supplierCode": "rubyplay", "tags": ["top"] },
+        { "code": "kg_5019", "title": "3 Big Barrels PlayFame", "supplierCode": "koala", "tags": ["GCT"] },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit more Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "oa_maya_sun", "title": "Maya Sun", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        { "code": "rp_857", "title": "Mad Hit Slippery Soap", "supplierCode": "rubyplay", "tags": ["new"] }
+      ]
+    },
+    {
+      "code": "new",
+      "title": "All New Games",
+      "icon": "new.svg",
+      "type": "default",
+      "style": "small",
+      "index": 1,
+      "products": [
+        {
+          "code": "mgm_SMG_beanstalkBonanzaVF",
+          "title": "Beanstalk Bonanza",
+          "supplierCode": "m2play",
+          "tags": ["new"]
+        },
+        { "code": "pls_tornado_power", "title": "Tornado Power", "supplierCode": "playson", "tags": ["new", "HAW"] },
+        { "code": "kg_5015", "title": "3 Big Barrels Elfin' Rich", "supplierCode": "koala", "tags": ["new"] },
+        {
+          "code": "rlx.gc.gc.gifts_of_xmas_94",
+          "title": "3 Gifts of Xmas",
+          "supplierCode": "gaming-corps",
+          "tags": ["new"]
+        },
+        { "code": "9kyetigold", "title": "9K Yeti Gold", "supplierCode": "4theplayer", "tags": ["new"] },
+        { "code": "1x2_9623", "title": "4 Dazzling Riches", "supplierCode": "reel-riot", "tags": ["new"] },
+        { "code": "kg_5006", "title": "3 Big Barrels Buffalo", "supplierCode": "koala", "tags": ["new"] },
+        { "code": "kg_5002", "title": "Celestial Flame Coin Rise", "supplierCode": "koala", "tags": ["new", "HAW"] },
+        { "code": "pls_solar_queen", "title": "Solar Queen", "supplierCode": "playson", "tags": ["new"] },
+        { "code": "pls_book_of_gold", "title": "Book of Gold", "supplierCode": "playson", "tags": ["new"] }
+      ]
+    },
+    {
+      "code": "top",
+      "title": "Most Popular Games",
+      "icon": "fire.svg",
+      "type": "default",
+      "style": "small",
+      "index": 2,
+      "products": [
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "oa_aztec_fire", "title": "Aztec Fire", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        { "code": "oa_black_wolf", "title": "Black Wolf", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit more Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "oa_maya_sun", "title": "Maya Sun", "supplierCode": "3oaksgaming", "tags": ["top"] },
+        { "code": "rp_857", "title": "Mad Hit Slippery Soap", "supplierCode": "rubyplay", "tags": ["top"] },
+        {
+          "code": "evo_6386",
+          "title": "Piggy Bank: 3 Pots Bonanza",
+          "supplierCode": "evoplay",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "rp_733", "title": "Mad Hit Diamonds", "supplierCode": "rubyplay", "tags": ["top"] },
+        { "code": "kg_5006", "title": "3 Big Barrels Buffalo", "supplierCode": "koala", "tags": ["top"] },
+        { "code": "kg_5002", "title": "Celestial Flame Coin Rise", "supplierCode": "koala", "tags": ["top", "HAW"] }
+      ]
+    },
+    {
+      "code": "jackpot-widget",
+      "title": "Jackpot",
+      "icon": "jackpot.svg",
+      "type": "jackpot",
+      "style": "widget",
+      "index": 3,
+      "products": []
+    },
+    {
+      "code": "HAW",
+      "title": "Hold and Win",
+      "icon": "hold-win.svg",
+      "type": "default",
+      "style": "small",
+      "index": 4,
+      "products": [
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit more Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "pls_diamonds_power_xxl", "title": "Diamonds Power XXL", "supplierCode": "playson", "tags": ["HAW"] },
+        { "code": "pls_tornado_power", "title": "Tornado Power", "supplierCode": "playson", "tags": ["new", "HAW"] },
+        {
+          "code": "evo_6386",
+          "title": "Piggy Bank: 3 Pots Bonanza",
+          "supplierCode": "evoplay",
+          "tags": ["top", "HAW"]
+        },
+        { "code": "kg_5002", "title": "Celestial Flame Coin Rise", "supplierCode": "koala", "tags": ["new", "HAW"] },
+        { "code": "kg_5015", "title": "3 Big Barrels Elfin' Rich", "supplierCode": "koala", "tags": ["top", "HAW"] },
+        {
+          "code": "octo_777-super-wheel-hold-and-win",
+          "title": "777 Super Wheel",
+          "supplierCode": "penguin-king-games",
+          "tags": ["HAW"]
+        },
+        { "code": "pls_solar_queen", "title": "Solar Queen", "supplierCode": "playson", "tags": ["HAW"] },
+        { "code": "rp_733", "title": "Mad Hit Diamonds", "supplierCode": "rubyplay", "tags": ["HAW"] }
+      ]
+    },
+    {
+      "code": "jackpot-games",
+      "title": "Jackpot Games",
+      "icon": "jackpot.svg",
+      "type": "default",
+      "style": "small",
+      "index": 5,
+      "products": [
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["jackpot", "HAW"]
+        },
+        {
+          "code": "evo_6386",
+          "title": "Piggy Bank: 3 Pots Bonanza",
+          "supplierCode": "evoplay",
+          "tags": ["jackpot", "HAW"]
+        },
+        {
+          "code": "pls_diamonds_power_xxl",
+          "title": "Diamonds Power XXL",
+          "supplierCode": "playson",
+          "tags": ["jackpot", "HAW"]
+        },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit more Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["jackpot", "HAW"]
+        },
+        { "code": "pls_solar_queen", "title": "Solar Queen", "supplierCode": "playson", "tags": ["jackpot", "HAW"] },
+        { "code": "kg_5019", "title": "3 Big Barrels PlayFame", "supplierCode": "koala", "tags": ["jackpot", "HAW"] },
+        {
+          "code": "kg_5015",
+          "title": "3 Big Barrels Elfin' Rich",
+          "supplierCode": "koala",
+          "tags": ["jackpot", "HAW"]
+        },
+        { "code": "pls_book_of_gold", "title": "Book of Gold", "supplierCode": "playson", "tags": ["jackpot"] }
+      ]
+    },
+    {
+      "code": "GCT",
+      "title": "Exclusive Games",
+      "icon": "exclusive.svg",
+      "type": "default",
+      "style": "small",
+      "index": 6,
+      "products": [
+        { "code": "kg_5019", "title": "3 Big Barrels PlayFame", "supplierCode": "koala", "tags": ["GCT"] },
+        {
+          "code": "blive_launch_gs_b2spin_pf_rol_1",
+          "title": "PlayFame Iconic Roulette",
+          "supplierCode": "iconic21",
+          "tags": ["GCT"]
+        },
+        {
+          "code": "blive_launch_gs_b2spin_pf_bj_3",
+          "title": "7 Seats Blackjack Spotlight",
+          "supplierCode": "iconic21",
+          "tags": ["GCT"]
+        },
+        {
+          "code": "blive_launch_gs_b2spin_pf_bj_4",
+          "title": "7 Seats Blackjack Glow",
+          "supplierCode": "iconic21",
+          "tags": ["GCT"]
+        },
+        { "code": "kg_5015", "title": "3 Big Barrels Elfin' Rich", "supplierCode": "koala", "tags": ["new", "GCT"] },
+        { "code": "kg_5006", "title": "3 Big Barrels Buffalo", "supplierCode": "koala", "tags": ["GCT"] }
+      ]
+    },
+    {
+      "code": "Meg",
+      "title": "Megaways",
+      "icon": "megaways.svg",
+      "type": "default",
+      "style": "small",
+      "index": 7,
+      "products": [
+        { "code": "oa_coin_up_hot_fire", "title": "Coin UP: Hot Fire", "supplierCode": "3oaksgaming", "tags": ["Meg"] },
+        { "code": "evo_6386", "title": "Piggy Bank: 3 Pots Bonanza", "supplierCode": "evoplay", "tags": ["Meg"] },
+        { "code": "pls_diamonds_power_xxl", "title": "Diamonds Power XXL", "supplierCode": "playson", "tags": ["Meg"] },
+        {
+          "code": "mgm_SMG_beanstalkBonanzaVF",
+          "title": "Beanstalk Bonanza",
+          "supplierCode": "m2play",
+          "tags": ["Meg", "new"]
+        },
+        { "code": "kg_5019", "title": "3 Big Barrels PlayFame", "supplierCode": "koala", "tags": ["Meg"] },
+        { "code": "oa_hit_more_gold", "title": "Hit more Gold!", "supplierCode": "3oaksgaming", "tags": ["Meg"] }
+      ]
+    },
+    {
+      "code": "refer-friend",
+      "title": "Refer a Friend",
+      "icon": "refer.svg",
+      "type": "ref-frnd",
+      "style": "widget",
+      "index": 8,
+      "products": []
+    },
+    {
+      "code": "Cla",
+      "title": "Classic Games",
+      "icon": "classic.svg",
+      "type": "default",
+      "style": "small",
+      "index": 9,
+      "products": [
+        { "code": "oa_black_wolf", "title": "Black Wolf", "supplierCode": "3oaksgaming", "tags": ["Cla", "top"] },
+        { "code": "oa_aztec_fire", "title": "Aztec Fire", "supplierCode": "3oaksgaming", "tags": ["Cla", "top"] },
+        { "code": "oa_maya_sun", "title": "Maya Sun", "supplierCode": "3oaksgaming", "tags": ["Cla", "top"] },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit more Gold!",
+          "supplierCode": "3oaksgaming",
+          "tags": ["Cla", "top"]
+        },
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3oaksgaming",
+          "tags": ["Cla", "top"]
+        },
+        { "code": "rp_733", "title": "Mad Hit Diamonds", "supplierCode": "rubyplay", "tags": ["Cla", "top"] },
+        { "code": "rp_857", "title": "Mad Hit Slippery Soap", "supplierCode": "rubyplay", "tags": ["Cla", "new"] },
+        { "code": "pls_book_of_gold", "title": "Book of Gold", "supplierCode": "playson", "tags": ["Cla"] }
+      ]
+    },
+    {
+      "code": "LIVE",
+      "title": "Live Dealer",
+      "icon": "casino_chip.svg",
+      "type": "default",
+      "style": "large",
+      "index": 10,
+      "products": [
+        { "code": "blive_launch_main_rol_01", "title": "Live Roulette", "supplierCode": "betgames", "tags": ["LIVE"] },
+        {
+          "code": "blive_launch_gs_b2spin_pf_bj_4",
+          "title": "7 Seats Blackjack Glow",
+          "supplierCode": "iconic21",
+          "tags": ["LIVE", "GCT"]
+        },
+        {
+          "code": "blive_launch_gs_b2spin_pf_bj_3",
+          "title": "7 Seats Blackjack Spotlight",
+          "supplierCode": "iconic21",
+          "tags": ["LIVE", "GCT"]
+        },
+        {
+          "code": "blive_launch_gs_b2spin_pf_rol_1",
+          "title": "PlayFame Iconic Roulette",
+          "supplierCode": "iconic21",
+          "tags": ["LIVE", "GCT"]
+        },
+        {
+          "code": "blive_launch_rom_main_gbb_1",
+          "title": "Live Baccarat",
+          "supplierCode": "betgames",
+          "tags": ["LIVE"]
+        }
+      ]
+    },
+    {
+      "code": "TRF",
+      "title": "Cascading & Tumble",
+      "icon": "cascading.svg",
+      "type": "default",
+      "style": "small",
+      "index": 11,
+      "products": [
+        {
+          "code": "evo_6386",
+          "title": "Piggy Bank: 3 Pots Bonanza",
+          "supplierCode": "evoplay",
+          "tags": ["TRF", "top"]
+        },
+        { "code": "pls_tornado_power", "title": "Tornado Power", "supplierCode": "playson", "tags": ["TRF", "new"] },
+        { "code": "kg_5006", "title": "3 Big Barrels Buffalo", "supplierCode": "koala", "tags": ["TRF"] },
+        {
+          "code": "mgm_SMG_beanstalkBonanzaVF",
+          "title": "Beanstalk Bonanza",
+          "supplierCode": "m2play",
+          "tags": ["TRF", "new"]
+        },
+        {
+          "code": "rlx.gc.gc.gifts_of_xmas_94",
+          "title": "3 Gifts of Xmas",
+          "supplierCode": "gaming-corps",
+          "tags": ["TRF", "new"]
+        },
+        { "code": "pls_diamonds_power_xxl", "title": "Diamonds Power XXL", "supplierCode": "playson", "tags": ["TRF"] }
+      ]
+    }
+  ]
+}

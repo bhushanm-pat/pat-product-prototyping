@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing output
+coverage/
+test-results/
+playwright-report/
+e2e/screenshots/
+e2e/test-results/
+screenshots/
+
+# Production
+dist/
+build/
+
+# Misc
+.DS_Store
+*.pem
+
+
+# Generated artifacts
+output/
+tmp/
+logs/
+
+# Source archives for tracked extracted assets
+public/assets/images/avatars.zip
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local env files
+.env
+.env*.local
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+
+# Vite
+.vite/
+
+# Docs (local analysis)
+docs/queries/
+docs/reports/
+docs/prompts/
+docs/prd/
+docs/plans/
+
+# Debug dumps
+dd.md
+dd.json
+
+# AI MCP config (local)
+.claude/
+.cursor/
+.playwright-cli/

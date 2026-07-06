@@ -1,0 +1,1 @@
+export { FlashOfferDialog } from './FlashOfferDialog'

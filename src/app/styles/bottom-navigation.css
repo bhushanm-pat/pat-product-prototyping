@@ -1,0 +1,252 @@
+/**
+ * BOTTOM NAVIGATION STYLES
+ * Matches native PlayFame CustomTabBar
+ */
+
+/* ============================================
+   ROOT CONTAINER
+   ============================================ */
+
+[data-app] .bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+[data-app] .bottom-nav__inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 68px;
+  padding-top: 26px;
+  padding-bottom: 4px;
+  background-color: transparent;
+}
+
+/* Safe area support for iOS */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  [data-app] .bottom-nav__inner {
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ============================================
+   SVG BACKGROUND
+   ============================================ */
+
+[data-app] .bottom-nav__background {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================
+   BUTTONS CONTAINER
+   ============================================ */
+
+[data-app] .bottom-nav__buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   NAVIGATION BUTTON
+   ============================================ */
+
+[data-app] .bottom-nav__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0; /* Allow shrinking on narrow screens */
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus styles disabled - native mobile app emulation */
+
+/* ============================================
+   BUTTON ICON
+   ============================================ */
+
+[data-app] .bottom-nav__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+[data-app] .bottom-nav__icon img,
+[data-app] .bottom-nav__icon svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Active icon - cyan color filter */
+[data-app] .bottom-nav__button--active .bottom-nav__icon img {
+  filter: brightness(0) saturate(100%) invert(90%) sepia(8%) saturate(7461%) hue-rotate(126deg) brightness(105%)
+    contrast(107%);
+}
+
+/* ============================================
+   BUTTON LABEL
+   ============================================ */
+
+[data-app] .bottom-nav__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-bottom-tab-icon);
+  white-space: nowrap;
+  text-transform: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Active label - cyan color */
+[data-app] .bottom-nav__button--active .bottom-nav__label {
+  color: var(--color-bottom-tab-icon-active);
+}
+
+/* ============================================
+   NOTIFICATION BADGE
+   ============================================ */
+
+[data-app] .bottom-nav__badge {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: -6px;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background-color: var(--color-error);
+  color: var(--color-base-100);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ============================================
+   CTA SPACER (placeholder in button row)
+   ============================================ */
+
+[data-app] .bottom-nav__cta-spacer {
+  flex: 1;
+  min-width: 0; /* Allow shrinking on narrow screens */
+}
+
+/* ============================================
+   FLOATING CTA CONTAINER (Get Coins Button)
+   ============================================ */
+
+[data-app] .bottom-nav__cta-container {
+  position: absolute;
+  inset-block-end: 30px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+[data-app] .bottom-nav__cta-button {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  justify-content: center;
+  padding: var(--get-coins-padding-y) var(--get-coins-padding-x);
+  background: var(--gradient-shop-button);
+  border: none;
+  border-radius: var(--radius-xl); /* 16px - matches native viewStyles.borderRadius */
+  color: var(--shop-new-buy-color);
+  font-size: var(--get-coins-font-size);
+  font-weight: var(--get-coins-font-weight);
+  text-transform: uppercase;
+  text-shadow: var(--get-coins-text-shadow);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .bottom-nav__cta-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+}
+
+[data-app] .bottom-nav__cta-button:active {
+  transform: scale(0.98);
+}
+
+/* Focus styles disabled - native mobile app emulation */
+
+/* ============================================
+   BURGER MENU ICON
+   ============================================ */
+
+[data-app] .bottom-nav__burger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 20px;
+  height: 20px;
+}
+
+[data-app] .bottom-nav__burger-bar {
+  width: 14px;
+  height: 2px;
+  background-color: var(--color-bottom-tab-icon);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+[data-app] .bottom-nav__button--active .bottom-nav__burger-bar {
+  background-color: var(--color-bottom-tab-icon-active);
+}
+
+/* Burger badge positioning */
+[data-app] .bottom-nav__burger .bottom-nav__badge {
+  inset-block-start: -4px;
+  inset-inline-end: -8px;
+}
+
+/* ============================================
+   DESKTOP PREVIEW — HIDE BOTTOM NAV
+   Mobile-only component; hidden when app-viewport
+   container exceeds mobile breakpoint.
+   ============================================ */
+
+@container app-viewport (min-width: 768px) {
+  [data-app] .bottom-nav {
+    display: none;
+  }
+}

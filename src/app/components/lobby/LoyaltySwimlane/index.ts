@@ -1,0 +1,1 @@
+export { LoyaltySwimlane } from './LoyaltySwimlane'

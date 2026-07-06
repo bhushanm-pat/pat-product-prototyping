@@ -1,0 +1,21 @@
+import { chromium } from 'playwright'
+const OUT = 'logs/ui-overhaul-20260610_204947'
+const b = await chromium.launch({ headless: true })
+const ctx = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 980 } })
+const p = await ctx.newPage()
+await p.goto('https://chain-offer-mock.localhost:1355/game/rp_69?m=fe&b=megabonanza&w=390&vm=mobile&t=l&lp=0&rp=0', { waitUntil: 'load' })
+await p.waitForTimeout(4000)
+await p.getByTestId('mbgame-header-home-link').click()
+await p.waitForTimeout(2500)
+const later = p.getByTestId('town-event-announce-later')
+if (await later.isVisible().catch(() => false)) await later.click()
+await p.waitForTimeout(1200)
+await p.locator('.app-viewport').screenshot({ path: `${OUT}/exit-prompt.png` })
+// close prompt, open drawer
+const close = p.getByTestId('modal-close-modal')
+if (await close.isVisible().catch(() => false)) await close.click()
+await p.waitForTimeout(600)
+await p.getByTestId('mbbottom-bar-menu').click()
+await p.waitForTimeout(900)
+await p.locator('.app-viewport').screenshot({ path: `${OUT}/drawer-play-pace.png` })
+await b.close()

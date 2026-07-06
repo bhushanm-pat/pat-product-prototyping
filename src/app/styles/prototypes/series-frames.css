@@ -1,0 +1,232 @@
+/* Series Frames — earned avatar rings (pure token CSS, brand-adaptive). */
+
+[data-app] .series-frame {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 2px;
+  background:
+    radial-gradient(circle, color-mix(in oklch, var(--color-surface-elevated) 82%, transparent), transparent 68%),
+    var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 50%;
+}
+
+[data-app] .series-frame img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* Tier 1 — Finisher: solid accent ring. */
+[data-app] .series-frame--finisher {
+  background:
+    linear-gradient(var(--color-surface-elevated), var(--color-surface-elevated)) padding-box,
+    conic-gradient(
+        from 220deg,
+        var(--color-accent-secondary),
+        color-mix(in oklch, var(--color-accent-secondary) 42%, var(--color-accent-primary)),
+        var(--color-accent-secondary)
+      )
+      border-box;
+  border-color: color-mix(in oklch, var(--color-accent-secondary) 86%, transparent);
+  box-shadow: 0 0 0.32rem color-mix(in oklch, var(--color-accent-secondary) 32%, transparent);
+}
+
+/* Tier 2 — Top 10: double ring. */
+[data-app] .series-frame--top10 {
+  background:
+    linear-gradient(var(--color-surface-elevated), var(--color-surface-elevated)) padding-box,
+    conic-gradient(from 200deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-primary))
+      border-box;
+  border-color: var(--color-accent-primary);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--color-accent-primary) 35%, transparent),
+    0 0 0.52rem color-mix(in oklch, var(--color-accent-primary) 36%, transparent);
+}
+
+/* Tier 3 — Champion: glow ring. */
+[data-app] .series-frame--champion {
+  padding: 3px;
+  background:
+    radial-gradient(circle, color-mix(in oklch, var(--color-accent-primary) 20%, transparent), transparent 62%),
+    conic-gradient(
+      from 180deg,
+      var(--color-accent-primary),
+      color-mix(in oklch, var(--color-accent-secondary) 82%, var(--color-base-100)),
+      var(--color-accent-primary),
+      color-mix(in oklch, var(--color-accent-primary) 70%, var(--color-base-100)),
+      var(--color-accent-primary)
+    );
+  border-color: var(--color-accent-primary);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--color-accent-primary) 58%, transparent),
+    0 0 0.75rem color-mix(in oklch, var(--color-accent-primary) 62%, transparent);
+}
+
+/* ---------- Picker ---------- */
+
+[data-app] .series-frame-picker {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  background: color-mix(in oklch, var(--color-surface-elevated) 90%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-accent-secondary) 30%, var(--color-border-subtle));
+  border-radius: 12px;
+}
+
+[data-app] .series-frame-picker__option {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  color: var(--color-text-primary);
+  text-align: start;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+[data-app] .series-frame-picker__option--active {
+  background: color-mix(in oklch, var(--color-accent-primary) 14%, transparent);
+  border-color: color-mix(in oklch, var(--color-accent-primary) 45%, transparent);
+}
+
+[data-app] .series-frame-picker__option--locked {
+  cursor: default;
+  opacity: 0.65;
+}
+
+[data-app] .series-frame-picker__copy {
+  display: grid;
+  min-width: 0;
+}
+
+[data-app] .series-frame-picker__label {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+[data-app] .series-frame-picker__rule {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+[data-app] .series-frame-picker--compact {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+[data-app] .series-frame-picker__compact-options,
+[data-app] .series-frame-picker__locked-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+[data-app] .series-frame-picker__compact-option {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-accent-primary);
+  cursor: pointer;
+}
+
+[data-app] .series-frame-picker__compact-option--active {
+  border-color: color-mix(in oklch, var(--color-accent-primary) 64%, var(--color-border-subtle));
+  background: color-mix(in oklch, var(--color-accent-primary) 10%, transparent);
+}
+
+[data-app] .series-frame-picker__compact-option svg,
+[data-app] .series-frame-picker__locked-medal svg {
+  position: absolute;
+  inset-inline-end: -1px;
+  inset-block-end: -1px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  color: var(--color-accent-primary);
+}
+
+[data-app] .series-frame-picker__locked-medal {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  opacity: 0.62;
+}
+
+[data-app] .series-frame-picker__empty {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.58rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.42rem 0;
+  border-block-start: 1px solid color-mix(in oklch, var(--color-border-subtle) 68%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 820;
+  line-height: 1.22;
+}
+
+/* Anchored popover under the dialog header — never pushes the week-view hero
+   below the fold (frames review MEDIUM). */
+[data-app] .style-series-dialog__week {
+  position: relative;
+}
+
+[data-app] .style-series-dialog__picker-pop {
+  position: absolute;
+  z-index: 5;
+  inset-inline: 0;
+  inset-block-start: 56px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Hosts ---------- */
+
+[data-app] .style-series-dialog__identity {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+[data-app] .style-series-dialog__board-avatar {
+  flex: none;
+}
+
+[data-app] .style-series-ceremony__frame-unlock {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 900;
+  background: color-mix(in oklch, var(--color-accent-primary) 16%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 45%, transparent);
+  border-radius: 10px;
+}

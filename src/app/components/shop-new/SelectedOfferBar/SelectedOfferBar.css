@@ -1,0 +1,114 @@
+/**
+ * SelectedOfferBar - sticky thumb-reach purchase summary.
+ */
+
+[data-app] .sn-selected {
+  position: sticky;
+  inset-block-end: calc(var(--bottom-nav-height, 68px) + 18px);
+  z-index: calc(var(--z-header) - 1);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(82px, auto);
+  align-items: center;
+  gap: 8px;
+  margin: 12px 8px 0;
+  padding: 8px;
+  border: 1px solid var(--shop-new-card-border-color);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, color-mix(in oklch, var(--shop-new-gold) 10%, transparent), transparent 46%),
+    color-mix(in oklch, var(--color-shop-card-bg) 88%, var(--color-base-0));
+  box-shadow:
+    0 10px 28px color-mix(in oklch, var(--color-base-0) 48%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+[data-app][data-brand='jackpota'] .sn-selected {
+  border-radius: 8px;
+}
+
+[data-app] .sn-selected__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 12%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  color: var(--color-base-70);
+  cursor: pointer;
+}
+
+[data-app] .sn-selected__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+[data-app] .sn-selected__eyebrow {
+  color: var(--shop-new-sc-text-color);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-selected__amount {
+  overflow: hidden;
+  color: var(--shop-new-gold);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .sn-selected__meta {
+  overflow: hidden;
+  color: var(--color-base-60);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .sn-selected__buy {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 82px;
+  min-block-size: 44px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: var(--shop-new-buy-radius);
+  background: var(--shop-new-buy-bg);
+  color: var(--shop-new-buy-color);
+  box-shadow: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+[data-app] .sn-selected__cart {
+  margin-block-end: 1px;
+}
+
+[data-app] .sn-selected__buy-action {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-selected__buy-price {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}

@@ -1,0 +1,1 @@
+export { CardCollectionsList } from './CardCollectionsList'

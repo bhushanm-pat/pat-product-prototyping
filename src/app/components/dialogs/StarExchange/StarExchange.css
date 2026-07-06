@@ -1,0 +1,642 @@
+/* ═══════════════════════════════════════════════════
+   StarExchange — PlayFame-themed pack exchange dialog
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Root ─── */
+
+[data-app] .pf-star-exchange {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 20px;
+  background: color-mix(in oklch, var(--color-surface-card, var(--color-base-0)) 92%, transparent) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in oklch, var(--color-border-subtle, var(--color-base-100)) 70%, transparent);
+}
+
+[data-app] .pf-star-exchange__close-btn {
+  z-index: 20 !important;
+  background-color: color-mix(in oklch, var(--color-base-0) 50%, transparent) !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(4px);
+  color: var(--color-base-100) !important;
+}
+
+[data-app] .pf-star-exchange__inner {
+  position: relative;
+}
+
+/* ─── Flying star particles (recycle → header) ─── */
+
+[data-app] .pf-star-exchange__flying-star {
+  position: absolute;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform, opacity;
+
+  & img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px oklch(from var(--color-star-glow) l c h / 80%));
+  }
+
+  /* Shooting-star trail */
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 60%;
+    inline-size: 250%;
+    block-size: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(from var(--color-star-glow) l c h / 30%) 30%,
+      oklch(from var(--color-star-gold) l c h / 70%) 100%
+    );
+    border-radius: 2px;
+    filter: blur(1.5px);
+  }
+}
+
+/* ─── +N number pop on balance ─── */
+
+[data-app] .pf-star-exchange__balance-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+[data-app] .pf-star-exchange__number-pop {
+  position: absolute;
+  inset-inline-end: -44px;
+  inset-block-start: -2px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--star-light);
+  text-shadow: 0 0 14px oklch(from var(--color-star-glow) l c h / 60%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ─── Hero header (background image + transparent overlay) ─── */
+
+[data-app] .pf-star-exchange__hero {
+  position: relative;
+  block-size: 150px;
+  overflow: hidden;
+}
+
+[data-app] .pf-star-exchange__hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/dialogs/star-exchange-hero.webp') center / cover no-repeat;
+  opacity: 0.8;
+}
+
+[data-app] .pf-star-exchange__hero-particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, oklch(from var(--color-star-gold) l c h / 70%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 20%, oklch(from var(--color-star-cyan) l c h / 50%) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 65%, oklch(from var(--color-star-gold) l c h / 60%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 55%, oklch(from var(--color-star-blue) l c h / 40%) 50%, transparent 100%),
+    radial-gradient(2px 2px at 15% 70%, oklch(from var(--color-star-gold) l c h / 50%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 60% 15%, oklch(from var(--color-star-gold) l c h / 40%) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 40%, oklch(from var(--color-star-gold-warm) l c h / 50%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 35% 85%, oklch(from var(--color-star-blue) l c h / 35%) 50%, transparent 100%);
+  animation: pf-star-exchange-twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes pf-star-exchange-twinkle {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+[data-app] .pf-star-exchange__hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  gap: 2px;
+}
+
+/* ─── Large premium star with glow pulse ─── */
+
+[data-app] .pf-star-exchange__star-glow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, oklch(from var(--color-star-glow) l c h / 35%) 0%, transparent 70%);
+    animation: pf-star-exchange-glow-pulse 3s ease-in-out infinite;
+  }
+}
+
+[data-app] .pf-star-exchange__star-icon {
+  inline-size: 60px;
+  block-size: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 12px oklch(from var(--color-star-glow) l c h / 50%));
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes pf-star-exchange-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ─── Balance display ─── */
+
+[data-app] .pf-star-exchange__balance-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+[data-app] .pf-star-exchange__balance {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--color-base-100);
+  line-height: 1;
+  text-shadow:
+    0 2px 4px color-mix(in oklch, var(--color-base-10) 80%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-base-10) 40%, transparent);
+  -webkit-text-stroke: 1px color-mix(in oklch, var(--color-base-10) 30%, transparent);
+}
+
+[data-app] .pf-star-exchange__balance-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: color-mix(in oklch, var(--color-base-100) 85%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 1px 3px color-mix(in oklch, var(--color-base-10) 70%, transparent);
+  margin-block-start: 2px;
+}
+
+/* ─── Body ─── */
+
+[data-app] .pf-star-exchange__body {
+  padding: 16px;
+  background: color-mix(in oklch, var(--color-surface-card, var(--color-base-0)) 86%, transparent);
+}
+
+/* ─── Quick Recycle card ─── */
+
+[data-app] .pf-star-exchange__recycle-card {
+  margin-block-end: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--color-surface-elevated, var(--color-base-5)) 82%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-border-subtle, var(--color-base-20)) 72%, transparent);
+  transition: opacity 0.8s ease-out;
+
+  &--done {
+    opacity: 0.4;
+  }
+}
+
+[data-app] .pf-star-exchange__recycle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 6px;
+}
+
+[data-app] .pf-star-exchange__recycle-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+[data-app] .pf-star-exchange__recycle-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--star-light);
+
+  & img {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}
+
+[data-app] .pf-star-exchange__recycle-summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-block-end: 10px;
+}
+
+[data-app] .pf-star-exchange__recycle-cta {
+  inline-size: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gradient-cta);
+  color: var(--color-base-100);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--color-album-accent-deep, var(--color-cyan-600)) 30%, transparent);
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &--disabled,
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: var(--color-base-20);
+    box-shadow: none;
+  }
+}
+
+/* ─── Section title ─── */
+
+[data-app] .pf-star-exchange__section-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-block-end: 12px;
+}
+
+/* ─── Pack cards grid ─── */
+
+[data-app] .pf-star-exchange__packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: 10px;
+  padding-block-end: 16px;
+}
+
+[data-app] .pf-star-exchange__pack-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px 10px;
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--color-surface-elevated, var(--color-base-5)) 82%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-border-subtle, var(--color-base-20)) 72%, transparent);
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: color-mix(in oklch, var(--color-border-strong, var(--color-base-20)) 72%, transparent);
+  }
+}
+
+[data-app] .pf-star-exchange__pack-img {
+  inline-size: 56px;
+  block-size: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px color-mix(in oklch, var(--color-base-0) 40%, transparent));
+}
+
+[data-app] .pf-star-exchange__pack-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  text-align: center;
+  line-height: 1.2;
+}
+
+[data-app] .pf-star-exchange__pack-cards {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+[data-app] .pf-star-exchange__pack-price {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--star-light);
+
+  & img {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  &--insufficient {
+    color: var(--color-pink-600);
+  }
+}
+
+/* ─── Info toggle ─── */
+
+[data-app] .pf-star-exchange__info-toggle {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklch, var(--color-base-100) 25%, transparent);
+  background: color-mix(in oklch, var(--color-base-0) 20%, transparent);
+  color: color-mix(in oklch, var(--color-base-100) 60%, transparent);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+
+  &:hover {
+    background: color-mix(in oklch, var(--color-base-0) 40%, transparent);
+    border-color: color-mix(in oklch, var(--color-base-100) 45%, transparent);
+  }
+}
+
+/* ─── Info panel (collapsible) ─── */
+
+[data-app] .pf-star-exchange__info {
+  overflow: hidden;
+  margin-block-start: 4px;
+}
+
+[data-app] .pf-star-exchange__info-inner {
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--color-surface-elevated, var(--color-base-5)) 82%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-border-subtle, var(--color-base-20)) 72%, transparent);
+}
+
+[data-app] .pf-star-exchange__info-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-block-end: 12px;
+}
+
+[data-app] .pf-star-exchange__info-section {
+  margin-block-end: 12px;
+
+  &:last-child {
+    margin-block-end: 0;
+  }
+}
+
+[data-app] .pf-star-exchange__info-heading {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-album-accent-bright, var(--color-cyan-bright));
+  margin-block-end: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-app] .pf-star-exchange__info-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+
+[data-app] .pf-star-exchange__info-rates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-app] .pf-star-exchange__info-rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--color-surface-card, var(--color-base-5)) 82%, transparent);
+}
+
+[data-app] .pf-star-exchange__info-rarity {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+[data-app] .pf-star-exchange__info-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--star-light);
+
+  & img {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}
+
+/* ─── Empty state ─── */
+
+[data-app] .pf-star-exchange__empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ─── Wild Horseshoe premium row (wild-enabled album only) ─── */
+
+[data-app] .pf-star-exchange__wild {
+  position: relative;
+  margin-block-end: 12px;
+}
+
+[data-app] .pf-star-exchange__wild-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 84px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    color-mix(
+      in oklch,
+      var(--color-album-accent-deep, var(--color-surface-elevated)) 45%,
+      var(--color-surface-elevated)
+    ),
+    var(--color-surface-elevated)
+  );
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 50%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-art {
+  inline-size: 56px;
+  block-size: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex: none;
+}
+
+[data-app] .pf-star-exchange__wild-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+[data-app] .pf-star-exchange__wild-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--color-album-accent-bright, var(--color-text-primary));
+}
+
+[data-app] .pf-star-exchange__wild-copy {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: color-mix(in oklch, var(--color-text-primary) 88%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-meta {
+  font-size: 10px;
+  font-weight: 700;
+  color: color-mix(in oklch, var(--color-text-primary) 72%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: none;
+}
+
+[data-app] .pf-star-exchange__wild-price {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--color-album-accent-bright, var(--color-accent-primary));
+}
+
+[data-app] .pf-star-exchange__wild-buy {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  color: var(--color-surface-base);
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+}
+
+[data-app] .pf-star-exchange__wild-reason {
+  max-inline-size: 124px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: end;
+  line-height: 1.3;
+  color: color-mix(in oklch, var(--color-text-primary) 78%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in oklch, var(--color-surface-base) 72%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-sheet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  inline-size: min(100%, 300px);
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--color-surface-elevated);
+  border: 1px solid color-mix(in oklch, var(--color-album-accent, var(--color-accent-primary)) 45%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-sheet-art {
+  inline-size: 96px;
+  block-size: 96px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+[data-app] .pf-star-exchange__wild-sheet-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--color-text-primary);
+}
+
+[data-app] .pf-star-exchange__wild-sheet-text {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: color-mix(in oklch, var(--color-text-primary) 82%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-sheet-actions {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 6px;
+  inline-size: 100%;
+}
+
+[data-app] .pf-star-exchange__wild-sheet-actions > button {
+  flex: 1;
+  block-size: 40px;
+  border: none;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+[data-app] .pf-star-exchange__wild-secondary {
+  color: var(--color-text-primary);
+  background: color-mix(in oklch, var(--color-text-primary) 14%, transparent);
+}
+
+[data-app] .pf-star-exchange__wild-primary {
+  color: var(--color-surface-base);
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary-75));
+}

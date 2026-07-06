@@ -1,0 +1,83 @@
+/**
+ * SpecialOffersSection - one featured package above the core grid.
+ */
+
+[data-app] .sn-specials {
+  padding-block: 12px 8px;
+}
+
+[data-app] .sn-specials__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 8px;
+  padding-inline: 8px;
+}
+
+[data-app] .sn-specials__title {
+  margin: 0;
+  color: var(--color-base-100);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+[data-app] .sn-specials__trust {
+  flex-shrink: 0;
+  color: var(--shop-new-sc-text-color);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-app] .sn-specials__stack {
+  display: grid;
+  gap: 10px;
+  padding-inline: 8px;
+}
+
+[data-app] .sn-specials__hero,
+[data-app] .sn-specials__secondary > *,
+[data-app] .sn-specials__secondary > * > * {
+  display: flex;
+  min-inline-size: 0;
+}
+
+[data-app] .sn-specials__hero > * {
+  flex: 1;
+}
+
+[data-app] .sn-specials__secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container shop-page (inline-size < 430px) {
+  [data-app] .sn-specials {
+    padding-block: 8px 6px;
+  }
+
+  [data-app] .sn-specials__header {
+    gap: 6px;
+    margin-block-end: 6px;
+  }
+
+  [data-app] .sn-specials__title {
+    font-size: clamp(1rem, 5.2cqi, 1.125rem);
+  }
+
+  [data-app] .sn-specials__trust {
+    font-size: 0.66rem;
+  }
+
+  [data-app] .sn-specials__stack {
+    gap: 8px;
+    padding-inline: 6px;
+  }
+}

@@ -1,0 +1,297 @@
+/**
+ * Tailwind CSS v4 Theme Configuration
+ *
+ * This file defines the Tailwind theme tokens.
+ * Actual CSS variable values are scoped in:
+ * - src/app/styles/ for [data-app]
+ * - src/demo-ui/styles/ for [data-demo-ui]
+ *
+ * @see docs/meta/styleguide.md for Modern CSS Standard requirements
+ */
+
+@import 'tailwindcss';
+
+/* ============================================
+   THEME CONFIGURATION - @theme directive
+   ============================================
+   These define Tailwind utility class mappings.
+   Actual values come from scoped CSS variables.
+*/
+
+@theme {
+  /* ===== COLOR TOKENS (registration only) =====
+   * Neutral placeholders for Tailwind utility generation.
+   * Actual visual values are defined per-brand in:
+   *   - src/app/styles/tokens-playfame.css
+   *   - src/app/styles/tokens-megabonanza.css
+   */
+
+  /* Base achromatic scale */
+  --color-base-0: oklch(0% 0 0);
+  --color-base-5: oklch(7% 0 0);
+  --color-base-10: oklch(15% 0 0);
+  --color-base-20: oklch(27% 0 0);
+  --color-base-25: oklch(34% 0 0);
+  --color-base-30: oklch(40% 0 0);
+  --color-base-40: oklch(50% 0 0);
+  --color-base-50: oklch(60% 0 0);
+  --color-base-60: oklch(68% 0 0);
+  --color-base-70: oklch(76% 0 0);
+  --color-base-80: oklch(84% 0 0);
+  --color-base-90: oklch(92% 0 0);
+  --color-base-95: oklch(96% 0 0);
+  --color-base-100: oklch(100% 0 0);
+
+  /* Accent scale */
+  --color-cyan-50: oklch(94% 0 0);
+  --color-cyan-400: oklch(90% 0 0);
+  --color-cyan-500: oklch(72% 0 0);
+  --color-cyan-600: oklch(52% 0 0);
+  --color-cyan-bright: oklch(86% 0 0);
+
+  /* Green scale */
+  --color-green-400: oklch(92% 0 0);
+  --color-green-500: oklch(78% 0 0);
+  --color-green-600: oklch(60% 0 0);
+
+  /* Action scale */
+  --color-pink-400: oklch(68% 0 0);
+  --color-pink-500: oklch(72% 0 0);
+  --color-pink-600: oklch(52% 0 0);
+
+  /* Status */
+  --color-error: oklch(62% 0 0);
+  --color-success: oklch(75% 0 0);
+  --color-info: oklch(62% 0 0);
+  --color-warning: oklch(68% 0 0);
+
+  /* Timer */
+  --color-timer-offer-chain: oklch(55% 0 0);
+
+  /* Tournament */
+  --color-tournament-card-border: oklch(52% 0 0);
+  --color-tournament-gradient-start: oklch(28% 0 0);
+  --color-tournament-gradient-end: oklch(12% 0 0);
+  --color-tournament-status-running: oklch(68% 0 0);
+  --color-tournament-status-upcoming: oklch(88% 0 0);
+  --color-tournament-status-ended: oklch(83% 0 0);
+  --color-tournament-timer-bg: oklch(92% 0 0);
+  --color-tournament-position-bg: oklch(88% 0 0);
+  --color-tournament-position-text: oklch(18% 0 0);
+  --color-tournament-widget-bg: oklch(28% 0 0 / 0.9);
+  --color-tournament-finished-overlay: oklch(10% 0 0);
+  --color-tournament-limits-bg: oklch(0% 0 0 / 0.2);
+  --color-tournament-stats-label: oklch(100% 0 0 / 0.6);
+  --color-tournament-modal-bg: oklch(30% 0 0);
+  --color-tournament-slider-bg: oklch(35% 0 0);
+  --color-tournament-slider-active: oklch(78% 0 0);
+  --color-tournament-slider-active-text: oklch(22% 0 0);
+
+  /* Surface */
+  --color-surface-canvas: oklch(0% 0 0);
+  --color-surface-app: oklch(10% 0 0);
+  --color-surface-base: oklch(20% 0 0);
+  --color-surface-elevated: oklch(28% 0 0);
+  --color-surface-card: oklch(20% 0 0);
+  --color-surface-header: oklch(12% 0 0);
+  --color-surface-overlay: oklch(18% 0 0 / 0.55);
+
+  /* Border */
+  --color-border-default: oklch(42% 0 0);
+  --color-border-subtle: oklch(28% 0 0);
+  --color-border-focus: oklch(90% 0 0);
+  --color-border-success: oklch(92% 0 0);
+  --color-border-error: oklch(62% 0 0);
+
+  /* Text */
+  --color-text-primary: oklch(91% 0 0);
+  --color-text-secondary: oklch(84% 0 0);
+  --color-text-muted: oklch(78% 0 0);
+  --color-text-accent: oklch(86% 0 0);
+  --color-text-success: oklch(92% 0 0);
+  --color-text-error: oklch(62% 0 0);
+
+  /* Currency */
+  --color-gold: oklch(90% 0 0);
+
+  /* Typography (overridden per-brand) */
+  --font-display: 'Lato', 'Helvetica', 'Arial', sans-serif;
+  --font-body: 'Lato', 'Helvetica', 'Arial', sans-serif;
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 200px;
+  --radius-button: 20px;
+  --radius-full: 9999px;
+
+  /* ===== CONTAINER ===== */
+  --container-md: 25.875rem;
+
+  /* ===== Z-INDEX SCALE ===== */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 50;
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-popover: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+/* ============================================
+   GLOBAL BASE STYLES
+   ============================================ */
+
+@layer base {
+  /**
+   * Modern CSS Reset (2025/2026)
+   * Supplements Tailwind's Preflight with additional best practices
+   * @see https://www.joshwcomeau.com/css/custom-css-reset/
+   * @see https://andy-bell.co.uk/a-more-modern-css-reset/
+   */
+
+  /* 1. Use border-box sizing globally */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* 2. Remove default margin and padding */
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 3. Prevent font size inflation on mobile */
+  html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  /* 4. Set core body defaults */
+  body {
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 5. Improve media defaults */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* 6. Inherit fonts for form controls */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* 7. Avoid text overflows */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* 8. Prevent flexbox/grid children from overflowing */
+  * {
+    min-width: 0;
+  }
+
+  /* 9. Create stacking context for #root (isolates z-index) */
+  #root {
+    isolation: isolate;
+  }
+
+  /* 10. Remove list styles for lists with role="list" */
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+  }
+
+  /* 11. Balance text wrapping on headings (modern browsers) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  /* 12. Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ============================================
+   CUSTOM UTILITIES
+   ============================================ */
+
+/* Container query utilities */
+@utility container-card {
+  container-type: inline-size;
+  container-name: card;
+}
+
+@utility container-dialog {
+  container-type: inline-size;
+  container-name: dialog;
+}
+
+/* Hide scrollbars while keeping scroll functionality */
+@utility scrollbar-hide {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Webkit scrollbar hide - must be separate due to pseudo-element */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
+}
+
+@utility mask-linear-fade {
+  mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent);
+}
+
+/* ============================================
+   SCOPED STYLE IMPORTS
+   ============================================ */
+
+/* Backoffice styles - scoped to [data-bo] */
+@import '../backoffice/theme/theme.css';
+
+/* App styles - scoped to [data-app] */
+@import '../app/styles/index.css';
+
+/* Demo UI styles - scoped to [data-demo-ui] */
+@import '../demo-ui/styles/index.css';

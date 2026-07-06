@@ -1,0 +1,35 @@
+.textXs {
+  font-size: var(--text-xs);
+}
+.textSm {
+  font-size: var(--text-sm);
+}
+.textMd {
+  font-size: var(--text-md);
+}
+.textLg {
+  font-size: var(--text-lg);
+}
+.textXl {
+  font-size: var(--text-xl);
+}
+.text2xl {
+  font-size: var(--text-2xl);
+}
+
+.textMuted {
+  color: var(--ink-3);
+}
+.textSubtle {
+  color: var(--ink-4);
+}
+.textStrong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.textDanger {
+  color: var(--danger);
+}
+.textMono {
+  font-family: var(--mono);
+}

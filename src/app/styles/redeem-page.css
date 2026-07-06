@@ -1,0 +1,522 @@
+/**
+ * Redeem Page Styles (Full Page, Not Dialog)
+ *
+ * PRODUCTION REFERENCE:
+ * - frontend/payment-ui/libs/apps/redeem/src/feature/withdraw-dialog/src/lib/styles.module.scss
+ * - frontend/payment-ui/libs/brands/playfame/src/lib/styles/theme.module.scss
+ * - frontend/payment-ui/libs/brands/playfame/src/lib/styles/mixins.scss
+ * - frontend/payment-ui/libs/brands/playfame/src/lib/styles/modules/redeem/main-redeem-button.module.scss
+ * - frontend/payment-ui/libs/brands/playfame/src/lib/styles/modules/redeem/redeem-list-items.module.scss
+ * - frontend/payment-ui/libs/apps/redeem/src/feature/withdraw-dialog/src/feature/redeemable-options/src/shared/ui/container/src/lib/styles.module.scss
+ * - frontend/payment-ui/libs/apps/redeem/src/feature/withdraw-dialog/src/feature/redeemable-options/src/feature/prizeout/src/lib/prizeout-button/styles.module.scss
+ *
+ * PLAYFAME THEME TOKENS (from production):
+ * --withdraw-background: var(--brandBase2)
+ * --withdraw-background-mb: var(--brandBase2)
+ * --redeem-card-background: var(--base5)
+ * --redeem-main-dialog-divider-border: none  <-- NO BORDERS on cards
+ * --redeem-border-card-radius: (default 8px)
+ * --redeem-method-image-margin: -12px auto 0px
+ * --redeem-main-dialog-option-button-border-radius: 50px
+ * --redeem-main-dialog-option-button-text-transform: uppercase
+ * --redeem-main-dialog-option-font-weight: var(--font-weight-900)
+ * --redeem-main-dialog-option-padding: 14px 14.5px
+ * --redeem-main-dialog-option-button-font-size: 0.75rem
+ * --redeem-main-dialog-option-button-color: var(--base100)
+ * --redeem-default-button-height: 50px
+ *
+ * Uses PlayFame theme tokens from tokens.css
+ */
+
+/* ===== Full Page Container ===== */
+/* Production: .root at max-width: $xs - full page, no border-radius */
+[data-app] .redeem-page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+  background: var(--color-surface-canvas, var(--color-base-0));
+  color: var(--color-text-primary, var(--color-base-100));
+}
+
+/* ===== Mobile Header with Back Button ===== */
+/* Production: caption at mobile - relative position, back button visible */
+[data-app] .redeem-page__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
+  padding: 0 var(--spacing-md);
+  /* Production: --redeemHeaderBg - transparent in PlayFame */
+  background: transparent;
+}
+
+[data-app] .redeem-page__back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Production: margin: 0 12px 0 0 - so 12px margin-right */
+  margin-inline-end: 12px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+[data-app] .redeem-page__back-button:hover {
+  opacity: 0.8;
+}
+
+/* Production PlayFame: backButtonHeight: 16, backButtonWidth: 16 */
+[data-app] .redeem-page__back-button img {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+[data-app] .redeem-page__title {
+  margin: 0;
+  color: var(--color-text-primary, var(--color-base-100));
+  /* Production: --redeem-caption-title-font-weight: var(--default-font-weight) = 700 */
+  font-weight: 700;
+  /* Production: --redeem-caption-title-font-size-mobile: 1.25rem */
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: start;
+}
+
+/* ===== Scrollable Content Area ===== */
+/* Production: .content has padding and overflow */
+[data-app] .redeem-page__content {
+  flex-grow: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== Logo ===== */
+/* Production PlayFame: .logo { margin: 18px 12px 0 } on mobile */
+/* Production: order: -1 moves logo above header in flex container */
+[data-app] .redeem-page__logo {
+  order: -1;
+  margin: 18px 12px 0;
+  /* Production logos are left-aligned */
+  text-align: start;
+}
+
+/* Same approach as header.css - height auto, width auto, object-fit contain */
+[data-app] .redeem-page__logo img {
+  width: auto;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* ===== Body Content ===== */
+/* Production: .content padding: var(--redeem-modal-inner-padding, 12px) on mobile */
+[data-app] .redeem-page__body {
+  /* Production mobile: padding 12px */
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* ===== Balance Description Section ===== */
+/* Production: --redeem-card-background: var(--base5), NO border */
+[data-app] .redeem-balance-description {
+  background: var(--color-surface-card, var(--color-base-5));
+  /* Production: --redeem-border-card-radius default 8px */
+  border-radius: 8px;
+  padding: var(--spacing-md);
+  /* Production PlayFame: --redeem-main-dialog-divider-border: none - NO BORDER */
+}
+
+[data-app] .redeem-balance-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin-block-end: var(--spacing-md);
+}
+
+[data-app] .redeem-balance-row:last-child {
+  margin-block-end: 0;
+}
+
+[data-app] .redeem-balance-value {
+  font-weight: 500;
+  color: var(--color-text-primary, var(--color-base-100));
+}
+
+[data-app] .redeem-balance-value--redeemable {
+  /* Production PlayFame: --redeem-main-dialog-sc-color: var(--sc-text-color) = #C6FF77 */
+  color: var(--color-sc);
+}
+
+/* ===== Crypto Info Banner ===== */
+/* Production: same styling as balance description - no borders */
+[data-app] .redeem-crypto-info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-surface-card, var(--color-base-5));
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary, var(--color-base-70));
+  /* NO BORDER - PlayFame production */
+}
+
+[data-app] .redeem-crypto-info__icon {
+  flex-shrink: 0;
+  color: var(--color-cyan-500);
+}
+
+/* ===== Redemption Options Grid ===== */
+/* Production: .paymentWayRow uses grid with 50% columns and 12px gap */
+[data-app] .redeem-options {
+  display: grid;
+  /* Production: grid-auto-columns: calc(50% - $gap/2) where $gap: 12px */
+  grid-template-columns: repeat(2, 1fr);
+  /* Production: $gap: 12px */
+  gap: 12px;
+  /* Production: .paymentWay has margin-top: 32px */
+  margin-block-start: 32px;
+  text-align: center;
+  /* Ensure both cards have equal heights */
+  align-items: stretch;
+}
+
+/* ===== Individual Redemption Option Card ===== */
+/* Production: .column from container/styles.module.scss */
+[data-app] .redeem-option {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  /* Production: padding: var(--redeem-payment-way-padding-mb, 16px) */
+  padding: 16px;
+  background: var(--color-surface-card, var(--color-base-5));
+  /* Production: --redeem-border-card-radius: 8px */
+  border-radius: 8px;
+  /* Production PlayFame: --redeem-main-dialog-divider-border: none - NO BORDER */
+  /* Production: gap: var(--redeem-payment-way-gap, 0) */
+  gap: 0;
+  /* CRITICAL: overflow hidden to clip the image negative margin */
+  overflow: hidden;
+  /* Ensure cards stretch to equal height in grid */
+  height: 100%;
+}
+
+[data-app] .redeem-option--disabled {
+  /* Production: .disable has opacity: 0.5 */
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Production: .icon has margin: var(--redeem-method-image-margin, -32px auto 0) */
+/* PlayFame: --redeem-method-image-margin: -12px auto 0px */
+[data-app] .redeem-option__image {
+  /* PlayFame production: -12px auto 0px */
+  margin: -12px auto 0;
+  display: block;
+  /* Production PlayFame: redeemMethodLogoHeight: 67 */
+  width: auto;
+  height: 67px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Production: .title - font-size: 1.2rem, line-height: 1.2, margin: 8px 0 4px */
+[data-app] .redeem-option__title {
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--color-text-primary, var(--color-base-100));
+  /* Production PlayFame: --redeem-main-dialog-option-title-font-weight: var(--default-font-weight) = 700 */
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+
+/* Production: .text has line-height: 1.4, color: var(--redeem-main-dialog-option-text-color) */
+[data-app] .redeem-option__subtitle {
+  color: var(--color-text-secondary, var(--color-base-70));
+  line-height: 1.4;
+  font-size: 0.75rem;
+  margin: 0;
+  /* Production: min-height ensures consistent card alignment */
+  min-height: 42px;
+  /* Flex-grow to fill available space, pushing button & bottom text to align across cards */
+  flex-grow: 1;
+}
+
+/* Production: .btn - margin: 8px 0 12px */
+[data-app] .redeem-option__button {
+  margin: 8px 0 12px;
+}
+
+/* Custom button styles for redeem option buttons - MUST match PlayFame production */
+/* These override the Button component defaults */
+[data-app] .redeem-option__button button,
+[data-app] .redeem-option .redeem-option__button {
+  /* Production PlayFame: --redeem-main-dialog-option-button-border-radius: 50px */
+  border-radius: 50px !important;
+  /* Production PlayFame: --redeem-main-dialog-option-button-text-transform: uppercase */
+  text-transform: uppercase;
+  /* Production PlayFame: --redeem-main-dialog-option-font-weight: var(--font-weight-900) */
+  font-weight: 900;
+  /* Production PlayFame: --redeem-main-dialog-option-padding: 14px 14.5px */
+  padding: 14px 14.5px;
+  /* Production PlayFame: --redeem-main-dialog-option-button-font-size: 0.75rem */
+  font-size: 0.75rem;
+  /* Production PlayFame: --redeem-main-dialog-option-button-color: var(--base100) */
+  color: var(--color-base-100);
+  /* Production mobile: height: 50px !important (from main-redeem-button.module.scss) */
+  min-height: 50px;
+  height: auto;
+  /* Allow text to wrap in the button */
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Production: .bottomText - font-size: 0.625rem (10px) */
+[data-app] .redeem-option__min {
+  /* Production: --redeem-main-dialog-option-bottom-text-font-size: 0.625rem */
+  font-size: 0.625rem;
+  /* Production: --redeem-main-dialog-option-bottom-text-font-weight: var(--font-weight-400) */
+  font-weight: 400;
+  color: var(--color-text-secondary, var(--color-base-70));
+  margin: 0;
+}
+
+/* Production: .processingTime - paragraph-pXS-general (10px), margin-top: 6px */
+[data-app] .redeem-option__processing {
+  /* Production: @include paragraph-pXS-general = font-size: 10px */
+  font-size: 10px;
+  text-align: center;
+  margin-block-start: 6px;
+  color: var(--color-text-muted, var(--color-base-50));
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ===== Pending Redemptions Section ===== */
+[data-app] .redeem-pending {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--spacing-lg);
+  margin-block-end: var(--spacing-3xl);
+}
+
+[data-app] .redeem-pending__title {
+  font-size: 1rem;
+  margin: var(--spacing-md) 0 var(--spacing-lg);
+  color: var(--color-text-primary, var(--color-base-100));
+  font-weight: 600;
+}
+
+[data-app] .redeem-pending__empty {
+  font-size: 0.875rem;
+  background: var(--color-surface-card, var(--color-base-5));
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary, var(--color-base-70));
+  text-align: center;
+  /* NO BORDER - PlayFame production */
+}
+
+[data-app] .redeem-pending__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+[data-app] .redeem-pending__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface-card, var(--color-base-5));
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, var(--color-base-70));
+  /* NO BORDER - PlayFame production */
+}
+
+[data-app] .redeem-pending__status {
+  color: var(--color-warning);
+  text-transform: capitalize;
+}
+
+/* History button container - centers the Button component */
+[data-app] .redeem-pending__history-button-container {
+  display: flex;
+  justify-content: center;
+  /* Production PlayFame: margin: var(--spacing1d5Rem) auto var(--spacing0d5Rem) */
+  margin: 24px auto 8px;
+}
+
+/* Button styling now handled by shared Button component with variant='outline-muted' size='xs' */
+
+/* ===== Sub-Flow Containers ===== */
+[data-app] .redeem-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+}
+
+[data-app] .redeem-flow--success {
+  align-items: center;
+  text-align: center;
+}
+
+[data-app] .redeem-flow__title {
+  margin: 0;
+  color: var(--color-text-primary, var(--color-base-100));
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+[data-app] .redeem-flow__description {
+  margin: 0;
+  color: var(--color-text-secondary, var(--color-base-70));
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+[data-app] .redeem-flow__input {
+  padding: var(--spacing-md);
+  background: var(--color-surface-card, var(--color-base-5));
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary, var(--color-base-100));
+  font-size: 1rem;
+}
+
+[data-app] .redeem-flow__input::placeholder {
+  color: var(--color-text-muted, var(--color-base-30));
+}
+
+[data-app] .redeem-flow__input:focus {
+  outline: none;
+  border-color: var(--color-cyan-400);
+}
+
+[data-app] .redeem-flow__input--otp {
+  text-align: center;
+  letter-spacing: 8px;
+  font-size: 1.5rem;
+}
+
+[data-app] .redeem-flow__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+[data-app] .redeem-flow__widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-secondary, var(--color-base-40));
+  font-weight: 600;
+}
+
+[data-app] .redeem-flow__widget-logo {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+[data-app] .redeem-flow__banks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+[data-app] .redeem-flow__bank-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-surface-card, var(--color-base-5));
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary, var(--color-base-100));
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+[data-app] .redeem-flow__bank-item:hover {
+  border-color: var(--color-border-strong);
+}
+
+[data-app] .redeem-flow__bank-logo {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+[data-app] .redeem-flow__last-used {
+  color: var(--color-text-muted, var(--color-base-30));
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+[data-app] .redeem-flow__add-link {
+  background: none;
+  border: none;
+  color: var(--color-text-accent, var(--color-cyan-400));
+  font-size: 0.875rem;
+  text-align: center;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+}
+
+[data-app] .redeem-flow__add-link:hover {
+  text-decoration: underline;
+}
+
+[data-app] .redeem-flow__confirm-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  background: var(--color-surface-card, var(--color-base-5));
+  border-radius: var(--radius-sm);
+  /* NO BORDER - PlayFame production */
+}
+
+[data-app] .redeem-flow__confirm-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-primary, var(--color-base-100));
+  font-size: 0.875rem;
+}
+
+[data-app] .redeem-flow__confirm-value {
+  font-weight: 600;
+  color: var(--color-text-accent, var(--color-base-40));
+}
+
+[data-app] .redeem-flow__note {
+  margin: 0;
+  color: var(--color-text-muted, var(--color-base-30));
+  font-size: 0.75rem;
+  text-align: center;
+  font-style: italic;
+}
+
+[data-app] .redeem-flow__success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-green-500), var(--color-green-600));
+  color: var(--color-base-100);
+  font-size: 24px;
+  font-weight: bold;
+}

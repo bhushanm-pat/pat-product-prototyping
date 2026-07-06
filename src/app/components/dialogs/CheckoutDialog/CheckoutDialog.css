@@ -1,0 +1,551 @@
+/**
+ * CheckoutDialog Styles
+ *
+ * Shared "Quick Purchase" checkout flow matching production QuickPurchaseDialog.
+ * Layout: title bar → offer tile → divider → payment method → pay button → legal text.
+ * State screens: in-progress spinner, success checkmark, failed X.
+ *
+ * @see frontend/b2-playfame-ui/src/dialogs/QuickPurchaseDialog/
+ */
+
+/* ============================================
+   ROOT
+   Production: padding calc(var(--spacing) * 4), border-radius var(--radius-lg) top on mobile
+   ============================================ */
+
+[data-app] .qp {
+  padding: 16px; /* production calc(var(--spacing) * 4) = 16px */
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+[data-app] .qp-shell {
+  overflow: hidden;
+  border: var(--border-thin) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+}
+
+[data-app][data-brand='megabonanza'] .qp-shell,
+[data-app][data-brand='jackpota'] .qp-shell {
+  border-color: var(--shop-new-card-border-color);
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--shop-new-gold) 5%, transparent), transparent 44%),
+    var(--color-surface-elevated);
+}
+
+/* ============================================
+   TITLE BAR
+   Production TitleWithCloseButton: flex row, "Quick Purchase" + close btn (32x32 circle)
+   ============================================ */
+
+[data-app] .qp__title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  margin-block-end: 0;
+}
+
+[data-app] .qp__title-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+[data-app] .qp__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-base-100);
+  line-height: 1.3;
+}
+
+[data-app] .qp__subtitle {
+  color: var(--shop-new-gold);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+[data-app] .qp__close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px; /* production calc(var(--spacing) * 8) = 32px */
+  block-size: 32px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  color: var(--color-base-60);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+  flex-shrink: 0;
+}
+
+[data-app] .qp__close-btn:hover {
+  background-color: var(--color-base-10);
+}
+
+/* ============================================
+   DIVIDER
+   Production .divider: 1px solid var(--base-10), margin-block 12px
+   ============================================ */
+
+[data-app] .qp__divider {
+  block-size: 1px;
+  inline-size: 100%;
+  background: var(--color-base-10);
+  margin-block: 12px; /* production calc(var(--spacing) * 3) = 12px */
+}
+
+/* ============================================
+   OFFER TILE
+   Production Offer: flex row, bg var(--base-5), border 3px solid var(--base-5),
+   border-radius var(--radius-lg), padding 16px, gap 8px
+   Active: border-color var(--base-40)
+   ============================================ */
+
+[data-app] .qp__offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  inline-size: 100%;
+  padding: 16px; /* production calc(var(--spacing) * 4) */
+  background: var(--color-base-5); /* production var(--base-5) */
+  border-radius: var(--radius-lg);
+  gap: 8px; /* production calc(var(--spacing) * 2) */
+  border: 3px solid var(--color-base-5); /* production border-color: var(--base-5) */
+  color: var(--color-base-100);
+}
+
+/* Label section: GC amount */
+[data-app] .qp__offer-label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+[data-app] .qp__offer-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-base-100);
+  line-height: 1.2;
+}
+
+/* Features list: SC, Live Chat, Exclusive GC Games — separated by left border */
+[data-app] .qp__offer-features {
+  border-inline-start: 1px solid var(--color-base-30); /* production border-left: 1px solid var(--base-30) */
+  padding-inline-start: 16px; /* production padding-left: 16px */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-app] .qp__offer-feature {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* production gap: 4px */
+}
+
+[data-app] .qp__offer-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 12px; /* production width: 12px */
+  block-size: 12px;
+}
+
+[data-app] .qp__offer-feature-icon img {
+  inline-size: 12px;
+  object-fit: contain;
+}
+
+[data-app] .qp__offer-feature-text {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-base-60);
+  white-space: nowrap;
+}
+
+/* Price section: old price strikethrough + current price */
+[data-app] .qp__offer-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-base-60);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+[data-app] .qp__offer-old-price {
+  font-size: 11px;
+  text-decoration: line-through;
+  text-transform: capitalize;
+  color: var(--color-base-60);
+}
+
+[data-app] .qp__offer-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-base-100);
+}
+
+/* ============================================
+   EXPRESS PAY (§7.4 two-tap checkout)
+   White wallet button per Apple dark-sheet guideline + reassurance note
+   ============================================ */
+
+[data-app] .qp__express {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  inline-size: 100%;
+}
+
+[data-app] .qp__express-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  inline-size: 100%;
+  min-block-size: 46px;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-base-100);
+  color: var(--color-base-0);
+  font-family: -apple-system, var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .qp__express-btn:focus-visible {
+  outline: 2px solid var(--color-gc);
+  outline-offset: 2px;
+}
+
+[data-app] .qp__express-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-app] .qp__express-note {
+  font-size: 11px;
+  color: var(--color-base-50);
+}
+
+[data-app] .qp__pay-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  margin-block: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-base-50);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-app] .qp__pay-divider::before,
+[data-app] .qp__pay-divider::after {
+  content: '';
+  flex: 1;
+  block-size: 1px;
+  background: var(--color-base-10);
+}
+
+/* ============================================
+   PAYMENT METHOD SECTION
+   Production: label "Select payment method" + card selector dropdown + CVV input + "Pay Now" button
+   ============================================ */
+
+[data-app] .qp__payment {
+  inline-size: 100%;
+}
+
+[data-app] .qp__payment-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-base-60);
+  padding-block-end: 6px; /* production label padding: 0 0 6px */
+}
+
+/* Card selector: bg var(--base-10), rounded, shows card icon + masked number + expiry */
+[data-app] .qp__card-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+}
+
+[data-app] .qp__card-select {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  padding: 8px 10px;
+  block-size: 48px; /* production height: calc(var(--spacing) * 12) = 48px */
+  border-radius: 32px; /* production border-radius: 32px */
+  background: var(--color-base-10); /* production background: var(--base-10) */
+  border: 1px solid color-mix(in oklch, var(--shop-new-gold) 18%, transparent);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .qp__card-select:hover {
+  background: var(--color-base-20); /* production &:hover background: var(--base-30) */
+}
+
+[data-app] .qp__card-brand {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--color-base-100);
+  background: linear-gradient(135deg, var(--color-info), var(--color-cyan-600));
+  padding: 3px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+[data-app] .qp__card-number {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-base-70);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .qp__card-expiry {
+  display: none;
+}
+
+[data-app] .qp__card-change {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--shop-new-gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+[data-app] .qp__card-chevron {
+  color: var(--shop-new-gold);
+  flex: 0 0 auto;
+}
+
+/* CVV input */
+[data-app] .qp__cvv-input {
+  max-inline-size: 70px;
+}
+
+[data-app] .qp__cvv-input input {
+  inline-size: 100%;
+  block-size: 48px;
+  padding: 0 12px;
+  background: var(--color-base-10); /* production background: var(--base-10) */
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--radius-md);
+  color: var(--color-base-100);
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+}
+
+[data-app] .qp__cvv-input input:focus-visible {
+  border-color: var(--input-focus-border-color);
+}
+
+[data-app] .qp__cvv-input input::placeholder {
+  color: var(--color-base-40);
+}
+
+[data-app] .qp__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-start: 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in oklch, var(--shop-new-gold) 14%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--color-base-10) 70%, transparent);
+}
+
+[data-app] .qp__summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-base-70);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+[data-app] .qp__summary-row b {
+  color: var(--color-base-100);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+[data-app] .qp__summary-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--shop-new-gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Pay Now button */
+[data-app] .qp__pay-btn {
+  inline-size: 100%;
+  block-size: 50px; /* production height: 50px */
+  margin-block: 12px 8px;
+  font-size: 14px; /* production font-size: 14px */
+  font-weight: 900; /* production font-weight: 900 */
+  text-transform: none;
+}
+
+[data-app][data-brand='megabonanza'] .qp__pay-btn,
+[data-app][data-brand='jackpota'] .qp__pay-btn,
+[data-app][data-brand='megabonanza'] .qp__state-btn,
+[data-app][data-brand='jackpota'] .qp__state-btn {
+  border: 0;
+  background: var(--shop-new-buy-bg);
+  background-image: none;
+  color: var(--shop-new-daily-btn-color);
+  box-shadow: none;
+}
+
+/* ============================================
+   LEGAL TEXT
+   Production .noPurchaseNecessary: font-size 10px, line-height 14px,
+   margin calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2), color var(--base-90),
+   text-align center, font-weight 600
+   ============================================ */
+
+[data-app] .qp__legal {
+  font-size: 10px; /* production font-size: 10px */
+  line-height: 14px; /* production line-height: 14px */
+  margin-block: 16px 8px; /* production margin: calc(var(--spacing)*4) 0 calc(var(--spacing)*2) */
+  color: var(--color-base-90); /* production color: var(--base-90) */
+  text-align: center;
+  font-weight: 600; /* production font-weight: 600 */
+}
+
+[data-app] .qp__legal-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ============================================
+   STATE SCREENS
+   Production PurchaseStateBlock: flex column center, min-height 250px,
+   padding 66px 0 16px, relative
+   ============================================ */
+
+[data-app] .qp__state {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 250px; /* production min-height: 250px */
+  padding: 66px 16px 16px; /* production padding: 66px 0 calc(var(--spacing) * 4) */
+  position: relative;
+}
+
+/* Icon circle: 100x100, border-radius 50%, colored background */
+[data-app] .qp__state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100px; /* production width: 100px */
+  block-size: 100px; /* production height: 100px */
+  border-radius: 50%; /* production border-radius: 50% */
+}
+
+[data-app] .qp__state-icon--progress {
+  background: oklch(from var(--color-warning) l c h / 0.12); /* production rgba(var(--system-warning), 0.12) */
+}
+
+[data-app] .qp__state-icon--success {
+  background: oklch(from var(--color-success) l c h / 0.12); /* production rgba(var(--system-success), 0.12) */
+}
+
+[data-app] .qp__state-icon--failed {
+  background: oklch(from var(--color-error) l c h / 0.12); /* production rgba(var(--system-error), 0.12) */
+}
+
+/* State title */
+[data-app] .qp__state-title {
+  color: var(--color-base-60); /* production color: var(--base-60) */
+  font-size: 18px;
+  font-weight: 700;
+  margin-block-end: 8px; /* production margin-bottom: calc(var(--spacing) * 2) */
+}
+
+/* State body text */
+[data-app] .qp__state-body {
+  color: var(--color-base-50); /* production color: var(--base-50) */
+  font-size: 14px;
+  text-align: center;
+}
+
+[data-app] .qp__state-body b {
+  color: var(--color-base-100); /* production & b { color: var(--base-100) } */
+  font-weight: 500;
+}
+
+/* State wrapper for button + links */
+[data-app] .qp__state-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+/* State action button (Continue Playing / Try Again) */
+[data-app] .qp__state-btn {
+  margin-block-start: 16px;
+  inline-size: 100%;
+}
+
+/* Billing descriptor small text */
+[data-app] .qp__state-small {
+  font-size: 11px;
+  text-align: center;
+  margin-block-start: 8px; /* production margin-top: calc(var(--spacing) * 2) */
+  color: var(--color-base-50);
+}
+
+/* Spinner animation for in-progress icon */
+[data-app] .qp__state-icon--progress svg {
+  animation: qp-spin 1.2s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes qp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

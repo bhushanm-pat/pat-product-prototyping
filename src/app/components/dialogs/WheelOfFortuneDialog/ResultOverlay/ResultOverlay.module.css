@@ -1,0 +1,76 @@
+/**
+ * Production-faithful styling for ResultOverlay
+ * Based on: frontend/patrianna-ui-features/packages/random-rewards/src/dialogs/RandomRewardDialog/RandomRewardContent/styles.module.scss
+ */
+
+.root {
+  /* Position absolutely inside the wheel container - covers bottom half */
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  /* Height calculation: (wheelRadius / 2 - wheelBorder + buttonRadius) = (320/2 - 20 + 45) = 185px */
+  height: calc((320 / 2 - 20 + 45) * 1px);
+
+  /* Minimal top padding to position content at very top */
+  padding: 0 12px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  user-select: none;
+  color: var(--color-text-primary);
+
+  /* Fade in animation - production uses 200ms */
+  animation: fade 200ms ease-out forwards;
+  opacity: 0;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contentItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prizeIcon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Button override - production uses max-width: 120px */
+.btn {
+  max-width: 120px;
+  margin: 0 !important;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

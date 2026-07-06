@@ -1,0 +1,139 @@
+/**
+ * MBChestReveal Styles — MegaBonanza Frontier Chest reveal overlay.
+ * Mirrors the BonusWheel overlay frame; warm gold accents come from the
+ * shared shop tokens (no brand values hardcoded here).
+ */
+
+[data-app] .mb-chest-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--color-base-0) 88%, transparent);
+  z-index: 200;
+}
+
+[data-app] .mb-chest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px;
+  max-inline-size: 340px;
+}
+
+[data-app] .mb-chest__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--shop-new-gold);
+  margin: 0;
+}
+
+[data-app] .mb-chest__stage {
+  inline-size: 190px;
+  block-size: 190px;
+}
+
+[data-app] .mb-chest__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px color-mix(in oklch, var(--color-base-0) 55%, transparent));
+}
+
+[data-app] .mb-chest__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-app] .mb-chest__pool-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-base-40);
+}
+
+[data-app] .mb-chest__pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-app] .mb-chest__pool-item {
+  padding-block: 4px;
+  padding-inline: 10px;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 14%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-base-100) 6%, transparent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-base-95);
+  white-space: nowrap;
+}
+
+[data-app] .mb-chest__open {
+  padding: 14px 48px;
+  border: none;
+  border-radius: 26px;
+  background: var(--gradient-shop-button);
+  color: var(--shop-new-buy-color);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.3px;
+  margin-block-start: 4px;
+}
+
+[data-app] .mb-chest__open:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+[data-app] .mb-chest__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-app] .mb-chest__won-label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-base-40);
+}
+
+[data-app] .mb-chest__won-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--shop-new-gold);
+  text-align: center;
+}
+
+[data-app] .mb-chest__close {
+  padding: 12px 36px;
+  border: none;
+  border-radius: 24px;
+  background: var(--gradient-shop-button);
+  color: var(--shop-new-buy-color);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-block-start: 8px;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.3px;
+}

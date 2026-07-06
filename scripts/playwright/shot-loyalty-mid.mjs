@@ -1,0 +1,23 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch({ headless: true })
+const ctx = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 980 } })
+const p = await ctx.newPage()
+await p.goto('https://chain-offer-mock.localhost:1355/?m=fe&b=megabonanza&w=390&vm=mobile&t=l&lp=0&rp=0', { waitUntil: 'load' })
+await p.waitForTimeout(3000)
+const later = p.getByTestId('town-event-announce-later')
+if (await later.isVisible().catch(() => false)) await later.click()
+
+// Mid-season progression: level 4 (500 XP) at ~60% toward level 5 (2000)
+await p.evaluate(async () => {
+  const mod = await import('/src/app/stores/features/useLoyaltyStore.ts')
+  mod.useLoyaltyStore.setState({ xp: 1400 })
+})
+await p.waitForTimeout(600)
+await p.getByTestId('mbbottom-bar-menu').click()
+await p.waitForTimeout(900)
+await p.locator('.app-viewport').screenshot({ path: 'logs/prototype-20260610_152200/audit/sweep/drawer-mid-xp.png' })
+await p.getByTestId('mbsidebar-loyalty-widget').click()
+await p.waitForTimeout(1300)
+await p.locator('.app-viewport').screenshot({ path: 'logs/prototype-20260610_152200/audit/sweep/loyalty-mid-xp.png' })
+console.log('done')
+await b.close()

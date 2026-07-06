@@ -1,0 +1,1287 @@
+{
+  "categories": [
+    {
+      "code": "recommend",
+      "title": "Best For You",
+      "icon": "for_you.svg",
+      "type": "default",
+      "style": "default",
+      "lines": 2,
+      "index": 0,
+      "products": [
+        {
+          "code": "kg_5006",
+          "title": "3 Big Barrels Buffalo",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-1.png"
+        },
+        {
+          "code": "kg_5001",
+          "title": "Voltage Blitz Vortex Hold and Win 3x3",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-2.png"
+        },
+        {
+          "code": "rp_733",
+          "title": "Mad Hit Diamonds",
+          "supplierCode": "Ruby Play",
+          "tags": ["Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-3.png"
+        },
+        {
+          "code": "oa_3_hot_chillies",
+          "title": "3 Hot Chillies",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "PTF", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-4.png"
+        },
+        {
+          "code": "oa_aztec_fire_2",
+          "title": "Aztec Fire 2",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_aztec_fire_2.webp"
+        },
+        {
+          "code": "pls_supercharged_clovers_hw",
+          "title": "Supercharged Clovers: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["Cla", "HAW", "LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_supercharged_clovers_hw.webp"
+        },
+        {
+          "code": "1x2_9210",
+          "title": "3 mad Frogs",
+          "supplierCode": "Reel Riot",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/1x2_9210.webp"
+        },
+        {
+          "code": "pls_4_pots_riches_hw",
+          "title": "4 Pot Riches: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW", "Trend", "top10", "LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_4_pots_riches_hw.webp"
+        },
+        {
+          "code": "kg_5004",
+          "title": "Voltage Blitz Egypt",
+          "supplierCode": "Koala Games",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kg_5004.webp"
+        },
+        {
+          "code": "octo_break-the-piggy-bank",
+          "title": "Break the Piggy Bank",
+          "supplierCode": "Penguin King",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/octo_break-the-piggy-bank.webp"
+        },
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "top", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_hot_fire.webp"
+        },
+        {
+          "code": "rp_534",
+          "title": "Immortal Ways Buffalo",
+          "supplierCode": "Ruby Play",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_534.webp"
+        },
+        {
+          "code": "oa_coin_up_lightning",
+          "title": "Coin UP: Lightning",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_lightning.webp"
+        },
+        {
+          "code": "boom_667133e6f3f52500011444a6",
+          "title": "Fish Tales Monster Bass",
+          "supplierCode": "Booming",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/boom_667133e6f3f52500011444a6.webp"
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "top", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_aztec_fire.webp"
+        },
+        {
+          "code": "octo_5-star-coins-hold-and-win",
+          "title": "5 Star Coins: Hold & Win",
+          "supplierCode": "Penguin King",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/octo_5-star-coins-hold-and-win.webp"
+        },
+        {
+          "code": "octo_3-pyramids-of-gold-hold-and-win",
+          "title": "3 Pyramids of Gold: Hold & Win",
+          "supplierCode": "Penguin King",
+          "tags": ["HAW", "PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/octo_3-pyramids-of-gold-hold-and-win.webp"
+        },
+        {
+          "code": "1x2_8287",
+          "title": "3 Dragon Pots",
+          "supplierCode": "Reel Riot",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/1x2_8287.webp"
+        }
+      ]
+    },
+    {
+      "code": "top10",
+      "title": "Top 10 in Your State",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 1,
+      "index": 1,
+      "products": [
+        {
+          "code": "pls_4_pots_riches_hw",
+          "title": "4 Pot Riches: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW", "Trend", "top10", "LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_4_pots_riches_hw.webp"
+        },
+        {
+          "code": "fug_strikingdiamond3",
+          "title": "Striking Diamond 3",
+          "supplierCode": "Fugaso",
+          "tags": ["new", "PTF", "Cla", "HAW", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/fug_strikingdiamond3.webp"
+        },
+        {
+          "code": "kg_5009",
+          "title": "Voltage Blitz Rapid",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kg_5009.webp"
+        },
+        {
+          "code": "boom_667133e6f3f52500011444a6",
+          "title": "Fish Tales Monster Bass",
+          "supplierCode": "Booming",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/boom_667133e6f3f52500011444a6.webp"
+        },
+        {
+          "code": "mgm_SMG_hyperGoldAllInVF",
+          "title": "Hyper Gold All-In",
+          "supplierCode": "M2Play",
+          "tags": ["Trend", "GSP", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_hyperGoldAllInVF.webp"
+        },
+        {
+          "code": "rp_910",
+          "title": "Mad Hit Diamonds Deluxe",
+          "supplierCode": "Ruby Play",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot", "exclusive"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_910.webp"
+        },
+        {
+          "code": "pls_sugar_teddy",
+          "title": "Sugar Teddy x1000",
+          "supplierCode": "Playson",
+          "tags": ["new", "PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_sugar_teddy.webp"
+        },
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "top", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_hot_fire.webp"
+        },
+        {
+          "code": "octo_break-the-piggy-bank",
+          "title": "Break the Piggy Bank",
+          "supplierCode": "Penguin King",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/octo_break-the-piggy-bank.webp"
+        },
+        {
+          "code": "mgm_SMG_luckyRainbowRushVF",
+          "title": "Lucky Rainbow Rush",
+          "supplierCode": "M2Play",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_luckyRainbowRushVF.webp"
+        },
+        {
+          "code": "oa_coin_up_lightning",
+          "title": "Coin UP: Lightning",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_lightning.webp"
+        },
+        {
+          "code": "kendoo_cash_volcano_xxl",
+          "title": "Cash Volcano XXL",
+          "supplierCode": "Kendoo",
+          "tags": ["PTF", "HAW", "jackpot", "Cla"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kendoo_cash_volcano_xxl.webp"
+        },
+        {
+          "code": "rp_733",
+          "title": "Mad Hit Diamonds",
+          "supplierCode": "Ruby Play",
+          "tags": ["Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-3.png"
+        },
+        {
+          "code": "kg_5006",
+          "title": "3 Big Barrels Buffalo",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-1.png"
+        },
+        {
+          "code": "oa_aztec_fire_2",
+          "title": "Aztec Fire 2",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_aztec_fire_2.webp"
+        },
+        {
+          "code": "pls_supercharged_clovers_hw",
+          "title": "Supercharged Clovers: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["Cla", "HAW", "LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_supercharged_clovers_hw.webp"
+        },
+        {
+          "code": "oa_3_hot_chillies",
+          "title": "3 Hot Chillies",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "PTF", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-4.png"
+        },
+        {
+          "code": "kg_5001",
+          "title": "Voltage Blitz Vortex Hold and Win 3x3",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-2.png"
+        }
+      ]
+    },
+    {
+      "code": "new",
+      "title": "New Releases",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 1,
+      "index": 2,
+      "products": [
+        {
+          "code": "evo_6502",
+          "title": "Crimson Crown",
+          "supplierCode": "Evoplay",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/evo_6502.webp"
+        },
+        {
+          "code": "ygg_10884",
+          "title": "Dealer's Choice: Poker Edition",
+          "supplierCode": "Yggdrasil",
+          "tags": ["new"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ygg_10884.webp"
+        },
+        {
+          "code": "rlx.eg.eg.ela_thunder_ball_max",
+          "title": "Thunderball Max Hold & Win 5x3",
+          "supplierCode": "Ela Games",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.eg.eg.ela_thunder_ball_max.webp"
+        },
+        {
+          "code": "guitarquest_94",
+          "title": "Guitar Quest",
+          "supplierCode": "Relax Gaming",
+          "tags": ["new", "Cla"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/guitarquest_94.webp"
+        },
+        {
+          "code": "rlx.ka.ka.threepotodyssey-hnw",
+          "title": "3 Pot Odyssey Hold and Win",
+          "supplierCode": "Kalamba",
+          "tags": ["new", "exclusive", "PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.ka.ka.threepotodyssey-hnw.webp"
+        },
+        {
+          "code": "bsf_1012",
+          "title": "Midnight Bandits",
+          "supplierCode": "Betsoft",
+          "tags": ["new", "PTF", "HAW", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/bsf_1012.webp"
+        },
+        {
+          "code": "blive_launch_slots_88_lucky_coins_94",
+          "title": "88 Lucky Coins",
+          "supplierCode": "Iconic21",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/blive_launch_slots_88_lucky_coins_94.webp"
+        },
+        {
+          "code": "swintt_HighNoonDuel",
+          "title": "High Noon Duel",
+          "supplierCode": "Swintt",
+          "tags": ["new", "PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/swintt_HighNoonDuel.webp"
+        },
+        {
+          "code": "n2_101076",
+          "title": "Triple Treasure Cove Hold and Win",
+          "supplierCode": "N2",
+          "tags": ["new", "HAW", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/n2_101076.webp"
+        },
+        {
+          "code": "pls_sugar_teddy",
+          "title": "Sugar Teddy x1000",
+          "supplierCode": "Playson",
+          "tags": ["new", "PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_sugar_teddy.webp"
+        },
+        {
+          "code": "SlotMachine_ThorsFury",
+          "title": "Thor's Fury",
+          "supplierCode": "Spinomenal",
+          "tags": ["new", "PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/SlotMachine_ThorsFury.webp"
+        },
+        {
+          "code": "SlotMachine_AllAmericanRiches",
+          "title": "All-American Riches",
+          "supplierCode": "Spinomenal",
+          "tags": ["new", "PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/SlotMachine_AllAmericanRiches.webp"
+        },
+        {
+          "code": "mgm_SMG_luckyRainbowRushVF",
+          "title": "Lucky Rainbow Rush",
+          "supplierCode": "M2Play",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_luckyRainbowRushVF.webp"
+        },
+        {
+          "code": "fug_coinblitz",
+          "title": "Coin Blitz",
+          "supplierCode": "Fugaso",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/fug_coinblitz.webp"
+        },
+        {
+          "code": "evl_truegrit2dx10000",
+          "title": "True Grit Redemption 2",
+          "supplierCode": "Nolimit City",
+          "tags": ["new", "PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/evl_truegrit2dx10000.webp"
+        },
+        {
+          "code": "pas_roman-glory",
+          "title": "Roman Glory",
+          "supplierCode": "Peter and Sons",
+          "tags": ["new", "PTF", "HAW", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pas_roman-glory.webp"
+        },
+        {
+          "code": "fug_strikingdiamond3",
+          "title": "Striking Diamond 3",
+          "supplierCode": "Fugaso",
+          "tags": ["new", "PTF", "Cla", "HAW", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/fug_strikingdiamond3.webp"
+        },
+        {
+          "code": "rp_910",
+          "title": "Mad Hit Diamonds Deluxe",
+          "supplierCode": "Ruby Play",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot", "exclusive"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_910.webp"
+        }
+      ]
+    },
+    {
+      "code": "GSP",
+      "title": "Golden Spins",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 1,
+      "index": 5,
+      "products": [
+        {
+          "code": "mgm_SMG_breakAwayGoldVF",
+          "title": "Break Away Gold",
+          "supplierCode": "M2Play",
+          "tags": ["PTF", "HAW", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_breakAwayGoldVF.webp"
+        },
+        {
+          "code": "oa_hit_the_gold",
+          "title": "Hit the Gold!",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_hit_the_gold.webp"
+        },
+        {
+          "code": "smill_19032",
+          "title": "Golden Scrolls",
+          "supplierCode": "Slotmill",
+          "tags": ["PTF", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/smill_19032.webp"
+        },
+        {
+          "code": "mgm_SMG_goldBlitzExtremeVF",
+          "title": "Gold Blitz Extreme",
+          "supplierCode": "M2Play",
+          "tags": ["PTF", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_goldBlitzExtremeVF.webp"
+        },
+        {
+          "code": "oa_hit_more_gold",
+          "title": "Hit more Gold!",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "top", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_hit_more_gold.webp"
+        },
+        {
+          "code": "oa_grab_more_gold",
+          "title": "Grab more Gold!",
+          "supplierCode": "3 Oaks",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_grab_more_gold.webp"
+        },
+        {
+          "code": "oa_grab_the_gold",
+          "title": "Grab the Gold!",
+          "supplierCode": "3 Oaks",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_grab_the_gold.webp"
+        },
+        {
+          "code": "oa_golden_teapot",
+          "title": "Golden Teapot",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_golden_teapot.webp"
+        },
+        {
+          "code": "mgm_SMG_goldenCatFortunesVF",
+          "title": "Golden Cat Fortunes",
+          "supplierCode": "M2Play",
+          "tags": ["jackpot", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_goldenCatFortunesVF.webp"
+        },
+        {
+          "code": "oa_gold_express",
+          "title": "Gold Express",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_gold_express.webp"
+        },
+        {
+          "code": "SlotMachine_SuperMiner-GoldenTreasure",
+          "title": "Super Miner - Golden Treasure",
+          "supplierCode": "Spinomenal",
+          "tags": ["PTF", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/SlotMachine_SuperMiner-GoldenTreasure.webp"
+        },
+        {
+          "code": "fant_vulcansgold_94",
+          "title": "Vulcan's Gold",
+          "supplierCode": "Fantasma",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/fant_vulcansgold_94.webp"
+        },
+        {
+          "code": "mgm_SMG_americanDoubleGoldVF",
+          "title": "American Double Gold",
+          "supplierCode": "M2Play",
+          "tags": ["jackpot", "GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_americanDoubleGoldVF.webp"
+        },
+        {
+          "code": "oa_gold_nuggets",
+          "title": "Gold Nuggets",
+          "supplierCode": "3 Oaks",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_gold_nuggets.webp"
+        },
+        {
+          "code": "plt_gpas_goldhit3_pop",
+          "title": "Gold Hit: Dragon Bonanza",
+          "supplierCode": "Playtech",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/plt_gpas_goldhit3_pop.webp"
+        },
+        {
+          "code": "mgm_SMG_blazingBisonGoldBlitzVF",
+          "title": "Blazing Bison Gold Blitz",
+          "supplierCode": "M2Play",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_blazingBisonGoldBlitzVF.webp"
+        },
+        {
+          "code": "mgm_SMG_goldInfinityVF",
+          "title": "Gold Infinity",
+          "supplierCode": "M2Play",
+          "tags": ["GSP"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_goldInfinityVF.webp"
+        },
+        {
+          "code": "mgm_SMG_hyperGoldAllInVF",
+          "title": "Hyper Gold All-In",
+          "supplierCode": "M2Play",
+          "tags": ["Trend", "GSP", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_hyperGoldAllInVF.webp"
+        }
+      ]
+    },
+    {
+      "code": "TRF",
+      "title": "Cascading & Tumble Slots",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 1,
+      "index": 7,
+      "products": [
+        {
+          "code": "pas_zombie-road",
+          "title": "Zombie Road",
+          "supplierCode": "Peter and Sons",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pas_zombie-road.webp"
+        },
+        {
+          "code": "boom_662b507981dbda0001ee7846",
+          "title": "Holly Jolly Bonanza 2",
+          "supplierCode": "Booming",
+          "tags": ["PTF", "TRF", "christmas", "SPG"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/boom_662b507981dbda0001ee7846.webp"
+        },
+        {
+          "code": "S-LK03",
+          "title": "Legacy of Kong",
+          "supplierCode": "Spade Gaming",
+          "tags": ["TRF", "PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/S-LK03.webp"
+        },
+        {
+          "code": "rp_693",
+          "title": "Immortal Ways Champions",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF", "HAW", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_693.webp"
+        },
+        {
+          "code": "bsf_986",
+          "title": "Zombie Mash – Hold & Win",
+          "supplierCode": "Betsoft",
+          "tags": ["PTF", "TRF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/bsf_986.webp"
+        },
+        {
+          "code": "rp_888",
+          "title": "Giga Match Mahjong",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_888.webp"
+        },
+        {
+          "code": "mgm_SMG_candyRushWilds2VF",
+          "title": "Candy Rush Wilds 2",
+          "supplierCode": "M2Play",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_candyRushWilds2VF.webp"
+        },
+        {
+          "code": "rlx.ka.ka.horusfire-pt",
+          "title": "Horus Fire PrizeTower",
+          "supplierCode": "Kalamba",
+          "tags": ["PTF", "TRF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.ka.ka.horusfire-pt.webp"
+        },
+        {
+          "code": "rlx.os.os.rogue-sharkbait-94",
+          "title": "Shark Bait",
+          "supplierCode": "Rogue",
+          "tags": ["TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.os.os.rogue-sharkbait-94.webp"
+        },
+        {
+          "code": "evl_millionaiotsv194",
+          "title": "Millionaire Megapots",
+          "supplierCode": "evl_bigtimegaming",
+          "tags": ["PTF", "HAW", "TRF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/evl_millionaiotsv194.webp"
+        },
+        {
+          "code": "oa_coin_princess_x1000",
+          "title": "Coin Princess x1000",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_princess_x1000.webp"
+        },
+        {
+          "code": "rp_727",
+          "title": "Giga Match North Pole",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_727.webp"
+        },
+        {
+          "code": "rp_719",
+          "title": "Immortal Ways Spooktacular",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF", "TRF", "HAW", "spooky"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_719.webp"
+        },
+        {
+          "code": "rlx.redrake.redrake.rlx-cleoteam",
+          "title": "Cleo Team",
+          "supplierCode": "Red Rake",
+          "tags": ["TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.redrake.redrake.rlx-cleoteam.webp"
+        },
+        {
+          "code": "av_diamond-dez",
+          "title": "Diamond Dez",
+          "supplierCode": "Avatar UX",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/av_diamond-dez.webp"
+        },
+        {
+          "code": "pls_sugar_teddy",
+          "title": "Sugar Teddy x1000",
+          "supplierCode": "Playson",
+          "tags": ["new", "PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_sugar_teddy.webp"
+        },
+        {
+          "code": "pas_barbarossa",
+          "title": "Barbarossa",
+          "supplierCode": "Peter and Sons",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pas_barbarossa.webp"
+        },
+        {
+          "code": "SnoopDoggDollars",
+          "title": "Snoop Dogg Dollars",
+          "supplierCode": "BGaming",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/SnoopDoggDollars.webp"
+        }
+      ]
+    },
+    {
+      "code": "slots",
+      "title": "All Games",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 3,
+      "index": 8,
+      "products": [
+        {
+          "code": "pls_jokers_coins_hold_and_win",
+          "title": "Joker's Coins Hold & Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_jokers_coins_hold_and_win.webp"
+        },
+        {
+          "code": "oa_fortune_globe",
+          "title": "Fortune Globe Hold and Win",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_fortune_globe.webp"
+        },
+        {
+          "code": "necromancersgate_94",
+          "title": "Necromancer's Gate",
+          "supplierCode": "Relax Gaming",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/necromancersgate_94.webp"
+        },
+        {
+          "code": "7goldfruits_94",
+          "title": "7 Gold Fuits",
+          "supplierCode": "4thePlayer",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/7goldfruits_94.webp"
+        },
+        {
+          "code": "blive_launch_slots_88_lucky_coins_94",
+          "title": "88 Lucky Coins",
+          "supplierCode": "Iconic21",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/blive_launch_slots_88_lucky_coins_94.webp"
+        },
+        {
+          "code": "rlx.redrake.redrake.rlx-luxorguardians3",
+          "title": "Guardians of Luxor 3",
+          "supplierCode": "Red Rake",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.redrake.redrake.rlx-luxorguardians3.webp"
+        },
+        {
+          "code": "oa_more_magic_apple",
+          "title": "More Magic Apple",
+          "supplierCode": "3 Oaks",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_more_magic_apple.webp"
+        },
+        {
+          "code": "mgm_SMG_luckyRainbowRushVF",
+          "title": "Lucky Rainbow Rush",
+          "supplierCode": "M2Play",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_luckyRainbowRushVF.webp"
+        },
+        {
+          "code": "oa_coin_up_lightning",
+          "title": "Coin UP: Lightning",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_lightning.webp"
+        },
+        {
+          "code": "rlx.redrake.redrake.rlx-arabianwins",
+          "title": "Arabian Wins",
+          "supplierCode": "Red Rake",
+          "tags": ["TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.redrake.redrake.rlx-arabianwins.webp"
+        },
+        {
+          "code": "rlx.redrake.redrake.rlx-millionvegas",
+          "title": "Million Vegas",
+          "supplierCode": "Red Rake",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.redrake.redrake.rlx-millionvegas.webp"
+        },
+        {
+          "code": "rlx.gc.gc.coins_of_valhalla_94",
+          "title": "Coins of Valhalla 20000",
+          "supplierCode": "Gaming Corps",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.gc.gc.coins_of_valhalla_94.webp"
+        },
+        {
+          "code": "fug_megathunder",
+          "title": "Mega Thunder",
+          "supplierCode": "Fugaso",
+          "tags": ["PTF", "HAW", "Cla", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/fug_megathunder.webp"
+        },
+        {
+          "code": "rlx.redrake.redrake.rlx-biggersizefishin",
+          "title": "Bigger Size Fishin'",
+          "supplierCode": "Red Rake",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.redrake.redrake.rlx-biggersizefishin.webp"
+        },
+        {
+          "code": "plt_gpas_cxtreme_pop",
+          "title": "Chilli Xtreme",
+          "supplierCode": "Playtech",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/plt_gpas_cxtreme_pop.webp"
+        },
+        {
+          "code": "boom_641b253ef3cb4b00016f5224",
+          "title": "Space Cows To The Moo'n",
+          "supplierCode": "Booming",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/boom_641b253ef3cb4b00016f5224.webp"
+        },
+        {
+          "code": "rlx.revolver.revolver.irish_coins",
+          "title": "Irish Coins",
+          "supplierCode": "Revolver Gaming",
+          "tags": ["LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.revolver.revolver.irish_coins.webp"
+        },
+        {
+          "code": "rp_910",
+          "title": "Mad Hit Diamonds Deluxe",
+          "supplierCode": "Ruby Play",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot", "exclusive"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_910.webp"
+        }
+      ]
+    },
+    {
+      "code": "PTF",
+      "title": "Play Feature",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 1,
+      "index": 9,
+      "products": [
+        {
+          "code": "mgm_SMG_luckyRainbowRushVF",
+          "title": "Lucky Rainbow Rush",
+          "supplierCode": "M2Play",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/mgm_SMG_luckyRainbowRushVF.webp"
+        },
+        {
+          "code": "oa_coin_up_lightning",
+          "title": "Coin UP: Lightning",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_lightning.webp"
+        },
+        {
+          "code": "rlx.gc.gc.coins_of_valhalla_94",
+          "title": "Coins of Valhalla 20000",
+          "supplierCode": "Gaming Corps",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.gc.gc.coins_of_valhalla_94.webp"
+        },
+        {
+          "code": "fug_megathunder",
+          "title": "Mega Thunder",
+          "supplierCode": "Fugaso",
+          "tags": ["PTF", "HAW", "Cla", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/fug_megathunder.webp"
+        },
+        {
+          "code": "boom_641b253ef3cb4b00016f5224",
+          "title": "Space Cows To The Moo'n",
+          "supplierCode": "Booming",
+          "tags": ["PTF", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/boom_641b253ef3cb4b00016f5224.webp"
+        },
+        {
+          "code": "rp_814",
+          "title": "Mad Hit Jokester ",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_814.webp"
+        },
+        {
+          "code": "SlotMachine_AllAmericanRiches",
+          "title": "All-American Riches",
+          "supplierCode": "Spinomenal",
+          "tags": ["new", "PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/SlotMachine_AllAmericanRiches.webp"
+        },
+        {
+          "code": "rlx.ka.ka.snakefortune-hnw",
+          "title": "Snake Fortune Hold and Win",
+          "supplierCode": "Kalamba",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.ka.ka.snakefortune-hnw.webp"
+        },
+        {
+          "code": "rlx.os.os.rogue-triplesnackattack-94",
+          "title": "Triple Snack Attack Hold & Win",
+          "supplierCode": "Rogue",
+          "tags": ["PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rlx.os.os.rogue-triplesnackattack-94.webp"
+        },
+        {
+          "code": "boom_669a38106d03fa00012f310c",
+          "title": "Spooktacular Bonanza",
+          "supplierCode": "Booming",
+          "tags": ["PTF", "TRF", "spooky"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/boom_669a38106d03fa00012f310c.webp"
+        },
+        {
+          "code": "kendoo_3_blitz_hits",
+          "title": "3 Blitz Hits",
+          "supplierCode": "Kendoo",
+          "tags": ["PTF", "Cla"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kendoo_3_blitz_hits.webp"
+        },
+        {
+          "code": "pineofplinko",
+          "title": "Pine of Plinko",
+          "supplierCode": "Print Studios",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pineofplinko.webp"
+        },
+        {
+          "code": "SlotMachine_BabaYagaTales",
+          "title": "Baba Yaga Tales",
+          "supplierCode": "Spinomenal",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/SlotMachine_BabaYagaTales.webp"
+        },
+        {
+          "code": "pls_coin_strike_2_hw",
+          "title": "Coin Strike 2: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_coin_strike_2_hw.webp"
+        },
+        {
+          "code": "necromancersgate_94",
+          "title": "Necromancer's Gate",
+          "supplierCode": "Relax Gaming",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/necromancersgate_94.webp"
+        },
+        {
+          "code": "7goldfruits_94",
+          "title": "7 Gold Fuits",
+          "supplierCode": "4thePlayer",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/7goldfruits_94.webp"
+        },
+        {
+          "code": "blive_launch_slots_88_lucky_coins_94",
+          "title": "88 Lucky Coins",
+          "supplierCode": "Iconic21",
+          "tags": ["new", "PTF", "jackpot"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/blive_launch_slots_88_lucky_coins_94.webp"
+        },
+        {
+          "code": "rp_910",
+          "title": "Mad Hit Diamonds Deluxe",
+          "supplierCode": "Ruby Play",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot", "exclusive"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_910.webp"
+        }
+      ]
+    },
+    {
+      "code": "top",
+      "title": "Top Games",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 2,
+      "index": 11,
+      "products": [
+        {
+          "code": "kg_5002",
+          "title": "Celestial Flame Coin Rise",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kg_5002.webp"
+        },
+        {
+          "code": "rp_534",
+          "title": "Immortal Ways Buffalo",
+          "supplierCode": "Ruby Play",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_534.webp"
+        },
+        {
+          "code": "oa_coin_up_hot_fire",
+          "title": "Coin UP: Hot Fire",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "top", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_hot_fire.webp"
+        },
+        {
+          "code": "kg_5009",
+          "title": "Voltage Blitz Rapid",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kg_5009.webp"
+        },
+        {
+          "code": "pls_buffalo_power_2_hold_and_win",
+          "title": "Buffalo Power 2: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_buffalo_power_2_hold_and_win.webp"
+        },
+        {
+          "code": "rp_730",
+          "title": "Mad Hit Full Steam ",
+          "supplierCode": "Ruby Play",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_730.webp"
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "top", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_aztec_fire.webp"
+        },
+        {
+          "code": "oa_coin_up_lightning",
+          "title": "Coin UP: Lightning",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_lightning.webp"
+        },
+        {
+          "code": "plt_gpas_engage_pop",
+          "title": "Mega Fire Blaze: Piggies and the Bank",
+          "supplierCode": "Playtech",
+          "tags": ["HAW", "Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/plt_gpas_engage_pop.webp"
+        },
+        {
+          "code": "rp_733",
+          "title": "Mad Hit Diamonds",
+          "supplierCode": "Ruby Play",
+          "tags": ["Trend", "top10"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-3.png"
+        },
+        {
+          "code": "oa_3_hot_chillies",
+          "title": "3 Hot Chillies",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "PTF", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-4.png"
+        },
+        {
+          "code": "kg_5004",
+          "title": "Voltage Blitz Egypt",
+          "supplierCode": "Koala Games",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/kg_5004.webp"
+        },
+        {
+          "code": "kg_5001",
+          "title": "Voltage Blitz Vortex Hold and Win 3x3",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-2.png"
+        },
+        {
+          "code": "pls_king_of_the_sky_hb",
+          "title": "King of the Sky: Hit the Bonus",
+          "supplierCode": "Playson",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_king_of_the_sky_hb.webp"
+        },
+        {
+          "code": "rp_797",
+          "title": "Immortal Ways Volcano",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF", "HAW", "TRF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_797.webp"
+        },
+        {
+          "code": "rp_775",
+          "title": "Giga Match Egypt",
+          "supplierCode": "Ruby Play",
+          "tags": ["PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_775.webp"
+        },
+        {
+          "code": "pls_thunder_coins_xxl_hw",
+          "title": "Thunder Coins XXL: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_thunder_coins_xxl_hw.webp"
+        },
+        {
+          "code": "sgm_sg_054_pbb_94",
+          "title": "3 Pigs Bacon Bankroll",
+          "supplierCode": "Golden Gopher Gaming",
+          "tags": [],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/sgm_sg_054_pbb_94.webp"
+        }
+      ]
+    },
+    {
+      "code": "HAW",
+      "title": "Hold & Win",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 2,
+      "index": 13,
+      "products": [
+        {
+          "code": "kg_5001",
+          "title": "Voltage Blitz Vortex Hold and Win 3x3",
+          "supplierCode": "Koala Games",
+          "tags": ["PTF", "HAW", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-2.png"
+        },
+        {
+          "code": "oa_3_hot_chillies",
+          "title": "3 Hot Chillies",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "PTF", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/ace-card-4.png"
+        },
+        {
+          "code": "1x2_8167",
+          "title": "3 Porky Banks Hold and Win",
+          "supplierCode": "Reel Riot",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/1x2_8167.webp"
+        },
+        {
+          "code": "pls_pink_joker_hw",
+          "title": "Pink Joker: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_pink_joker_hw.webp"
+        },
+        {
+          "code": "octo_5-star-coins-hold-and-win",
+          "title": "5 Star Coins: Hold & Win",
+          "supplierCode": "Penguin King",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/octo_5-star-coins-hold-and-win.webp"
+        },
+        {
+          "code": "octo_3-pyramids-of-gold-hold-and-win",
+          "title": "3 Pyramids of Gold: Hold & Win",
+          "supplierCode": "Penguin King",
+          "tags": ["HAW", "PTF"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/octo_3-pyramids-of-gold-hold-and-win.webp"
+        },
+        {
+          "code": "pls_supercharged_clovers_hw",
+          "title": "Supercharged Clovers: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["Cla", "HAW", "LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_supercharged_clovers_hw.webp"
+        },
+        {
+          "code": "oa_aztec_fire_2",
+          "title": "Aztec Fire 2",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_aztec_fire_2.webp"
+        },
+        {
+          "code": "oa_coin_up_lightning",
+          "title": "Coin UP: Lightning",
+          "supplierCode": "3 Oaks",
+          "tags": ["PTF", "HAW", "Epi"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_coin_up_lightning.webp"
+        },
+        {
+          "code": "oa_aztec_fire",
+          "title": "Aztec Fire",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW", "top", "recommend"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_aztec_fire.webp"
+        },
+        {
+          "code": "1x2_8287",
+          "title": "3 Dragon Pots",
+          "supplierCode": "Reel Riot",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/1x2_8287.webp"
+        },
+        {
+          "code": "pls_buffalo_power_2_hold_and_win",
+          "title": "Buffalo Power 2: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_buffalo_power_2_hold_and_win.webp"
+        },
+        {
+          "code": "pls_fire_coins_hw",
+          "title": "Fire Coins: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["Cla", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_fire_coins_hw.webp"
+        },
+        {
+          "code": "pls_3_magic_lamps_hw",
+          "title": "3 Magic Lamps: Hold and Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_3_magic_lamps_hw.webp"
+        },
+        {
+          "code": "pls_jokers_coins_hold_and_win",
+          "title": "Joker's Coins Hold & Win",
+          "supplierCode": "Playson",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_jokers_coins_hold_and_win.webp"
+        },
+        {
+          "code": "oa_fortune_globe",
+          "title": "Fortune Globe Hold and Win",
+          "supplierCode": "3 Oaks",
+          "tags": ["HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_fortune_globe.webp"
+        },
+        {
+          "code": "7goldfruits_94",
+          "title": "7 Gold Fuits",
+          "supplierCode": "4thePlayer",
+          "tags": ["PTF", "HAW"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/7goldfruits_94.webp"
+        },
+        {
+          "code": "rp_910",
+          "title": "Mad Hit Diamonds Deluxe",
+          "supplierCode": "Ruby Play",
+          "tags": ["new", "PTF", "HAW", "Cla", "jackpot", "exclusive"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/rp_910.webp"
+        }
+      ]
+    },
+    {
+      "code": "infinite",
+      "title": "Unlimited Play",
+      "icon": "",
+      "type": "default",
+      "style": "default",
+      "lines": 1,
+      "index": 14,
+      "products": [
+        {
+          "code": "pls_fruits_and_jokers_100",
+          "title": "Fruits & Jokers: 100 lines",
+          "supplierCode": "Playson",
+          "tags": ["infinite"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/pls_fruits_and_jokers_100.webp"
+        },
+        {
+          "code": "oa_lady_fortune",
+          "title": "Lady Fortune",
+          "supplierCode": "3 Oaks",
+          "tags": ["infinite"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/oa_lady_fortune.webp"
+        },
+        {
+          "code": "MechanicalClover",
+          "title": "Mechanical Clover",
+          "supplierCode": "BGaming",
+          "tags": ["infinite", "LTI"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/MechanicalClover.webp"
+        }
+      ]
+    },
+    {
+      "code": "GCT",
+      "title": "Exclusive Gold Coins Games",
+      "icon": "",
+      "type": "default",
+      "style": "small",
+      "lines": 1,
+      "index": 15,
+      "products": [
+        {
+          "code": "bsf_910",
+          "title": "April Fury and the Chamber of Scarabs",
+          "supplierCode": "Betsoft",
+          "tags": ["PTF", "HAW", "GCT"],
+          "thumbnailPath": "/assets/images/ace/game-thumbnails/bsf_910.webp"
+        }
+      ]
+    }
+  ]
+}

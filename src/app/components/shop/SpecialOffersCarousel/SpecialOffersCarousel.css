@@ -1,0 +1,98 @@
+/**
+ * SpecialOffersCarousel Styles
+ *
+ * Matches the PlayFame web SpecialOffers redesign section.
+ * Production uses B2Carousel with blurred wrapper, title, and horizontal scroll.
+ *
+ * @see frontend/b2-playfame-ui/src/components/SpecialOffers/redesign/styles.module.scss
+ */
+
+/* ============================================
+   ROOT SECTION
+   Production .blurredWrapper: relative, flex column, align center
+   ============================================ */
+
+[data-app] .special-offers {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 16px 20px;
+  margin-block-end: 24px; /* production margin-bottom: calc(var(--spacing) * 6) = 24px */
+}
+
+/* ============================================
+   DECORATIVE BLUR
+   Production .blurredWrapper::after:
+   - 350px circle, brand blur token, blur(72px)
+   ============================================ */
+
+[data-app] .special-offers__blur {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: translate(-52%, -4%); /* production transform */
+  inline-size: 350px; /* production width: 350px */
+  block-size: 350px;
+  border-radius: 280px; /* production border-radius */
+  background: var(--color-shop-special-offers-blur);
+  filter: blur(72px); /* production filter */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   SECTION TITLE
+   Production .headerRow .titleWithTag:
+   - headlines-headlineH5, color var(--brand-accent-primary-40)
+   - width 100%, margin calc(var(--spacing)*4) 0 var(--spacing) = 16px 0 4px
+   ============================================ */
+
+[data-app] .special-offers__title {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  font-size: var(--shop-section-title-size);
+  font-weight: var(--shop-section-title-weight);
+  color: var(--color-cyan-bright); /* production uses brand-accent-primary-40 but visually matches cyan */
+  margin: 0 0 4px; /* production margin bottom: var(--spacing) = 4px */
+  padding-inline: 16px;
+}
+
+/* ============================================
+   SCROLL CONTAINER
+   Production .root (carousel container):
+   - horizontal scroll with gap 1px + margins
+   ============================================ */
+
+[data-app] .special-offers__scroll {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding-inline: 16px;
+}
+
+[data-app] .special-offers__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   TRACK
+   Production .root: flex, gap 1px, items have 6px margin on each side
+   ============================================ */
+
+[data-app] .special-offers__track {
+  display: flex;
+  gap: 12px; /* production items have ~6px margin each side = 12px between */
+  padding-block: 8px 16px; /* space for icon overflow at top, dots at bottom */
+  padding-inline-end: 16px;
+}
+
+[data-app] .special-offers__track > * {
+  scroll-snap-align: start;
+}

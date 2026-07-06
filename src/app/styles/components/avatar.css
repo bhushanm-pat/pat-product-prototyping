@@ -1,0 +1,78 @@
+[data-app] .pf-avatar-edit {
+  inline-size: 100%;
+}
+
+[data-app] .pf-avatar-edit__trigger {
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+
+[data-app] .pf-avatar-view {
+  display: flex;
+}
+
+[data-app] .pf-avatar-view--start {
+  justify-content: flex-start;
+}
+
+[data-app] .pf-avatar-view--center {
+  justify-content: center;
+}
+
+[data-app] .pf-avatar-view--end {
+  justify-content: flex-end;
+}
+
+[data-app] .pf-avatar-view__frame {
+  --pf-avatar-size: 7rem;
+  --pf-avatar-ring-color: var(--color-border-focus);
+
+  position: relative;
+  inline-size: var(--pf-avatar-size);
+  block-size: var(--pf-avatar-size);
+  border-radius: var(--radius-full);
+  border: var(--border-default) solid var(--pf-avatar-ring-color);
+  box-shadow: var(--shadow-card);
+}
+
+[data-app] .pf-avatar-view__image {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--radius-full);
+  display: block;
+  object-fit: cover;
+  background: var(--color-surface-card);
+}
+
+[data-app] .pf-avatar-view__badge {
+  position: absolute;
+  /* Centre the badge on the circular avatar's ring at the bottom-right (~45°).
+     50% + 50%·cos45° = 85.36%; percentage offsets keep it on the ring at any
+     avatar size. */
+  inset-inline-start: 85.36%;
+  inset-block-start: 85.36%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+[data-app] .pf-avatar-edit__badge {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-full);
+  border: var(--border-thin) solid var(--color-border-focus);
+  background: var(--color-surface-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+}
+
+[data-app] .pf-avatar-edit__badge-icon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  display: block;
+}

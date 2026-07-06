@@ -1,0 +1,81 @@
+/**
+ * Loyalty Level-Up Animation Styles
+ *
+ * CSS animations matching production InGameIconView.module.scss exactly.
+ * These create the aura pulse effect when a user levels up.
+ *
+ * CSS Variables (set via JS):
+ * --speed: Animation duration in seconds (default: 1s)
+ * --intensity: Effect intensity 0-1 (default: 0.4)
+ *
+ * CSS Variables (set via theme):
+ * --loyalty-in-game-icon-level-up-animation-primary-color: Primary glow color (default: #c5fd78)
+ * --loyalty-in-game-icon-level-up-animation-secondary-color: Secondary glow color (default: #8b5cf6)
+ */
+
+/* Animation pseudo-elements setup - matches production exactly */
+.loyalty-in-game-icon::before,
+.loyalty-in-game-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0; /* Hidden until animation plays */
+}
+
+/* Aura Pulse Animation 1 - Primary green glow */
+@keyframes aura-pulse-1 {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: calc(0.2 + 0.5 * var(--intensity));
+  }
+
+  60% {
+    box-shadow:
+      0 0 calc(5px + 20px * var(--intensity)) calc(2px + 16px * var(--intensity))
+        var(--loyalty-in-game-icon-level-up-animation-primary-color),
+      0 0 calc(2px + 8px * var(--intensity)) calc(1px + 4px * var(--intensity))
+        var(--loyalty-in-game-icon-level-up-animation-primary-color) inset;
+    opacity: calc(0.1 + 0.7 * var(--intensity));
+  }
+
+  95% {
+    opacity: 0;
+  }
+}
+
+/* Aura Pulse Animation 2 - Secondary purple glow */
+@keyframes aura-pulse-2 {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    box-shadow: 0 0 calc(5px + 15px * var(--intensity)) calc(4px + 10px * var(--intensity))
+      var(--loyalty-in-game-icon-level-up-animation-secondary-color);
+    opacity: calc(0.1 + 0.3 * var(--intensity));
+  }
+
+  95% {
+    opacity: 0;
+  }
+}
+
+/* Level-up active state - applies animations (matches production .levelUp) */
+.loyalty-in-game-icon.levelUp::before {
+  animation: aura-pulse-2 ease-out var(--speed);
+}
+
+.loyalty-in-game-icon.levelUp::after {
+  animation: aura-pulse-1 ease-out var(--speed) calc(var(--speed) * 0.1);
+}

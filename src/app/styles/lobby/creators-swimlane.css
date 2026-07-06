@@ -1,0 +1,359 @@
+/**
+ * CREATORS SWIMLANE STYLES - PlayFame Mock
+ * Styles for creator cards and swimlane layout
+ *
+ * All styles scoped to [data-app] for complete isolation
+ *
+ * @see frontend/patrianna-ui-features/packages/creators-core/src/containers/CreatorsSwimlane/
+ * @see frontend/patrianna-ui-features/packages/creators-core/src/containers/CreatorsSwimlane/components/CreatorCard/
+ */
+
+/* ============================================
+   CREATORS ROW (swimlane container)
+   ============================================ */
+
+[data-app] .creators-row {
+  container-type: inline-size;
+  container-name: creators-row;
+  padding-block-start: var(--swimlane-row-padding-top);
+  padding-block-end: var(--swimlane-row-padding-bottom);
+}
+
+[data-app] .creators-row__header {
+  margin-inline: var(--swimlane-header-margin-x);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-block-end: var(--swimlane-header-margin-b);
+}
+
+[data-app] .creators-row__title {
+  font-size: var(--swimlane-title-font-size);
+  font-weight: var(--swimlane-title-font-weight);
+  color: var(--color-text-secondary);
+  margin: 0;
+  padding-inline-start: 4px;
+}
+
+[data-app] .creators-row__link {
+  block-size: var(--swimlane-link-height);
+  padding-block: 0;
+  padding-inline: var(--swimlane-link-padding-x);
+  border-radius: var(--swimlane-link-border-radius);
+  border: 1px solid var(--color-swimlane-link-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--swimlane-link-font-size);
+  font-weight: var(--swimlane-link-font-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .creators-row__link:hover {
+  background-color: var(--color-hover-overlay);
+}
+
+/* ============================================
+   CREATORS SWIMLANE (horizontal scroll)
+   ============================================ */
+
+[data-app] .creators-row__swimlane {
+  position: relative;
+  overflow: visible;
+}
+
+[data-app] .creators-row__cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: var(--creators-swimlane-gap);
+  padding-inline: var(--swimlane-padding-x);
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+[data-app] .creators-row__cards::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   CREATOR CARD
+   ============================================ */
+
+[data-app] .creator-card {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+  inline-size: 160px; /* Production: 200px desktop, 160px tablet, 130px xxs */
+  block-size: 220px; /* Production: 270px desktop, 220px tablet, 185px xxs */
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid var(--color-base-5); /* $base5 */
+  /* Gradient overlay - production puts this on .root background with image at z-index: -1 */
+  /* We use a separate overlay element instead since overflow:hidden + z-index:-1 causes issues */
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Live state - green border */
+[data-app] .creator-card--live {
+  border-width: 2px;
+  border-color: var(--color-primary-green); /* $primary-green */
+}
+
+/* Starting soon state - accent border */
+[data-app] .creator-card--starting-soon {
+  border-width: 2px;
+  border-color: var(--color-base-10); /* $brand-accent-primary for PlayFame */
+}
+
+/* Upcoming state - muted border */
+[data-app] .creator-card--upcoming {
+  border-color: var(--color-base-30); /* $base30 for PlayFame */
+}
+
+/* ============================================
+   CREATOR CARD IMAGE
+   ============================================ */
+
+[data-app] .creator-card__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+[data-app] .creator-card__image--fallback {
+  inset-block-start: -10px;
+  object-fit: contain;
+}
+
+/* ============================================
+   CREATOR CARD GRADIENT OVERLAY
+   For text readability over the image
+   ============================================ */
+
+[data-app] .creator-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-creator-card-bg);
+  pointer-events: none;
+}
+
+/* ============================================
+   CREATOR CARD CONTENT
+   ============================================ */
+
+[data-app] .creator-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 12px 0; /* Production: 12px 12px 0 for tablet */
+}
+
+[data-app] .creator-card__title {
+  margin-block-end: 4px;
+  color: var(--color-base-95); /* $base95 */
+  font-size: 16px; /* $fontLG - production uses 18px desktop, 16px tablet, 14px xxs */
+  font-weight: 700;
+  overflow-wrap: break-word;
+  line-height: 1.1;
+}
+
+[data-app] .creator-card__date {
+  color: var(--color-base-40); /* $base40 for PlayFame */
+  font-size: 14px; /* $fontMD */
+  font-weight: 700;
+}
+
+/* ============================================
+   CREATOR CARD FOOTER
+   ============================================ */
+
+[data-app] .creator-card__footer {
+  position: relative;
+  z-index: 2;
+  padding: 0 12px 12px; /* Production: 0 12px 12px for tablet */
+}
+
+/* ============================================
+   FOLLOW BUTTON
+   Matches: FollowCreatorToggle.module.scss
+   ============================================ */
+
+[data-app] .creator-follow-btn {
+  /* Fixed width like production - 100% only within the card's footer context */
+  inline-size: 100%;
+  block-size: 25px;
+  min-block-size: 25px;
+  margin-block-start: 10px;
+  padding: 4px 13px;
+  border: none;
+  border-radius: 200px; /* Pill shape to match production button style */
+  background: var(--color-base-50); /* #ecc3ff - light pink/lavender */
+  color: var(--color-base-5); /* #3a125d - dark purple */
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: capitalize;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .creator-follow-btn:hover,
+[data-app] .creator-follow-btn:focus {
+  background: var(--color-base-50);
+  border-color: var(--color-base-50);
+}
+
+[data-app] .creator-follow-btn:disabled {
+  background: var(--color-base-50);
+  border-color: var(--color-base-50);
+  color: var(--color-base-5);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Following state - outlined style */
+[data-app] .creator-follow-btn--following {
+  background: transparent;
+  color: var(--color-base-70); /* #ceb6d8 - muted lavender */
+  border: 1px solid var(--color-base-70);
+}
+
+[data-app] .creator-follow-btn--following:hover,
+[data-app] .creator-follow-btn--following:focus {
+  background: transparent;
+  border-color: var(--color-base-70);
+}
+
+[data-app] .creator-follow-btn--following:disabled {
+  background: transparent;
+  border-color: var(--color-base-70);
+  color: var(--color-base-70);
+  opacity: 0.7;
+}
+
+/* ============================================
+   CREATOR STATUS BADGE
+   Matches: CreatorStreamStatus.module.scss
+   ============================================ */
+
+[data-app] .creator-status {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 12px; /* Production: 16px desktop, 12px mobile */
+  inset-inline-end: 12px; /* Production: 16px desktop, 12px mobile */
+  min-inline-size: 56px;
+  block-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline-start: 6px;
+  padding-inline-end: 6px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800; /* Production uses 800 */
+  border-radius: 150px; /* Pill shape - production value */
+  background-color: var(--color-creator-status-bg); /* Production hardcoded #666 for offline state */
+  border: 1px solid transparent;
+  color: var(--color-base-90); /* #e5e5e5 */
+  font-style: italic;
+}
+
+/* Status badge pseudo-element for backdrop - only shown for live/starting-soon */
+[data-app] .creator-status::before {
+  /* No content by default - only added for live/starting-soon states */
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  border-radius: inherit;
+  background-color: var(--color-creator-status-backdrop); /* rgba($base0, 0.4) */
+}
+
+/* Live status */
+[data-app] .creator-status--live {
+  background-color: var(--color-creator-status-live-bg); /* $primary-green */
+  color: var(--color-base-0); /* $base0 - dark */
+  border-color: var(--color-creator-status-live-bg); /* $primary-green */
+}
+
+[data-app] .creator-status--live::before {
+  content: '';
+}
+
+/* Starting soon status */
+[data-app] .creator-status--starting-soon {
+  background-color: var(--color-creator-status-starting-bg); /* $brand-accent-primary for PlayFame */
+  color: var(--color-base-0); /* $base0 - dark */
+}
+
+[data-app] .creator-status--starting-soon::before {
+  content: '';
+}
+
+/* Upcoming status */
+[data-app] .creator-status--upcoming {
+  background-color: var(--color-creator-status-upcoming-bg); /* $base40 for PlayFame */
+  color: var(--color-base-0); /* $base0 - dark */
+}
+
+/* ============================================
+   PLAY ICON (in status badge)
+   ============================================ */
+
+[data-app] .creator-status__icon {
+  inline-size: 6px; /* Production value */
+  margin-inline-end: 4px; /* Production value */
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS (Container Query)
+   Production breakpoints: $sm = 768px, $xxs = 375px
+   ============================================ */
+
+@container creators-row (max-width: 320px) {
+  [data-app] .creator-card {
+    inline-size: 130px; /* Production xxs size */
+    block-size: 185px; /* Production xxs size */
+  }
+
+  [data-app] .creator-card__content {
+    padding: 10px 10px 0; /* Production xxs padding */
+  }
+
+  [data-app] .creator-card__footer {
+    padding: 0 10px 10px; /* Production xxs padding */
+  }
+
+  [data-app] .creator-card__title {
+    font-size: 14px; /* Production xxs font size */
+  }
+
+  [data-app] .creator-status {
+    inset-block-start: 10px; /* Production xxs position */
+    inset-inline-end: 10px; /* Production xxs position */
+  }
+
+  [data-app] .creators-row__cards {
+    gap: 8px;
+  }
+}

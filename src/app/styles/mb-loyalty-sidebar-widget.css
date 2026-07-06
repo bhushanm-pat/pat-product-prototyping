@@ -1,0 +1,90 @@
+/**
+ * MBLoyaltySidebarWidget Styles — MegaBonanza Loyalty Lounge sidebar
+ *
+ * Replicates the production MegaBonanza loyalty sidebar widget:
+ * Loyalty Lounge logo above a pill progress track whose ends carry the
+ * current-level (red) and next-level (gold) knobs. Scoped to [data-app].
+ */
+
+[data-app] .mb-loyalty-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 1rem 0.875rem 1.125rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--color-base-0), var(--color-base-0)) padding-box,
+    var(--gradient-drawer-card-border) border-box;
+  cursor: pointer;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-fast) var(--ease-default);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+/* Loyalty Lounge logo */
+[data-app] .mb-loyalty-widget__logo {
+  width: auto;
+  max-width: 70%;
+  height: 5.5rem;
+  object-fit: contain;
+}
+
+/* Progress row: track flanked by overlapping level knobs */
+[data-app] .mb-loyalty-widget__progress {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-inline: 0.5rem;
+}
+
+/* Pill track */
+[data-app] .mb-loyalty-widget__track {
+  position: relative;
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-loyalty-progress-track);
+  overflow: hidden;
+}
+
+/* Filled portion */
+[data-app] .mb-loyalty-widget__fill {
+  display: block;
+  width: var(--mb-loyalty-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-loyalty-level-next);
+  transition: width 0.3s var(--ease-default);
+}
+
+/* Level knobs sitting on the track ends */
+[data-app] .mb-loyalty-widget__knob {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+/* Current level: red knob with white holder ring */
+[data-app] .mb-loyalty-widget__knob--current {
+  inset-inline-start: 0;
+  background: var(--color-loyalty-level-current);
+  border: 2px solid var(--color-base-100);
+}
+
+/* Next level: gold knob */
+[data-app] .mb-loyalty-widget__knob--next {
+  inset-inline-end: 0;
+  background: var(--color-loyalty-level-next);
+}

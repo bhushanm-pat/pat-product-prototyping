@@ -1,0 +1,385 @@
+/**
+ * BundleCard — premium bundle offer cards
+ *
+ * Each bundle has a distinct visual identity per tier:
+ *   mid    → teal/cyan   (starter, accessible)
+ *   large  → gold/amber  (VIP, valuable)
+ *   premium → purple/legendary (collector, prestige)
+ *
+ * Extras are the SELLING POINT — large tile rows with big icons,
+ * clear titles, type-specific accent colors, and value callouts.
+ */
+
+/* ═══════════════════════════════════════════════════
+   BASE CARD
+═══════════════════════════════════════════════════ */
+
+[data-app] .sn-bundle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: var(--radius-2xl);
+  overflow: visible;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 1.5px solid color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+/* ═══════════════════════════════════════════════════
+   TIER-SPECIFIC CARD BACKGROUNDS
+═══════════════════════════════════════════════════ */
+
+/* Starter — teal accent */
+[data-app] .sn-bundle--mid {
+  background: var(--shop-new-bundle-starter-bg);
+  border-color: var(--shop-new-bundle-starter-border);
+}
+
+/* VIP — gold/amber accent */
+[data-app] .sn-bundle--large {
+  background: var(--shop-new-bundle-vip-bg);
+  border-color: var(--shop-new-bundle-vip-border);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px var(--shop-new-bundle-vip-glow);
+}
+
+/* Collector — legendary purple */
+[data-app] .sn-bundle--premium {
+  background: linear-gradient(160deg, var(--color-base-5) 0%, var(--color-base-5) 40%, var(--color-base-5) 100%);
+  border-color: color-mix(in oklch, var(--color-base-25) 45%, transparent);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px color-mix(in oklch, var(--color-base-25) 8%, transparent);
+}
+
+/* ═══════════════════════════════════════════════════
+   HEADER BAND
+═══════════════════════════════════════════════════ */
+
+[data-app] .sn-bundle__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 16px 20px;
+}
+
+[data-app] .sn-bundle__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* ── BADGE ── */
+
+[data-app] .sn-bundle__badge {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 26px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  inline-size: fit-content;
+  box-shadow: 0 1px 6px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+}
+
+[data-app] .sn-bundle__badge--best_bundle {
+  background: var(--gradient-shop-header-vip);
+  color: var(--shop-new-text-on-gold);
+}
+
+[data-app] .sn-bundle__badge--limited {
+  background: var(--gradient-action);
+  color: var(--color-base-100);
+}
+
+[data-app] .sn-bundle__badge--premium {
+  background: var(--gradient-vip);
+  color: var(--color-base-0);
+}
+
+/* ── TITLE ── */
+
+[data-app] .sn-bundle__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-base-100);
+  margin: 0;
+  line-height: 1.15;
+  text-shadow: 0 1px 6px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+/* ── CURRENCY ── */
+
+[data-app] .sn-bundle__currency-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+[data-app] .sn-bundle__gc {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--color-gc);
+  line-height: 1;
+  text-shadow: 0 2px 10px var(--shop-new-gc-text-shadow);
+  white-space: nowrap;
+}
+
+[data-app] .sn-bundle__gc-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-gc);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── SC LABEL ── */
+
+[data-app] .sn-bundle__sc {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 26px;
+  padding: 4px 12px;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--color-sc);
+  background: color-mix(in oklch, var(--color-sc) 12%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-sc) 28%, transparent);
+  inline-size: fit-content;
+  line-height: 1.25;
+}
+
+/* ── HERO ART ── */
+
+[data-app] .sn-bundle__hero-art {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app] .sn-bundle__hero-img {
+  inline-size: 100px;
+  block-size: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 20px color-mix(in oklch, var(--color-base-0) 50%, transparent));
+}
+
+/* ═══════════════════════════════════════════════════
+   EXTRAS — compact 3-column icon grid
+═══════════════════════════════════════════════════ */
+
+[data-app] .sn-bundle__extras {
+  padding: 0 16px 4px;
+}
+
+/* Extras are promotional bonuses — say so where the user evaluates them.
+   Sized for the 45-65 demographic: no fine print at the point of sale. */
+[data-app] .sn-bundle__extras-eyebrow {
+  display: block;
+  margin-block-end: 8px;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-base-70);
+}
+
+[data-app] .sn-bundle__extras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* Contents disclosure on random-reward chips (packs/wheel): the user must
+   know what they could get, not just see an image — and be able to read it. */
+[data-app] .sn-bundle__chip-detail {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--color-base-70);
+  text-align: center;
+}
+
+/* Each chip: icon + qty + label stacked vertically */
+[data-app] .sn-bundle__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklch, var(--color-base-100) 5%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 8%, transparent);
+}
+
+[data-app] .sn-bundle__chip-icon {
+  inline-size: 36px;
+  block-size: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px color-mix(in oklch, var(--color-base-0) 40%, transparent));
+}
+
+[data-app] .sn-bundle__chip-qty {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--color-base-95);
+}
+
+[data-app] .sn-bundle__chip-label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-base-80);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ── Type-specific chip accents ── */
+/* All non-SC chips use the same muted treatment to avoid a christmas tree */
+
+[data-app] .sn-bundle__chip--spins,
+[data-app] .sn-bundle__chip--cards,
+[data-app] .sn-bundle__chip--wheel {
+  background: color-mix(in oklch, var(--color-base-5) 50%, transparent);
+  border-color: color-mix(in oklch, var(--color-base-25) 30%, transparent);
+}
+
+[data-app] .sn-bundle__chip--spins .sn-bundle__chip-qty,
+[data-app] .sn-bundle__chip--cards .sn-bundle__chip-qty,
+[data-app] .sn-bundle__chip--wheel .sn-bundle__chip-qty {
+  color: var(--color-base-100);
+}
+
+/* ═══════════════════════════════════════════════════
+   BUY ROW
+═══════════════════════════════════════════════════ */
+
+[data-app] .sn-bundle__buy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 18px 20px;
+  margin-block-start: 4px;
+}
+
+[data-app] .sn-bundle__savings {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Bundles without a strikethrough anchor get a full-width CTA instead of a
+   left-stranded button (max touch target, §6.3 full-width mobile CTA). */
+[data-app] .sn-bundle__buy-row > .sn-bundle__buy:only-child {
+  inline-size: 100%;
+}
+
+[data-app] .sn-bundle__save-was {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-base-60);
+  text-decoration: line-through;
+  line-height: 1;
+}
+
+[data-app] .sn-bundle__save-amount {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--color-sc);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+[data-app] .sn-bundle__buy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 140px;
+  min-block-size: 64px;
+  padding: 12px 20px;
+  border: 1px solid var(--shop-new-cta-border);
+  border-radius: 16px;
+  background: var(--gradient-shop-button);
+  box-shadow:
+    0 4px 12px color-mix(in oklch, var(--color-base-0) 40%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 20%, transparent);
+  color: var(--color-base-0);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-bundle__buy-price {
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+[data-app] .sn-bundle__buy-sub {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-block-start: 3px;
+}
+
+/* ═══════════════════════════════════════════════════
+   TIMER — pill on bottom border
+═══════════════════════════════════════════════════ */
+
+[data-app] .sn-bundle__timer {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  transform: translateY(50%);
+  z-index: 1;
+}
+
+[data-app] .sn-bundle__timer .sn-timer {
+  min-block-size: auto;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-card);
+  border: 1.5px solid color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+[data-app] .sn-bundle__timer .sn-timer__prefix {
+  font-size: 0.68rem;
+}
+
+/* ── NARROW PHONES ──
+   Must stay after the base rules: same specificity, source order decides. */
+@container shop-page (inline-size < 386px) {
+  [data-app] .sn-bundle__title {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,41 @@
+.hostFrame {
+  width: 100%;
+  min-width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.hostMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: var(--space-sm) var(--space-xl);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.hostMetaPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-xl);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.hostMetaText {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-xl);
+}
+
+.hostBody {
+  min-width: 0;
+}

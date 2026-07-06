@@ -1,0 +1,12 @@
+.banner {
+  padding: var(--space-md) 20px 0;
+}
+
+.beforeList {
+  padding: var(--space-md) 20px 0;
+}
+
+.body {
+  border-top: 1px solid var(--border);
+  min-height: 80px;
+}

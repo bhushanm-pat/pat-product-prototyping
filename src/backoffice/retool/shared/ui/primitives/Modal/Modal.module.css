@@ -1,0 +1,113 @@
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--surface-overlay);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 200;
+  isolation: isolate;
+  padding: var(--space-lg);
+  overflow: auto;
+}
+
+.modalDialog {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-modal);
+  margin-block: auto;
+  max-height: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modalDialogSm {
+  width: min(520px, 94vw);
+}
+.modalDialogMd {
+  width: min(720px, 94vw);
+}
+.modalDialogLg {
+  width: min(880px, 94vw);
+}
+.modalDialogXl {
+  width: min(1080px, 96vw);
+}
+
+.modalDialogConfirm {
+  border-top: 4px solid var(--warn);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 24px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+
+.modalDialogConfirm .modalTitle {
+  color: var(--warn-ink);
+  text-align: center;
+}
+
+.modalClose {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-3);
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+  flex-shrink: 0;
+}
+.modalClose:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.modalClose:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.modalBody {
+  color: var(--ink-2);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}

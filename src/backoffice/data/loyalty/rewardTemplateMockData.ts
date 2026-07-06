@@ -1,0 +1,55 @@
+/** Reward Templates Mock Data */
+import type { RewardTemplate } from '../types'
+
+export const rewardTemplates: RewardTemplate[] = [
+  {
+    id: 1,
+    code: 'rt-001-welcome-bundle',
+    name: 'Welcome Bundle',
+    active: true,
+    rewardTypes: ['gc_coin', 'sc_coin'],
+    rewardsCount: 3,
+    createdAt: '2024-10-01T00:00:00Z',
+    modifiedAt: '2025-01-02T00:00:00Z',
+  },
+  {
+    id: 2,
+    code: 'rt-002-daily-login',
+    name: 'Daily Login Reward',
+    active: true,
+    rewardTypes: ['gc_coin'],
+    rewardsCount: 1,
+    createdAt: '2024-09-15T00:00:00Z',
+    modifiedAt: '2024-12-01T00:00:00Z',
+  },
+  {
+    id: 3,
+    code: 'rt-003-vip-exclusive',
+    name: 'VIP Exclusive Pack',
+    active: true,
+    rewardTypes: ['sc_coin', 'free_spin', 'purchase_offer'],
+    rewardsCount: 5,
+    createdAt: '2024-11-10T00:00:00Z',
+    modifiedAt: '2025-01-05T00:00:00Z',
+  },
+  {
+    id: 4,
+    code: 'rt-004-level-up',
+    name: 'Level Up Bonus',
+    active: true,
+    rewardTypes: ['gc_coin', 'sc_coin', 'xp_variant'],
+    rewardsCount: 4,
+    createdAt: '2024-08-20T00:00:00Z',
+    modifiedAt: '2024-11-15T00:00:00Z',
+  },
+  {
+    id: 5,
+    code: 'rt-005-weekend-spin',
+    name: 'Weekend Free Spins',
+    active: false,
+    rewardTypes: ['free_spin'],
+    rewardsCount: 2,
+    createdAt: '2024-12-01T00:00:00Z',
+    modifiedAt: '2025-01-03T00:00:00Z',
+  },
+]

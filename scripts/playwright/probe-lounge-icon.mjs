@@ -1,0 +1,18 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch({ headless: true })
+const ctx = await b.newContext({ ignoreHTTPSErrors: true })
+const p = await ctx.newPage()
+const failed = []
+p.on('requestfailed', (r) => failed.push(r.url().slice(-60)))
+p.on('response', (r) => { if (r.status() === 404) failed.push(`404 ${r.url().slice(-60)}`) })
+await p.goto('https://chain-offer-mock.localhost:1355/?m=fe&b=megabonanza&w=390&vm=mobile&t=l&lp=0&rp=0', { waitUntil: 'load' })
+await p.waitForTimeout(3000)
+const later = p.getByTestId('town-event-announce-later')
+if (await later.isVisible().catch(() => false)) await later.click()
+await p.getByTestId('mbbottom-bar-menu').click()
+await p.waitForTimeout(700)
+await p.getByTestId('mbsidebar-loyalty-widget').click()
+await p.waitForTimeout(1500)
+const imgs = await p.evaluate(() => [...document.querySelectorAll('[data-testid="modal-content"] img')].map((i) => ({ src: i.src.slice(-50), ok: i.naturalWidth > 0 })))
+console.log(JSON.stringify({ imgs, failed: failed.slice(0, 5) }, null, 2))
+await b.close()

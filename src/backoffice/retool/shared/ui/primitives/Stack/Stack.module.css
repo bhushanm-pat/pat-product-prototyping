@@ -1,0 +1,61 @@
+.stackColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.stackRow {
+  display: flex;
+  flex-direction: row;
+}
+
+.stackGapXs {
+  gap: var(--space-xs);
+}
+.stackGapSm {
+  gap: var(--space-sm);
+}
+.stackGapMd {
+  gap: var(--space-md);
+}
+.stackGapLg {
+  gap: var(--space-lg);
+}
+.stackGapXl {
+  gap: var(--space-xl);
+}
+
+.stackAlignStart {
+  align-items: flex-start;
+}
+
+.stackAlignCenter {
+  align-items: center;
+}
+
+.stackAlignEnd {
+  align-items: flex-end;
+}
+
+.stackAlignStretch {
+  align-items: stretch;
+}
+
+.stackJustifyStart {
+  justify-content: flex-start;
+}
+
+.stackJustifyCenter {
+  justify-content: center;
+}
+
+.stackJustifyEnd {
+  justify-content: flex-end;
+}
+
+.stackJustifyBetween {
+  justify-content: space-between;
+}
+
+.stackWrap {
+  flex-wrap: wrap;
+}

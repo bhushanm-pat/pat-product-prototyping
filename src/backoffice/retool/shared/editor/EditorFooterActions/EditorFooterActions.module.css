@@ -1,0 +1,19 @@
+/* Secondary-actions slot inside EditorFooterActions — sits in the same
+ * right-side flex row as Cancel + Save, separated from them by
+ * `.editorFooterDivider`. Button-gap matches the outer right group so
+ * the secondary cluster reads as one visual unit. */
+.editorFooterExtras {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Thin vertical separator between secondary actions and Cancel + Save.
+ * Height scales with the button row so the stroke sits centred. */
+.editorFooterDivider {
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}

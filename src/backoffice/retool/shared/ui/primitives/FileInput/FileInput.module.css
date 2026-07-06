@@ -1,0 +1,27 @@
+.fileInput {
+  font: inherit;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+  padding: var(--space-xs) 0;
+  cursor: pointer;
+}
+
+.fileInput:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.fileInput::file-selector-button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-2);
+  background: var(--surface-2);
+  color: var(--ink);
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button:hover {
+  background: var(--surface-3);
+}

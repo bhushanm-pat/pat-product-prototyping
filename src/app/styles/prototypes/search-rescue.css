@@ -1,0 +1,182 @@
+[data-app] .search-rescue {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, var(--color-surface-elevated), var(--color-surface-card)), var(--color-surface-elevated);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+}
+
+[data-app] .search-rescue__header {
+  display: block;
+}
+
+[data-app] .search-rescue__copy {
+  min-inline-size: 0;
+}
+
+[data-app] .search-rescue__eyebrow {
+  margin: 0;
+  color: var(--color-accent-primary);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+[data-app] .search-rescue__title {
+  margin: 2px 0 0;
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+[data-app] .search-rescue__text {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+[data-app] .search-rescue__query {
+  color: var(--color-text-primary);
+  font-weight: 800;
+}
+
+[data-app] .search-rescue__games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-base);
+}
+
+[data-app] .search-rescue__game {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-inline-size: 0;
+  block-size: 140px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+[data-app] .search-rescue__game > span {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+[data-app] .search-rescue__game-image {
+  display: block;
+  flex: 1 1 0;
+  inline-size: 100%;
+  min-block-size: 0;
+  object-fit: cover;
+  background: var(--color-surface-elevated);
+}
+
+[data-app] .search-rescue__game-image--fallback {
+  padding: 12px;
+  object-fit: contain;
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      color-mix(in oklch, var(--color-accent-primary) 18%, transparent),
+      transparent 58%
+    ),
+    var(--color-surface-elevated);
+}
+
+[data-app] .search-rescue__game-title {
+  display: block;
+  flex: 0 0 auto;
+  min-block-size: 42px;
+  padding: 6px;
+  color: var(--color-text-primary);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+[data-app] .search-rescue__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: 8px;
+}
+
+[data-app] .search-rescue__play,
+[data-app] .search-rescue__fuel {
+  min-block-size: 40px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: normal;
+}
+
+[data-app] .search-rescue__play {
+  display: inline-flex;
+  gap: 6px;
+}
+
+[data-app] .search-rescue__fuel {
+  border: var(--border-thin) solid var(--color-border-default);
+}
+
+[data-app] .search-rescue__fueled {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--color-success) 18%, transparent);
+  color: var(--color-success);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+[data-app][data-brand='jackpota'] .search-rescue__play,
+[data-app][data-brand='jackpota'] .search-rescue__fuel {
+  gap: 0;
+  color: var(--color-base-0);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 8px;
+  white-space: normal;
+}
+
+[data-app][data-brand='jackpota'] .search-rescue__fuel {
+  color: var(--color-accent-primary);
+  background: transparent;
+  border: 1px solid var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .search-rescue__play > span,
+[data-app][data-brand='jackpota'] .search-rescue__fuel > span {
+  overflow: visible;
+  line-height: 1.15;
+  text-overflow: clip;
+  white-space: normal;
+}

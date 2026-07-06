@@ -1,0 +1,68 @@
+.multiselect {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.multiselectChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  min-height: 32px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.multiselectChips[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.multiselectChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 2px 4px 2px 8px;
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-border);
+}
+
+.multiselectChipRemove {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--accent-ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+}
+
+.multiselectChipRemove:hover {
+  background: var(--accent-border);
+}
+
+.multiselectAddRow {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.multiselectEmpty {
+  font-size: var(--text-xs);
+  color: var(--ink-4);
+  padding: 3px 4px;
+}

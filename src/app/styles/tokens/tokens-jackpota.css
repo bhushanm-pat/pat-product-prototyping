@@ -1,0 +1,878 @@
+/**
+ * JACKPOTA BRAND TOKENS — Visual identity for the Jackpota brand
+ * Scoped to [data-app][data-brand="jackpota"]. Overrides visual tokens
+ * with Jackpota's dark neutral + gold CTA + SC green action theme.
+ *
+ * Structural tokens (sizing, spacing, dimensions) are shared via tokens-base.css.
+ * Only visual tokens (colors, gradients, fonts, shadows, border-radii) live here.
+ *
+ * Sources:
+ *   A: native/mobile-jackpota/src/theme/colors.ts
+ *   B: native/mobile-jackpota/src/theme/theme/*.ts
+ *   C: frontend/web-jackpota/brands/jackpota/config/*.json
+ */
+
+[data-app][data-brand='jackpota'] {
+  /* ===== BASE NEUTRAL GRAY SCALE (from Source A: colors.base0..base100) =====
+   * Pure achromatic dark-to-white scale — NOT the warm bronze scale previously fabricated
+   */
+
+  /* Darkest backgrounds */
+  --color-base-0: oklch(0% 0 0); /* #000000 - A:base0 */
+  --color-base-5: oklch(7.4% 0 0); /* #0d0d0d - A:base5 */
+  --color-base-10: oklch(14.3% 0 0); /* #191919 - A:base10 */
+  --color-base-15: oklch(18% 0 0); /* #212121 - A:base15 */
+  --color-base-20: oklch(27.2% 0 0); /* #333333 - A:base20 */
+  --color-base-25: oklch(33.7% 0 0); /* #404040 - interpolated */
+  --color-base-30: oklch(38.2% 0 0); /* #4d4d4d - A:base30 */
+  --color-base-40: oklch(49% 0 0); /* #666666 - A:base40 */
+  --color-base-50: oklch(59.9% 0 0); /* #808080 - A:base50 */
+  --color-base-60: oklch(67.6% 0 0); /* #999999 - A:base60 */
+  --color-base-70: oklch(76.2% 0 0); /* #b3b3b3 - A:base70 */
+  --color-base-80: oklch(84.5% 0 0); /* #cccccc - A:base80 */
+  --color-base-90: oklch(92.2% 0 0); /* #e5e5e5 - A:base90 */
+  --color-base-95: oklch(96.1% 0 0); /* #f2f2f2 - A:base95 */
+  --color-base-100: oklch(100% 0 0); /* #ffffff - A:base100 */
+
+  /* ===== BRAND ACCENT COLORS ===== */
+
+  /* Primary accent (gold — A:gold10) */
+  --color-accent-primary: #fbb400;
+  --color-accent-primary-75: #ffb300;
+  --color-accent-primary-50: #cd7007;
+  --color-accent-primary-40: #8e4900;
+  --color-accent-primary-25: #3b2108;
+
+  /* Secondary accent (orange — B:primary / C:gold-color) */
+  --color-accent-secondary: oklch(67% 0.17 55); /* #f57c00 - B:primary, C:$gold-color */
+  --color-accent-secondary-75: oklch(80% 0.15 75); /* #ffb300 - C:$gold-lighter */
+  --color-accent-secondary-50: oklch(50% 0.12 55); /* ~#c86200 - darker orange */
+  --color-accent-secondary-25: oklch(27% 0.07 55); /* #512a00 - B:jackpotGradientEnd */
+
+  /* ===== CTA ACCENT SCALE (Jackpota SC green) ===== */
+  --color-cyan-50: #ecffd2;
+  --color-cyan-400: #b1ff00;
+  --color-cyan-500: #95e759;
+  --color-cyan-600: #6aa83d;
+  --color-cyan-bright: #b1ff00;
+
+  /* ===== GREEN SCALE (success, currency) ===== */
+  --color-green-400: #95e759; /* sweepstakeCoin */
+  --color-green-500: #b1ff00; /* green10 */
+  --color-green-600: oklch(64.8% 0.152 130.4); /* #6ea02e */
+  --color-primary-green: oklch(86.9% 0.278 144.5); /* #00ff41 - A:greenHighlightedText / B:jackpotHighlightedTextSC */
+
+  /* ===== RED SCALE (action buttons — B:red, brandBase1) ===== */
+  --color-pink-400: oklch(60% 0.21 22); /* #FE494A - B:base10 (newer theme accent red) */
+  --color-pink-500: oklch(52% 0.17 22); /* #CE3B3C - B:brandBase1 */
+  --color-pink-600: oklch(38% 0.12 22); /* #962B2C - B:base40 (dark red) */
+  --color-pink-bright: oklch(55% 0.24 15); /* #FC1654 - A:red / B:red */
+  --color-claim-button: var(--color-accent-primary); /* primary CTA fill */
+
+  /* ===== CURRENCY COLORS ===== */
+  --color-gold: #ffb300;
+  --color-sweep: #95e759;
+
+  /* ===== CELEBRATION/PARTICLE COLORS ===== */
+  --color-gold-primary: #ffb300;
+  --color-gold-accent: #fbb400;
+  --color-yellow-bright: #ffce1a; /* A:systemWarning / B:jackpotHighlightedText */
+  --color-yellow-pale: #fad18d; /* B:yellow10 */
+  --color-sparkle-white: #ffffff;
+
+  /* ===== SLOT MACHINE PAYLINE COLORS ===== */
+  --color-payline-1: #ef4444;
+  --color-payline-2: #22c55e;
+  --color-payline-3: #f59e0b;
+  --color-payline-4: #3b82f6;
+  --color-payline-5: #f57c00; /* Orange instead of PlayFame purple */
+  --color-payline-6: #ec4899;
+  --color-payline-7: #14b8a6;
+  --color-payline-8: #f97316;
+  --color-payline-9: #eab308;
+
+  /* ===== SYSTEM STATUS COLORS (Source A: system* colors) ===== */
+  --color-error: oklch(52% 0.22 25); /* #DD1717 - A:systemError */
+  --color-success: oklch(78.4% 0.262 142.7); /* #11df16 - A:systemSuccess */
+  --color-info: oklch(68% 0.176 250.1); /* #2a9cff - A:systemInfo */
+  --color-warning: oklch(87% 0.15 90); /* #ffce1a - A:systemWarning */
+  --color-destructive: oklch(52% 0.22 25); /* #DD1717 - same as systemError */
+
+  /* ===== COVERAGE INDICATOR COLORS ===== */
+  --color-coverage-excellent: oklch(70% 0.18 142);
+  --color-coverage-excellent-light: oklch(78% 0.16 142);
+  --color-coverage-good: oklch(75% 0.17 125);
+  --color-coverage-good-light: oklch(82% 0.15 125);
+  --color-coverage-limited: oklch(78% 0.15 85);
+  --color-coverage-limited-light: oklch(85% 0.13 85);
+  --color-coverage-restricted: oklch(52% 0.22 25);
+  --color-coverage-restricted-light: oklch(60% 0.2 25);
+
+  /* ===== QUEST STATE COLORS ===== */
+  --color-quest-completed: oklch(80.2% 0.192 130.7); /* green */
+  --color-quest-active: oklch(88% 0.22 118); /* #C9E900 lime - CTA active */
+  --color-quest-locked: oklch(14.3% 0 0); /* #191919 - base10 dark */
+  --color-quest-pending: oklch(49% 0 0); /* #666666 - base40 muted */
+
+  /* ===== QUESTLINE SPECIFIC COLORS ===== */
+  --color-questline-background: oklch(7.4% 0 0 / 0.85); /* base5 w/ alpha */
+  --color-questline-border: oklch(27.2% 0 0); /* base20 */
+  --color-questline-claimed-overlay: oklch(0% 0 0 / 0.6);
+  --color-questline-progress-bg: oklch(14.3% 0 0); /* base10 */
+  --color-questline-progress-border: oklch(27.2% 0 0); /* base20 */
+  --color-questline-header-bg: oklch(27.2% 0 0); /* base20 */
+  --color-questline-step-completed: #c9e900; /* lime green CTA */
+  --color-questline-gradient-start: #666666; /* base40 */
+  --color-questline-gradient-end: #c9e900; /* lime green CTA */
+
+  /* ===== HOURLY DRAW COLORS ===== */
+  --color-draw-countdown-green: oklch(85% 0.18 140);
+  --color-draw-countdown-yellow: oklch(88% 0.16 90);
+  --color-draw-countdown-red: oklch(52% 0.22 25);
+  --color-draw-live: oklch(88% 0.22 118); /* lime CTA */
+  --color-ticket-bg: oklch(14.3% 0 0); /* base10 */
+  --color-ticket-border: oklch(27.2% 0 0); /* base20 */
+  --color-ticket-text: oklch(100% 0 0); /* white */
+  --color-prize-gold: oklch(80% 0.15 75); /* #ffb300 */
+  --color-prize-silver: oklch(78% 0.02 0);
+  --color-prize-bronze: oklch(65% 0.12 55);
+  --draw-dialog-bg: oklch(0% 0 0); /* base0 black */
+  --draw-dialog-card-bg: oklch(7.4% 0 0); /* base5 */
+  --draw-dialog-border: oklch(27.2% 0 0); /* base20 */
+  --draw-pool-gradient-start: oklch(38.2% 0 0); /* base30 */
+  --draw-pool-gradient-end: oklch(14.3% 0 0); /* base10 */
+  --draw-timer-border-radius: 10px; /* B: common borderRadius */
+
+  /* ===== JACKPOT BOTTOM BAR GRADIENTS (Source B: jackpot*) ===== */
+  --gradient-jackpot-gc: linear-gradient(
+    315.58deg,
+    #512a00 1.45%,
+    #201000 99.37%
+  ); /* B:jackpotGradientEnd → jackpotGradientStart */
+  --gradient-jackpot-sc: linear-gradient(
+    315.12deg,
+    #101d42 2.35%,
+    #0d1317 99.77%
+  ); /* B:jackpotScGradientEnd → jackpotScGradientStart */
+
+  /* ===== LOYALTY COLORS (Source A: colors.loyalty*) ===== */
+  --color-loyalty-dark-gray: #353535; /* A:loyaltyDarkGray */
+  --color-loyalty-gray: #4e4e4e; /* A:loyaltyGray */
+  --color-loyalty-white: #d9d9d9; /* A:loyaltyWhite */
+  --color-loyalty-yellow: #ffbf00; /* A:loyaltyYellow */
+  --color-loyalty-gold: #ffbc03; /* A:loyaltyGold */
+  --color-loyalty-red: #fc1654; /* A:loyaltyRed = red */
+  --gradient-loyalty-progress: linear-gradient(90deg, #ffbf00 0%, #f57c00 100%); /* A:loyaltyYellow → B:primary */
+
+  /* ===== GAME DETAILS COLORS (Source: native/jackpota/src/theme/theme/game.ts) ===== */
+  --color-game-bg-shadow: #572c0080; /* game.backgroundShadow = brownTransparent */
+  --color-game-loader: #ffffff; /* game.gameplay.loaderColor = base100 */
+  --color-game-jackpot-bg: #000000cc; /* game.jackpot.background = base0 cc alpha */
+  --color-game-jackpot-gc: #ffb300; /* game.jackpot.gc = gold */
+  --color-game-jackpot-sc: #00ff41; /* game.jackpot.sc = greenHighlightedText */
+  --color-game-details-sc-play: #7fb800; /* game.details.scPlayButton = green */
+  --color-game-details-accent: #fac21b; /* game.details.accentText = iconYellow */
+  --color-game-details-section-bg: #0c0b0b; /* game.details.sectionBackground = background */
+  --color-game-details-bet-bg: #322514; /* game.details.gameBetInfoBackground = darkBrownBackground */
+  --color-game-details-shadow: #fac21b; /* game.details.gameInfoShadowColor = iconYellow */
+  --color-game-details-volatility-bg: #0c0b0b; /* game.details.volatilityBackground = background */
+
+  /* ===== GAME TILE TAG COLORS (Source: native/jackpota/src/theme/theme/game.ts) ===== */
+  --color-tag-new-bg: #2a9cff; /* game.tags.new.backgroundColor — blue */
+  --color-tag-new-fg: #ffffff; /* game.tags.new.color = base100 */
+  --color-tag-new-border: #1d7aca; /* game.tags.new.borderColor */
+  --color-tag-exclusive-bg: #9b43c1; /* game.tags.exclusive.backgroundColor — purple */
+  --color-tag-exclusive-fg: #ffffff; /* game.tags.exclusive.color = base100 */
+  --color-tag-exclusive-border: #7a03ae; /* game.tags.exclusive.borderColor */
+  --color-tag-hot-bg: #fc1654; /* A:red */
+  --color-tag-hot-fg: #ffffff;
+  --color-tag-jackpot-bg: #ffb300; /* gold */
+  --color-tag-jackpot-fg: #000000;
+  --color-tag-border-radius: 4px; /* C:$shapeBorderRadius */
+
+  /* ===== TOURNAMENT CARD COLORS ===== */
+  --color-tournament-card-border: oklch(27.2% 0 0); /* base20 #333333 */
+  --color-tournament-card-bg-start: #572c00; /* A:brown */
+  --color-tournament-card-bg-end: #201000; /* B:jackpotGradientStart */
+  --color-tournament-gradient-start: #572c00;
+  --color-tournament-gradient-end: #201000;
+  --color-tournament-finished-overlay: #000000; /* base0 */
+  --color-tournament-limits-bg: rgba(0, 0, 0, 0.5); /* base0 w/ alpha */
+  --color-tournament-position-bg: oklch(88% 0.22 118); /* lime CTA */
+  --color-tournament-position-text: oklch(0% 0 0); /* black */
+  --color-tournament-stats-bg: oklch(7.4% 0 0); /* base5 */
+  --color-tournament-stats-label: rgba(255, 255, 255, 0.6);
+  --color-tournament-stats-value: oklch(100% 0 0); /* white */
+  --color-tournament-prize-pool-value: oklch(93.3% 0.176 128.3); /* SC green */
+  --color-tournament-timer-bg: oklch(88% 0.22 118); /* #C9E900 lime CTA */
+  --color-tournament-timer-text: oklch(0% 0 0); /* black text on lime */
+  --color-tournament-status-running: #f57c00; /* orange primary */
+  --color-tournament-status-upcoming: oklch(27.2% 0 0); /* base20 */
+  --color-tournament-status-ended: oklch(67.6% 0 0); /* base60 */
+  --color-tournament-modal-bg: oklch(7.4% 0 0); /* base5 — dark neutral (PF: #2e0751 purple) */
+  --color-tournament-slider-bg: oklch(
+    14.3% 0 0
+  ); /* base10 #191919 — used by QuestRewards, RewardBox (PF: #4E187C purple) */
+  --color-tournament-slider-active: oklch(88% 0.22 118); /* lime CTA (PF: #D79AF3 purple) */
+  --color-tournament-slider-active-text: oklch(0% 0 0); /* black on lime (PF: #3A125D purple) */
+  --color-tournament-widget-bg: oklch(7.4% 0 0 / 0.9); /* base5 w/ alpha (PF: purple w/ alpha) */
+
+  /* ===== OFFER CHAIN COLORS (Source: native/jackpota/src/theme/theme/chainOffers.ts) ===== */
+  --color-timer-bg: oklch(0% 0 0); /* base0 */
+  --color-timer-text: oklch(100% 0 0); /* white */
+  --color-timer-urgent: oklch(55% 0.24 15); /* #FC1654 red */
+  --color-timer-offer-chain: oklch(47% 0.15 22); /* #B93536 - B:footerBackground */
+  --color-chain-timer-bg: #008020; /* chainOffers.timerBackground */
+  --color-chain-gc: #ffe33f; /* chainOffers.gc — GC highlight */
+  --color-chain-sc: #18e820; /* chainOffers.sc — SC highlight */
+  --color-chain-sc-bg: #8e4900b2; /* chainOffers.scBackground — orange-tinted with alpha */
+  --color-tag-offer: oklch(55% 0.24 15); /* red */
+  --color-tag-bonus: oklch(78% 0.18 130); /* green bonus */
+  --color-tag-featured: oklch(88% 0.22 118); /* lime CTA */
+
+  /* ===== HOVER/INTERACTIVE STATE COLORS ===== */
+  --color-hover-overlay: oklch(100% 0 0 / 0.1);
+  --color-active-overlay: oklch(0% 0 0 / 0.1);
+
+  /* ===== JACKPOT TIER COLORS (Source B: jackpot* colors) ===== */
+  --color-jackpot-mini: oklch(67% 0.17 55); /* #f57c00 orange */
+  --color-jackpot-minor: oklch(80% 0.15 75); /* #ffb300 gold */
+  --color-jackpot-major: oklch(88% 0.18 145); /* green */
+  --color-jackpot-grand: oklch(55% 0.24 15); /* #FC1654 red */
+  --color-jackpot-background: oklch(28% 0.07 55); /* #572c00 - B:jackpotSectionBackground */
+  --color-jackpot-border: oklch(25% 0.06 50); /* #563819 - B:jackpotSectionBorder */
+  --color-jackpot-last-won: oklch(76.2% 0 0); /* #b3b3b3 base70 */
+  --color-jackpot-row-bg: #18130e; /* jackpots.jackpotsRowBackground = brandAccentSecondary50 */
+  --color-jackpot-row-text: #fbb400; /* jackpots.jackpotsRowText = gold10 */
+  --color-jackpot-optin-icon: #fbab00; /* jackpots.bottomBar.optedInInfoIcon = yellow */
+  --color-jackpot-banner-border: #c0b10d; /* jackpots.banner.borderColor = brandAccentPrimary75 */
+  --color-jackpot-banner-title: #ffdd33; /* jackpots.banner.titleColor = brandAccentPrimary60 */
+  --color-jackpot-sc-border: #00a6ed; /* jackpots.banners.SC.borderColor = blueLight */
+  --color-jackpot-sc-title: #7fb800; /* jackpots.banners.SC.titleColor = green */
+  --color-jackpot-gc-border: #fbab00; /* jackpots.banners.GC.borderColor = yellow */
+  --color-jackpot-gc-title: #fbab00; /* jackpots.banners.GC.titleColor = yellow */
+
+  /* ===== BIG WIN SWIMLANE COLORS (Source: native/jackpota/src/theme/theme/bigWinSwimlane.ts) ===== */
+  --color-bigwin-gc-card-border: #7d3215; /* richBrown */
+  --color-bigwin-gc-card-gradient-start: #7d321521; /* richBrownGradientStart */
+  --color-bigwin-gc-card-gradient-end: #e35b2640; /* richBrownGradientEnd */
+  --color-bigwin-gc-badge-border: #ec8500; /* richOrange */
+  --color-bigwin-gc-badge-title: #50200d; /* richPaleBrown */
+  --color-bigwin-gc-badge-bg: #fac21d; /* richYellow */
+  --color-bigwin-sc-card-border: #fac21b; /* iconYellow */
+  --color-bigwin-sc-card-gradient-start: #d5b11c26; /* yellowGradientStart */
+  --color-bigwin-sc-card-gradient-end: #ffce0026; /* yellowGradientEnd */
+  --color-bigwin-sc-badge-border: #18e820; /* brightGreen */
+  --color-bigwin-sc-badge-title: #ffffff; /* base100 */
+  --color-bigwin-sc-badge-bg: #0bbf12; /* richGreen */
+
+  /* ===== RAF (Refer a Friend) COLORS ===== */
+  --color-raf-gradient-start: oklch(14.3% 0 0); /* base10 */
+  --color-raf-gradient-end: oklch(7.4% 0 0 / 0.66); /* base5 w/ alpha */
+  --color-raf-stat-label: oklch(92.2% 0 0); /* base90 #e5e5e5 */
+  --color-raf-stat-background: oklch(14.3% 0 0); /* base10 */
+
+  /* ===== HEADER COLORS (Source: navigation.ts header) ===== */
+  --color-header-background: oklch(0% 0 0); /* #000000 - navigation.header.backgroundColor = base0 */
+  --color-header-border: oklch(27.2% 0 0); /* #333333 - navigation.header.borderColor = base20 */
+
+  /* ===== BOTTOM TAB BAR COLORS (Source: navigation.ts tabBar) ===== */
+  --color-bottom-tab-bg: #201914; /* navigation.tabBar.backgroundColor (business-custom) */
+  --color-bottom-tab-border: #584e36; /* navigation.tabBar.borderColor (business-custom) */
+  --color-bottom-tab-icon: oklch(67.6% 0 0); /* #999999 - navigation.tabBar.icon = base60 */
+  --color-bottom-tab-icon-active: oklch(94% 0.15 100); /* #ffee33 - navigation.tabBar.iconActive = brandAccentPrimary */
+  --color-bottom-tab-text: oklch(100% 0 0); /* #ffffff - navigation.tabBar.text = base100 */
+  --color-bottom-tab-text-active: oklch(94% 0.15 100); /* #ffee33 - navigation.tabBar.textActive = brandAccentPrimary */
+
+  /* ===== SIDEBAR/MENU DRAWER COLORS (Source: navigation.ts drawer) ===== */
+  --color-menu-link: oklch(100% 0 0); /* #ffffff - drawer.drawerLinkText = base100 */
+  --color-menu-link-selected: oklch(94% 0.15 100); /* #ffee33 - drawer.drawerLinkTextSelected = brandAccentPrimary */
+  --color-menu-link-bg-selected: rgba(255, 255, 255, 0.15);
+  --color-menu-link-bg-hover: rgba(255, 255, 255, 0.08);
+  --color-menu-divider: #333333; /* base20 */
+  --color-menu-icon: oklch(67.6% 0 0); /* #999999 - drawer.icon = base60 */
+  --color-menu-icon-selected: oklch(94% 0.15 100); /* #ffee33 - drawer.iconSelected = brandAccentPrimary */
+  --color-menu-version: rgba(255, 255, 255, 0.54);
+
+  /* ===== SEMANTIC SURFACE TOKENS ===== */
+  --color-surface-canvas: oklch(0% 0 0); /* #000000 - base0 */
+  --color-surface-app: oklch(4.5% 0 0); /* #0c0b0b - B:background */
+  --color-surface-base: oklch(7.4% 0 0); /* #0d0d0d - base5 */
+  --color-surface-elevated: oklch(14.3% 0 0); /* #191919 - base10 */
+  --color-surface-card: oklch(7.4% 0 0); /* #0d0d0d - base5 */
+  --color-surface-header: oklch(0% 0 0); /* #000000 - navigation.header.backgroundColor = base0 */
+  --color-surface-overlay: oklch(0% 0 0 / 0.75); /* B:hardBackdrop */
+  --color-dialog-backdrop: oklch(0% 0 0 / 0.85); /* Dark neutral backdrop for native dialog */
+  --color-surface-locked: oklch(0% 0 0 / 0.5);
+  --color-surface-toast: oklch(25% 0 0); /* ~#363636 */
+  --color-surface-alert: #201b1b; /* A:darkGrey */
+
+  /* ===== MODAL COLORS (Source: native/jackpota/src/theme/theme/modals.ts) ===== */
+  --color-modal-card-bg: oklch(0% 0 0); /* modals.cardBackground = base0 */
+  --color-modal-card-border: oklch(27.2% 0 0); /* modals.cardBorder = base20 */
+  --color-modal-title: #fac21b; /* modals.titleColor = iconYellow */
+  --color-modal-daily-gc: #fbb400; /* modals.dailyReward.gcAmount = gold10 */
+  --color-modal-daily-sc: #7fb800; /* modals.dailyReward.scAmount = green */
+  --color-modal-daily-footer: oklch(67.6% 0 0); /* modals.dailyReward.footerText = base60 */
+  --color-modal-sweepstakes-bg: #3a3030; /* modals.whatIsSweepstakes.background */
+  --color-modal-sweepstakes-border: #8c8780; /* modals.whatIsSweepstakes.border */
+
+  /* ===== CLOSE BUTTON TOKENS ===== */
+  --color-close-icon: #ffffff; /* B:closeButtonColor */
+
+  /* ===== SEMANTIC BORDER TOKENS ===== */
+  --color-border-default: oklch(27.2% 0 0); /* #333333 - base20 / B:borderDivider */
+  --color-border-subtle: oklch(14.3% 0 0); /* #191919 - base10 */
+  --color-border-focus: oklch(88% 0.17 88); /* Jackpota gold CTA */
+  --color-border-success: oklch(92% 0.16 128); /* green-400 */
+  --color-border-error: oklch(52% 0.22 25); /* #DD1717 - systemError */
+
+  /* ===== SEMANTIC TEXT TOKENS ===== */
+  --color-text-primary: oklch(100% 0 0); /* #ffffff - B:text */
+  --color-text-secondary: oklch(92.2% 0 0); /* #E5E5E5 - B:textSecondary */
+  --color-text-muted: oklch(76.2% 0 0); /* #b3b3b3 - base70 */
+  --color-text-accent: oklch(88% 0.17 88); /* Jackpota gold CTA */
+  --color-text-success: oklch(92% 0.16 128); /* green-400 */
+  --color-text-error: oklch(52% 0.22 25); /* #DD1717 - systemError */
+  --color-text-on-dark: oklch(100% 0 0); /* white */
+
+  /* ===== CURRENCY COLOR TOKENS ===== */
+  --color-gc: oklch(90% 0.15 95); /* #ffe33f - GC (shared) */
+  --color-sc: oklch(92% 0.16 128); /* #c6ff77 - SC (shared) */
+
+  /* ===== GRADIENT TOKENS ===== */
+  --gradient-cta: var(--color-accent-primary);
+  --gradient-action: var(--color-accent-primary);
+  --color-cta-bg: var(--color-accent-primary);
+  --color-action-bg: var(--color-accent-primary);
+  --color-action-border: transparent;
+  --color-action-text: var(--shop-new-text-on-gold);
+  --color-cta-text: var(--shop-new-text-on-gold);
+  --gradient-gc: linear-gradient(180deg, oklch(90% 0.15 95) 0%, oklch(75% 0.14 85) 100%);
+  --gradient-sc: linear-gradient(180deg, oklch(85% 0.18 140) 0%, oklch(65% 0.16 135) 100%);
+  --gradient-vip: linear-gradient(180deg, oklch(80% 0.15 75) 0%, oklch(67% 0.17 55) 100%); /* #ffb300 → #f57c00 */
+  --gradient-header: linear-gradient(180deg, oklch(7.4% 0 0) 0%, oklch(0% 0 0 / 0.85) 100%); /* base5 → black */
+  --gradient-progress: linear-gradient(90deg, oklch(67% 0.17 55), oklch(88% 0.17 88)); /* orange to gold */
+  --gradient-scrollbar: linear-gradient(180deg, oklch(38.2% 0 0) 0%, oklch(27.2% 0 0) 100%); /* base30 → base20 */
+  --gradient-raf: linear-gradient(180deg, oklch(14.3% 0 0) 6.67%, oklch(7.4% 0 0 / 0.66) 100%); /* base10 → base5 */
+  --gradient-sidebar: linear-gradient(180deg, #1c1c1c 0%, #191919 40%, #000000 100%); /* brandBase2 → base0 */
+  --color-sidebar-bg: oklch(0% 0 0); /* #000000 - drawer.backgroundColor = base0 */
+  --color-sidebar-section-bg: #0d1317; /* drawer.sectionMenuBackground = sectionsBackground */
+  --color-sidebar-accordion-bg: #382915; /* drawer.accordionContentBackground = brandAccentSecondary */
+
+  /* ===== SHADOW TOKENS ===== */
+  --shadow-glow-cyan: 0 -4px 20px 0 oklch(88% 0.17 88 / 0.46), 0 4px 20px 0 oklch(70% 0.16 76 / 0.46);
+  --shadow-card: 0 0 20px oklch(0% 0 0 / 0.5);
+  --shadow-text: 0 1px 2px oklch(0% 0 0 / 0.8);
+  --shadow-text-soft: 0 0.5px 0.5px oklch(0% 0 0 / 0.45);
+
+  /* ===== TYPOGRAPHY ===== */
+  /* Web frontend uses Poppins (font.ts), native uses Lato */
+  --font-display: 'Poppins', 'Lato', 'Helvetica', 'Arial', sans-serif;
+  --font-body: 'Poppins', 'Lato', 'Helvetica', 'Arial', sans-serif;
+
+  /* ===== BORDER RADII (Source B: borderRadius 10 is the native standard) ===== */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px; /* C:$shapeBorderRadius */
+  --radius-md: 8px;
+  --radius-lg: 10px; /* B: native standard borderRadius */
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 200px;
+  --radius-button: 10px; /* B: native button borderRadius */
+  --radius-full: 9999px;
+
+  /* ===== INPUT VISUAL ===== */
+  --input-border-radius: 10px; /* B: native borderRadius */
+  --input-border-width: 1px;
+  --input-border-bottom-width: 1px;
+  --input-bg: oklch(14.3% 0 0); /* #191919 - base10 */
+  --input-color: oklch(100% 0 0); /* white */
+  --input-border-color: oklch(27.2% 0 0); /* #333333 - base20 */
+  --input-placeholder-color: oklch(49% 0 0); /* #666666 - base40 */
+  --input-hover-border-color: oklch(59.9% 0 0); /* #808080 - base50 */
+  --input-focus-border-color: oklch(88% 0.22 118); /* #C9E900 - lime CTA */
+  --input-error-border-color: oklch(52% 0.22 25); /* #DD1717 */
+  --input-success-border-color: oklch(75% 0.28 140);
+
+  /* ===== PROFILE PAGE VISUAL (Source: native/jackpota/src/theme/theme/profile.ts) ===== */
+  --profile-section-radius: 10px; /* native borderRadius */
+  --profile-section-bg: #0c0b0b; /* profile.cardBackground = colors.background */
+  --profile-section-border: #382915; /* profile.border = brandAccentSecondary */
+  --profile-title-color: #fac21b; /* profile.title = iconYellow */
+  --profile-input-border-radius: 10px;
+  --color-profile-text: #ffffff; /* base100 */
+  --color-profile-input-bg: #222629; /* profile.inputBackground = gray */
+  --color-profile-input-text: #cccccc; /* profile.inputText = base80 */
+  --color-profile-divider: #333333; /* base20 */
+  --color-profile-placeholder: #ffffff; /* textInputPlaceholder */
+  --color-profile-disabled: #333333; /* base20 */
+  --color-profile-label-disabled: rgba(51, 51, 51, 0.8); /* base20 w/ opacity */
+  --color-profile-copy-btn: #ffffff; /* profile.copyButton = base100 */
+  --color-profile-user-id: #e5e5e5; /* profile.userId = base90 */
+
+  /* Profile badge chip accent colors (brand-independent semantic) */
+  --color-badge-green: oklch(0.72 0.15 155);
+  --color-badge-gold: oklch(0.78 0.14 75);
+  --color-badge-silver: oklch(0.7 0.02 260);
+  --color-badge-purple: oklch(0.65 0.18 290);
+  --color-badge-pink: oklch(0.7 0.18 340);
+  --color-badge-blue: oklch(0.65 0.16 240);
+  --color-badge-teal: oklch(0.7 0.14 185);
+
+  /* ===== IN-PLAY ICON COLORS ===== */
+  --color-in-play-progress-bg: oklch(14.3% 0 0 / 0.5); /* base10 */
+  --color-in-play-progress-fill: oklch(88% 0.22 118); /* lime CTA */
+  --color-in-play-timer-bg: oklch(0% 0 0 / 0.9); /* base0 */
+  --color-in-play-timer-text: oklch(100% 0 0); /* white */
+
+  /* ===== HOME ICON VISUAL ===== */
+  --home-icon-progress-border-radius: 4px;
+  --home-icon-progress-fill-radius: 4px;
+  --home-icon-timer-border-radius: 20px;
+  --color-home-icon-claim-bg: #00ff51;
+  --color-home-icon-timer-border: #ffcee5;
+  --gradient-home-icon-timer: linear-gradient(0deg, #5d0123 0%, #c00157 100%);
+  --color-home-icon-timer-bg: oklch(88% 0.22 118); /* lime CTA */
+  --color-home-icon-timer-text: #ffd83b;
+  --color-home-icon-progress-bg: oklch(27.2% 0 0); /* base20 */
+  --color-home-icon-progress-fill: oklch(88% 0.22 118); /* lime CTA */
+  --color-home-icon-progress-border: oklch(27.2% 0 0); /* base20 */
+  --color-home-icon-progress-before-bg: oklch(7.4% 0 0); /* base5 */
+  --color-home-icon-button-border: oklch(52% 0.17 22); /* #CE3B3C red */
+
+  /* ===== SWIMLANE VISUAL ===== */
+  --swimlane-link-border-radius: 60px;
+  --color-swimlane-link-border: var(--color-base-50);
+
+  /* ===== GAME TILE VISUAL ===== */
+  --tile-border-radius: 4px;
+
+  /* ===== SIDEBAR VISUAL ===== */
+  --sidebar-link-border-radius: 50px;
+
+  /* ===== GET COINS VISUAL ===== */
+  --color-get-coins-gradient-1: oklch(60% 0.21 22); /* #FE494A red */
+  --color-get-coins-gradient-2: oklch(38% 0.12 22); /* #962B2C dark red */
+  --get-coins-text-shadow: -1px 0 5px rgba(0, 0, 0, 0.8);
+
+  /* ===== RANDOM REWARD / WHEEL BACKDROP ===== */
+  --color-random-reward-backdrop: oklch(0% 0 0 / 0.8); /* B:hardBackdrop — dark neutral, no purple */
+
+  /* ===== OFFER CHAIN COLORS ===== */
+  --color-offer-chain-backdrop: oklch(0% 0 0 / 0.8); /* B:hardBackdrop */
+
+  /* ===== SHOP TILE VISUAL (Source B/C) ===== */
+  --shop-tile-border-radius: 30px;
+  --color-shop-tile-bg: #201f1f; /* C:$shopTileBg */
+  --color-shop-tile-border: #f57c00; /* B:primary orange */
+  --color-shop-tile-border-vip: #ffee33; /* A:brandAccentPrimary yellow */
+  --color-shop-label: #000000; /* black text */
+  --color-shop-amount: #c9e900; /* lime CTA */
+  --color-shop-vip-text: #ffee33; /* A:brandAccentPrimary */
+  --color-shop-old-price: #666666; /* base40 */
+
+  /* Shop tile gradients (Source C: $gold-gradient, $background-store) */
+  --gradient-shop-header: linear-gradient(
+    137deg,
+    #ffb300 20%,
+    #f5a200 40%,
+    #f57c00 50%,
+    #e06d00 60%,
+    #c86200 80%
+  ); /* gold→orange */
+  --gradient-shop-header-vip: linear-gradient(137deg, #fff070 20%, #ffd30f 40%, #e7d20b 50%, #ffb500 60%, #f49818 80%);
+  --gradient-shop-sc: linear-gradient(90deg, #c7ff50 0%, #47d631 100%); /* SC green (shared) */
+  --gradient-shop-fs: linear-gradient(90deg, #ffb300 0%, #f57c00 100%); /* gold→orange */
+  --gradient-shop-button: var(--color-accent-primary);
+
+  /* ===== MB SHOP THEME COLORS (Source: native/jackpota/src/theme/theme/shop.ts) ===== */
+  --color-shop-card-bg: #1c1c1c; /* shop.cardBackground = gray0 */
+  --color-shop-reward-card-bg: #252525; /* shop.rewardCardBackground = gray02 */
+  --color-shop-sc-reward-bg: #4b1f0c; /* shop.scRewardCardBackground = richDarkBrown */
+  --color-shop-sc-reward-text: #ffee33; /* shop.scRewardText = brandAccentPrimary */
+  --color-shop-gc-reward-text: #fac21b; /* shop.gcRewardText = iconYellow */
+  --color-shop-special-gradient: linear-gradient(180deg, #201b1b 0%, #322514 100%); /* shop.specialOfferCardGradient */
+  --color-shop-special-offers-blur: color-mix(in oklch, var(--color-accent-secondary) 35%, transparent);
+  --color-shop-tag-bg: #17fc83; /* shop.tagBackground = lightGreen */
+  --color-shop-tag-title: #ffffff; /* shop.tagTitleColor = base100 */
+  --color-shop-tag-title-bg: #fc1654; /* shop.tagTitleBackgroundColor = red */
+  --color-shop-tag-subtitle: #127c44; /* shop.tagSubtitleColor = darkGreen */
+  --color-shop-daily-tag-bg: #fc1654; /* shop.tagBackgroundDailyReward = red */
+  --color-shop-daily-tag-title-bg: #fac21b; /* shop.tagTitleBackgroundColorDailyReward = iconYellow */
+  --color-shop-daily-tag-title-color: #fc1654; /* shop.tagTitleColorDailyReward = red */
+  --color-shop-daily-tag-subtitle: #ffffff; /* shop.tagSubtitleColorDailyReward = base100 */
+  --color-shop-daily-footer-text: #7e7e7e; /* shop.dailyRewardFooterText = gray30 */
+  --color-shop-info-icon: #ffffff; /* shop.infoIcon = base100 */
+  --color-shop-disabled-daily-text: #7e7e7e; /* shop.disabledDailyRewardText = gray30 */
+
+  /* ===== PROMOTIONS THEME COLORS (Source: native/jackpota/src/theme/theme/promotions.ts) ===== */
+  --color-promo-bg-section: #1c1c1c; /* promotions.details.backgroundSection = gray0 */
+  --color-promo-accent-text: #fbab00; /* promotions.details.accentText = yellow */
+  --color-promo-terms-bg: #382915; /* promotions.details.termsBackground = brandAccentSecondary */
+  --color-promo-card-bg: #382915; /* promotions.details.cardBackground = brandAccentSecondary */
+  --color-promo-card-title-border: #dd1717; /* promotions.details.cardTitleBorder = systemError */
+  --color-promo-optin-bg: #222629; /* promotions.details.optInBackgroundSection = gray */
+  --color-promo-games-bg: #222629; /* promotions.details.gamesListBackground = gray */
+
+  /* ===== CREATOR CARD VISUAL ===== */
+  --creator-card-border-radius: 10px; /* B: native borderRadius */
+  --color-creator-card-border: var(--color-base-5);
+  --color-creator-card-border-live: var(--color-primary-green);
+  --color-creator-card-border-starting: oklch(88% 0.22 118); /* lime CTA */
+  --color-creator-card-border-upcoming: var(--color-base-30);
+  --color-creator-card-bg: linear-gradient(
+    180deg,
+    oklch(0% 0 0 / 0.4) 9.13%,
+    oklch(0% 0 0 / 0.1) 35.58%,
+    oklch(0% 0 0 / 0.1) 48.08%,
+    oklch(5% 0 0 / 0.85) 80.29%
+  );
+  --color-creator-card-title: var(--color-base-95);
+  --color-creator-card-date: var(--color-base-40);
+
+  /* Creator status badge visual */
+  --creator-status-badge-border-radius: 150px;
+  --color-creator-status-bg: #666666; /* base40 */
+  --color-creator-status-backdrop: oklch(0% 0 0 / 0.4);
+  --color-creator-status-text: var(--color-base-90);
+  --color-creator-status-live-bg: var(--color-primary-green);
+  --color-creator-status-live-text: var(--color-base-0);
+  --color-creator-status-starting-bg: oklch(88% 0.22 118); /* lime CTA */
+  --color-creator-status-starting-text: var(--color-base-0);
+  --color-creator-status-upcoming-bg: var(--color-base-40);
+  --color-creator-status-upcoming-text: var(--color-base-0);
+
+  /* ===== SHOP NEW VISUAL ===== */
+  --shop-new-card-radius: 24px;
+  --shop-new-buy-radius: 10px; /* B: native borderRadius */
+  --shop-new-pill-radius: 10px;
+  --shop-new-badge-radius: 12px;
+
+  /* Shop-new button fills */
+  --shop-new-buy-bg: var(--color-accent-primary);
+  --shop-new-buy-color: var(--shop-new-text-on-gold);
+  --shop-new-sc-pill-bg: linear-gradient(180deg, oklch(72% 0.18 145) 0%, oklch(60% 0.2 140) 100%);
+  --shop-new-fs-pill-bg: linear-gradient(180deg, oklch(80% 0.15 75) 0%, oklch(67% 0.17 55) 100%); /* gold→orange */
+  --shop-new-card-bg: var(--color-shop-card-bg);
+  --shop-new-card-border-color: color-mix(in oklch, var(--shop-new-gold) 32%, var(--color-base-20));
+  --shop-new-section-divider: color-mix(in oklch, var(--color-border-subtle) 45%, transparent);
+  --shop-new-card-surface-bg:
+    linear-gradient(180deg, color-mix(in oklch, var(--shop-new-gold) 10%, transparent), transparent 52%),
+    color-mix(in oklch, var(--color-shop-card-bg, var(--shop-new-card-bg)) 82%, var(--color-base-0));
+  --shop-new-card-shadow: 0 8px 20px oklch(0% 0 0 / 0.38), inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  --shop-new-card-best-value-shadow:
+    0 0 0 1px color-mix(in oklch, var(--shop-new-best-value-border-color) 40%, transparent),
+    0 10px 24px oklch(0% 0 0 / 0.42), inset 0 1px 0 oklch(100% 0 0 / 0.08);
+  --shop-new-card-selected-shadow:
+    0 0 0 2px color-mix(in oklch, var(--shop-new-gold) 34%, transparent), 0 12px 26px oklch(0% 0 0 / 0.45),
+    inset 0 1px 0 oklch(100% 0 0 / 0.08);
+  --shop-new-badge-shadow: 0 3px 8px oklch(0% 0 0 / 0.42);
+  --shop-new-card-gc-text-shadow: 0 2px 7px var(--shop-new-gc-text-shadow);
+  --shop-new-card-art-shadow: drop-shadow(0 7px 13px oklch(0% 0 0 / 0.56));
+  --shop-new-daily-border: color-mix(in oklch, var(--shop-new-daily-accent) 32%, transparent);
+  --shop-new-daily-bg:
+    linear-gradient(135deg, color-mix(in oklch, var(--shop-new-gold) 13%, transparent), transparent 72%),
+    color-mix(in oklch, var(--color-shop-card-bg, var(--shop-new-card-bg)) 88%, var(--color-base-0));
+  --shop-new-daily-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  --shop-new-daily-icon-shadow: drop-shadow(0 4px 9px oklch(0% 0 0 / 0.42));
+  --shop-new-daily-check-border: color-mix(in oklch, var(--shop-new-daily-accent) 34%, transparent);
+  --shop-new-daily-check-bg: color-mix(in oklch, var(--shop-new-daily-accent) 12%, transparent);
+  --shop-new-daily-burst-shadow: 0 0 6px color-mix(in oklch, var(--shop-new-gold) 55%, transparent);
+  --shop-new-upsell-surface-bg:
+    linear-gradient(135deg, color-mix(in oklch, var(--shop-new-gold) 10%, transparent), transparent 46%),
+    color-mix(in oklch, var(--color-shop-card-bg, var(--shop-new-card-bg)) 90%, var(--color-base-0));
+  --shop-new-upsell-shadow: 0 14px 34px oklch(0% 0 0 / 0.58);
+  --shop-new-upsell-dismiss-border: oklch(100% 0 0 / 0.12);
+  --shop-new-upsell-dismiss-bg: oklch(100% 0 0 / 0.08);
+  --shop-new-rarity-common-color: oklch(60% 0.02 250);
+  --shop-new-rarity-rare-color: oklch(65% 0.15 250);
+  --shop-new-rarity-epic-color: oklch(58% 0.18 300);
+  --shop-new-rarity-legendary-color: oklch(80% 0.17 85);
+
+  /* Best Value card */
+  --shop-new-best-value-border-color: oklch(80.2% 0.192 130.7);
+  --shop-new-best-value-glow-color: oklch(80.2% 0.192 130.7 / 0.35);
+
+  /* Premium card */
+  --shop-new-premium-border-color: oklch(94% 0.15 100); /* brandAccentPrimary yellow */
+  --shop-new-premium-glow-color: oklch(94% 0.15 100 / 0.35);
+
+  /* Timer colors */
+  --shop-new-timer-normal: var(--color-base-100);
+  --shop-new-timer-warning: oklch(87% 0.15 90); /* systemWarning */
+  --shop-new-timer-urgent: oklch(52% 0.22 25); /* systemError */
+
+  /* Badge colors */
+  --shop-new-badge-best-value: oklch(80.2% 0.192 130.7);
+  --shop-new-badge-premium: oklch(94% 0.15 100); /* yellow */
+  --shop-new-badge-popular: oklch(88% 0.22 118); /* lime CTA */
+  --shop-new-badge-starter: var(--color-base-40);
+  --shop-new-badge-limited: oklch(52% 0.22 25); /* red error */
+  --shop-new-badge-best-bundle: oklch(94% 0.15 100); /* yellow */
+
+  /* Daily reward - gold accent for Jackpota */
+  --shop-new-daily-reward-bg: oklch(14.3% 0 0); /* base10 */
+  --shop-new-daily-reward-claim-bg: var(--color-accent-primary);
+  --shop-new-daily-accent: var(--shop-new-gold);
+  --shop-new-daily-btn-bg: var(--shop-new-buy-bg);
+  --shop-new-daily-btn-color: var(--shop-new-text-on-gold);
+  --shop-new-daily-btn-border-color: var(--shop-new-daily-claim-border);
+  --shop-new-daily-btn-radius: var(--radius-button);
+  --shop-new-daily-btn-shadow: none;
+  --shop-new-daily-btn-text-shadow: none;
+
+  /* SC text color */
+  --shop-new-sc-text-color: oklch(72% 0.18 145);
+
+  /* Overlay backdrop */
+  --shop-new-overlay-bg: oklch(0% 0 0 / 0.85);
+  --shop-new-bundle-overlay-bg: linear-gradient(90deg, oklch(0% 0 0 / 0.7) 0%, oklch(0% 0 0 / 0.3) 100%);
+
+  /* Savings indicator */
+  --shop-new-savings-color: oklch(80.2% 0.192 130.7);
+
+  /* Upsell bar */
+  --shop-new-upsell-bg: linear-gradient(90deg, oklch(14.3% 0 0) 0%, oklch(27.2% 0 0) 100%); /* base10 → base20 */
+  --shop-new-upsell-border-color: oklch(94% 0.15 100 / 0.3); /* yellow accent */
+
+  /* Gold accent */
+  --shop-new-gold: oklch(94% 0.15 100); /* brandAccentPrimary yellow */
+  --shop-new-gold-dim: oklch(74% 0.12 98); /* brandAccentPrimary75 */
+
+  /* Shared CTA/buy border */
+  --shop-new-cta-border: transparent;
+
+  /* Text-on-badge contrast colors */
+  --shop-new-text-on-green: oklch(10% 0.05 140);
+  --shop-new-text-on-gold: oklch(12% 0.04 55);
+  --shop-new-text-on-cyan: oklch(10% 0.04 200);
+
+  /* Card tier glow colors */
+  --shop-new-popular-glow: oklch(80% 0.15 75 / 0.22);
+  --shop-new-starter-glow: oklch(92% 0.18 115 / 0.25); /* lime glow */
+
+  /* GC amount text-shadow */
+  --shop-new-gc-text-shadow: oklch(80% 0.15 75 / 0.4); /* gold glow */
+
+  /* Timer warning/urgent alpha variants */
+  --shop-new-timer-warning-border: oklch(87% 0.15 90 / 0.25);
+  --shop-new-timer-warning-bg: oklch(87% 0.15 90 / 0.06);
+  --shop-new-timer-urgent-border: oklch(52% 0.22 25 / 0.3);
+  --shop-new-timer-urgent-bg: oklch(52% 0.22 25 / 0.07);
+
+  /* Daily reward claim button border */
+  --shop-new-daily-claim-border: oklch(35% 0.12 118 / 0.5); /* lime-tinted */
+
+  /* Spins bonus pill */
+  --shop-new-spins-pill-bg: color-mix(in oklch, oklch(80% 0.15 75) 18%, transparent);
+  --shop-new-spins-pill-border: color-mix(in oklch, oklch(80% 0.15 75) 35%, transparent);
+  --shop-new-spins-pill-color: oklch(94% 0.15 100); /* brandAccentPrimary */
+
+  /* Daily reward background tint */
+  --shop-new-daily-bg-tint: oklch(18% 0.06 145);
+
+  /* Bundle card variant backgrounds and borders */
+  --shop-new-bundle-starter-bg: linear-gradient(
+    160deg,
+    oklch(16% 0.06 200) 0%,
+    oklch(12% 0.04 210) 40%,
+    var(--color-base-5) 100%
+  );
+  --shop-new-bundle-starter-border: oklch(45% 0.12 200 / 0.35);
+  --shop-new-bundle-vip-bg: linear-gradient(
+    160deg,
+    oklch(18% 0.08 60) 0%,
+    oklch(14% 0.06 50) 35%,
+    var(--color-base-5) 100%
+  );
+  --shop-new-bundle-vip-border: oklch(80% 0.15 75 / 0.4);
+  --shop-new-bundle-vip-glow: oklch(80% 0.15 75 / 0.06);
+
+  /* Bundle spins/wheel pill colors */
+  --shop-new-bundle-spins-bg: oklch(14% 0.06 200 / 0.5);
+  --shop-new-bundle-spins-border: oklch(45% 0.14 200 / 0.3);
+  --shop-new-bundle-spins-color: oklch(92% 0.18 115);
+  --shop-new-bundle-wheel-bg: oklch(16% 0.08 60 / 0.5);
+  --shop-new-bundle-wheel-border: oklch(80% 0.15 75 / 0.35);
+
+  /* Upsell gold border */
+  --shop-new-upsell-gold-border: oklch(94% 0.15 100 / 0.3);
+
+  /* Package card tier backgrounds - Jackpota black/gold tones */
+  --shop-new-card-premium-bg: color-mix(in oklch, oklch(94% 0.15 100) 12%, var(--color-base-0));
+  --shop-new-card-premium-border: color-mix(in oklch, oklch(94% 0.15 100) 55%, transparent);
+  --shop-new-card-popular-bg: color-mix(in oklch, oklch(80% 0.15 75) 9%, var(--color-base-0));
+  --shop-new-card-popular-border: color-mix(in oklch, oklch(80% 0.15 75) 42%, transparent);
+
+  /* Coin particle */
+  --shop-new-coin-particle-bg: linear-gradient(
+    135deg,
+    oklch(80% 0.15 75) 0%,
+    oklch(67% 0.17 55) 100%
+  ); /* gold→orange */
+
+  /* Special offer card header gradients - Jackpota black/gold theme */
+  --shop-new-so-header-default: linear-gradient(135deg, oklch(30% 0.09 80) 0%, oklch(15% 0.04 70) 100%);
+  --shop-new-so-header-welcome: linear-gradient(135deg, oklch(42% 0.13 82) 0%, oklch(20% 0.06 74) 100%);
+  --shop-new-so-header-deal: linear-gradient(135deg, oklch(34% 0.11 82) 0%, oklch(17% 0.05 72) 100%);
+  --shop-new-so-header-vip: linear-gradient(135deg, oklch(40% 0.14 75) 0%, oklch(30% 0.12 60) 100%);
+  --shop-new-so-header-flash: linear-gradient(135deg, oklch(45% 0.18 25) 0%, oklch(35% 0.16 15) 100%);
+  --shop-new-so-save-text: oklch(10% 0.05 140);
+  --shop-new-so-cta-border: transparent;
+  --shop-new-so-cta-radius: var(--radius-button);
+  --shop-new-so-welcome-border: color-mix(in oklch, oklch(50% 0.16 170) 45%, transparent);
+  --shop-new-so-welcome-glow: oklch(50% 0.16 170 / 0.2);
+  --shop-new-so-vip-border: color-mix(in oklch, oklch(80% 0.15 75) 45%, transparent);
+  --shop-new-so-vip-glow: oklch(80% 0.15 75 / 0.2);
+  --shop-new-so-flash-border: color-mix(in oklch, oklch(55% 0.22 25) 40%, transparent);
+
+  /* ─── Stars (warm gold currency) ─── */
+  --star-core: oklch(80% 0.15 75); /* #ffb300 gold */
+  --star-light: oklch(94% 0.15 100); /* #ffee33 brandAccentPrimary */
+  --star-dark: oklch(67% 0.17 55); /* #f57c00 orange */
+  --star-glow: oklch(80% 0.15 75 / 40%);
+  --star-surface: oklch(7.4% 0 0 / 80%); /* base5 */
+  --gradient-star: linear-gradient(
+    135deg,
+    oklch(67% 0.17 55) 0%,
+    oklch(80% 0.15 75) 50%,
+    oklch(94% 0.15 100) 100%
+  ); /* orange→gold→yellow */
+
+  /* ─── Album / Card Collection ─── */
+  --color-progress-track: oklch(30% 0 0 / 80%); /* neutral dark gray track */
+  --color-progress-text: oklch(100% 0 0); /* white text on progress bars */
+  --color-progress-text-shadow: rgb(0 0 0 / 50%); /* drop shadow for progress text legibility */
+  --color-card-disabled-bg: oklch(22% 0 0); /* neutral gray for unowned cards */
+  --gradient-album-page-bg: linear-gradient(
+    180deg,
+    rgb(80 60 20 / 25%) 0%,
+    rgb(40 30 10 / 15%) 50%,
+    var(--color-surface-base) 100%
+  );
+
+  /* Album surface migration tokens (currently-hardcoded chromatic values) */
+  --color-album-star-glow: oklch(85% 0.18 85 / 60%); /* star balance drop-shadow glow */
+  --color-album-pack-glow-strong: oklch(95.29% 0.0781 95.7 / 50%); /* = rgb(255 240 180 / 50%) pack radial inner */
+  --color-album-pack-glow-soft: oklch(85.94% 0.1588 85.9 / 25%); /* = rgb(255 200 60 / 25%) pack radial outer */
+  --color-album-pack-shadow: oklch(89.98% 0.1575 94.8 / 30%); /* = rgb(255 220 80 / 30%) pack gold drop-shadow */
+  --color-success-tint: oklch(75.37% 0.206 146.8 / 25%); /* = rgb(52 208 88 / 25%) completed badge tint */
+
+  /* Structural white-alpha utility tokens */
+  --color-white-alpha-10: rgb(255 255 255 / 10%);
+  --color-white-alpha-25: rgb(255 255 255 / 25%);
+  --color-white-alpha-70: rgb(255 255 255 / 70%);
+
+  /* ===== MISSING TOKEN COVERAGE ===== */
+
+  /* Interpolated base scale */
+  --color-base-35: oklch(43.5% 0 0); /* between base-30 (#4d4d4d) and base-40 (#666666) */
+
+  /* Brand accent at full strength */
+  --color-brand-accent-secondary-100: oklch(67% 0.17 55); /* = accent-secondary #f57c00 orange */
+
+  /* Primary brand color (used by WheelOfFortune, RandomReward) */
+  --color-primary: oklch(88% 0.22 118); /* = cyan-400 / lime CTA, the MB brand primary */
+
+  /* Alpha utility tokens */
+  --color-white-alpha-15: rgb(255 255 255 / 15%);
+  --color-white-alpha-40: rgb(255 255 255 / 40%);
+  --color-white-alpha-45: rgb(255 255 255 / 45%);
+  --color-white-alpha-50: rgb(255 255 255 / 50%);
+  --color-black-alpha-30: rgb(0 0 0 / 30%);
+  --color-transparent: transparent;
+
+  /* Gold dark variant */
+  --color-gold-dark: oklch(50% 0.12 55); /* darker orange-gold for gradient endpoints */
+  --color-gold-medium: oklch(78% 0.18 75); /* mid gold for gradient endpoints */
+
+  /* Loyalty level-up animation glow colors (production InGameIconView.module.scss) */
+  --loyalty-in-game-icon-level-up-animation-primary-color: oklch(88% 0.22 118); /* lime CTA glow */
+  --loyalty-in-game-icon-level-up-animation-secondary-color: oklch(67% 0.17 55); /* #f57c00 orange glow */
+
+  /* ===== CARD RARITY RIBBON GRADIENTS ===== */
+  --gradient-rarity-2: linear-gradient(
+    180deg,
+    oklch(75% 0.14 155) 0%,
+    oklch(58% 0.12 155) 45%,
+    oklch(44% 0.1 155) 100%
+  );
+  --gradient-rarity-3: linear-gradient(180deg, oklch(58% 0.2 295) 0%, oklch(44% 0.2 290) 45%, oklch(30% 0.18 285) 100%);
+  --gradient-rarity-4: linear-gradient(180deg, oklch(78% 0.14 75) 0%, oklch(60% 0.14 60) 45%, oklch(45% 0.12 55) 100%);
+  --gradient-rarity-5: linear-gradient(
+    180deg,
+    oklch(62% 0.2 335) 0%,
+    oklch(50% 0.18 330) 45%,
+    oklch(35% 0.15 325) 100%
+  );
+
+  /* ===== ACTION BUTTON GLOW/SHADOW ===== */
+  --color-action-glow: oklch(52% 0.21 22); /* red glow for action CTA borders/shadows */
+
+  /* ===== CARD PACK NEW BADGE ===== */
+  --gradient-badge-new-star: linear-gradient(160deg, oklch(60% 0.24 25) 0%, oklch(47% 0.22 25) 100%);
+
+  /* ===== ALBUM SET ICON BADGES ===== */
+  --gradient-badge-check: linear-gradient(135deg, oklch(78% 0.17 150) 0%, oklch(55% 0.15 155) 100%);
+  --gradient-badge-new-card: linear-gradient(135deg, oklch(68% 0.2 40) 0%, oklch(55% 0.22 25) 100%);
+  --gradient-progress-complete: linear-gradient(180deg, oklch(72% 0.18 150) 0%, oklch(55% 0.14 155) 100%);
+
+  /* ===== GOLD SHIMMER TEXT ===== */
+  --gradient-gold-shimmer: linear-gradient(
+    90deg,
+    oklch(88% 0.15 95) 0%,
+    oklch(97% 0.04 95) 40%,
+    oklch(88% 0.15 95) 60%,
+    oklch(80% 0.15 75) 100%
+  );
+
+  /* ===== DUPE BADGE ===== */
+  --color-dupe-badge-text: oklch(25% 0.07 60);
+  --gradient-dupe-badge: linear-gradient(180deg, oklch(90% 0.12 90) 0%, oklch(80% 0.15 75) 100%);
+  --color-dupe-badge-border: oklch(97% 0.04 90);
+  --color-recycle-badge-border: oklch(92% 0.14 90 / 60%);
+
+  /* ===== RAINBOW PRISMATIC BORDER ===== */
+  --gradient-prismatic: conic-gradient(
+    from 0deg,
+    oklch(63% 0.26 29),
+    oklch(75% 0.18 60),
+    oklch(97% 0.21 110),
+    oklch(87% 0.29 145),
+    oklch(62% 0.16 240),
+    oklch(45% 0.24 300),
+    oklch(63% 0.26 29)
+  );
+
+  /* ===== STAR EXCHANGE PARTICLES ===== */
+  --color-star-gold: oklch(92% 0.14 90);
+  --color-star-gold-warm: oklch(90% 0.12 85);
+  --color-star-cyan: oklch(90% 0.1 200);
+  --color-star-blue: oklch(86% 0.14 205);
+  --color-star-glow: oklch(85% 0.18 85);
+
+  /* ===== FLASH OFFER ===== */
+  --color-flash-offer-savings: oklch(88% 0.22 118); /* lime CTA for savings text */
+  --color-flash-offer-stroke: oklch(27.2% 0 0); /* neutral dark for timer stroke */
+
+  /* ===== RANDOM REWARD THEMES ===== */
+  --color-rr-loyalty-backdrop: oklch(15% 0.05 55 / 0.9);
+  --color-rr-loyalty-accent: oklch(80% 0.15 75);
+  --color-rr-loyalty-secondary: oklch(30% 0.07 55);
+  --color-rr-birthday-backdrop: oklch(25% 0.12 50 / 0.9);
+  --color-rr-birthday-accent: oklch(75% 0.18 75);
+  --color-rr-birthday-secondary: oklch(55% 0.18 45);
+
+  /* ===== CREATOR PROFILE ===== */
+  --color-creator-stat-value: oklch(80% 0.15 75); /* gold stat value */
+
+  /* ===== MB JACKPOT SECTION ===== */
+  --color-jp-section-bg: oklch(40% 0.16 25); /* dark red-brown gradient start */
+  --color-jp-section-border: oklch(75% 0.18 65); /* warm gold border */
+  --color-jp-border-gradient-end: oklch(83% 0.16 90); /* gold gradient end */
+  --color-raf-stat-bg: oklch(74% 0.08 75); /* muted gold for RAF stat pills */
+  --color-raf-hover-glow: oklch(62% 0.28 350); /* pink hover glow */
+  --color-raf-hover-outline: oklch(68% 0.22 360); /* pink hover outline */
+}

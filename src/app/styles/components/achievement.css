@@ -1,0 +1,529 @@
+/**
+ * Achievement System Styles
+ *
+ * Tile badges + detail modal for the 4-state achievement system:
+ * locked, in_progress, tiered, completed
+ *
+ * Scoped to [data-app] for isolation from Demo UI.
+ */
+
+/* ==========================================================================
+ * Achievement Tile - Base
+ * ========================================================================== */
+
+[data-app] .achievement-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  padding: 0;
+  min-inline-size: 100px;
+  transition: transform var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .achievement-tile:hover .achievement-tile__icon {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+}
+
+[data-app] .achievement-tile:active .achievement-tile__icon {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+ * Achievement Tile - Ring Wrapper (82x82 container for icon + ring)
+ * ========================================================================== */
+
+[data-app] .achievement-tile__ring-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 82px;
+  block-size: 82px;
+}
+
+[data-app] .achievement-tile__ring-wrapper > svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* ==========================================================================
+ * Achievement Tile - Icon (72x72 circle, centered in ring wrapper)
+ * ========================================================================== */
+
+[data-app] .achievement-tile__icon {
+  inline-size: 72px;
+  block-size: 72px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  overflow: hidden;
+  background: var(--color-surface-base);
+  transition:
+    transform var(--duration-fast) var(--ease-default),
+    filter var(--duration-fast) var(--ease-default);
+}
+
+/* -- locked: grayscale, dimmed, muted border ---- */
+[data-app] .achievement-tile__icon--locked {
+  border: var(--border-thin) solid var(--color-border-default);
+  color: var(--color-text-muted);
+  filter: grayscale(0.8) brightness(0.6);
+}
+
+/* -- in_progress: desaturated, faint cyan border ---- */
+[data-app] .achievement-tile__icon--in_progress {
+  border: var(--border-thin) solid var(--color-cyan-400);
+  color: var(--color-text-secondary);
+  filter: saturate(0.5);
+}
+
+/* -- tiered: full color, cyan border ---- */
+[data-app] .achievement-tile__icon--tiered {
+  border: var(--border-default) solid var(--color-border-focus);
+  background: var(--color-surface-elevated);
+  color: var(--color-cyan-400);
+}
+
+/* -- completed: full color, gold border, gold glow ---- */
+[data-app] .achievement-tile__icon--completed {
+  border: var(--border-default) solid var(--color-gold);
+  color: var(--color-gold);
+  box-shadow: 0 0 12px oklch(from var(--color-prize-gold) l c h / 0.3);
+}
+
+/* ==========================================================================
+ * Achievement Tile - Image
+ * ========================================================================== */
+
+[data-app] .achievement-tile__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+ * Achievement Tile - Name label
+ * ========================================================================== */
+
+[data-app] .achievement-tile__name {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-primary);
+  line-height: var(--leading-normal);
+  min-block-size: 2.8em;
+}
+
+/* ==========================================================================
+ * Achievement Tile - Tier badge pill (bottom-right of ring wrapper)
+ * ========================================================================== */
+
+[data-app] .achievement-tile__tier-badge {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--spacing-xs);
+  block-size: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-cyan-400);
+  color: var(--color-base-0);
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+/* ==========================================================================
+ * Achievement Tile - Completed checkmark badge (bottom-right)
+ * ========================================================================== */
+
+[data-app] .achievement-tile__completed-badge {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-gold);
+  color: var(--color-base-0);
+  box-shadow: 0 1px 3px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+}
+
+/* ==========================================================================
+ * Achievement Modal - Outer shell
+ * ========================================================================== */
+
+[data-app] .achievement-modal {
+  inline-size: 100%;
+  padding-inline: var(--spacing-sm);
+  box-sizing: border-box;
+}
+
+[data-app] .achievement-modal__surface {
+  margin-inline: auto;
+  inline-size: min(100%, 22rem);
+  max-inline-size: 100%;
+  border-radius: var(--radius-xl);
+  border: var(--border-thin) solid var(--color-border-subtle);
+  background: var(--color-surface-base);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+ * Achievement Modal - Hero Section
+ * ========================================================================== */
+
+[data-app] .achievement-modal__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+}
+
+/* Hero background variants */
+[data-app] .achievement-modal__hero--locked {
+  background: linear-gradient(180deg, var(--color-quest-locked) 0%, var(--color-surface-base) 100%);
+}
+
+[data-app] .achievement-modal__hero--in_progress {
+  background: linear-gradient(
+    180deg,
+    oklch(from var(--color-quest-active) l c h / 0.2) 0%,
+    var(--color-surface-base) 100%
+  );
+}
+
+[data-app] .achievement-modal__hero--tiered {
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    oklch(from var(--color-cyan-400) l c h / 0.15) 0%,
+    var(--color-surface-base) 70%
+  );
+}
+
+[data-app] .achievement-modal__hero--completed {
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    oklch(from var(--color-gold) l c h / 0.2) 0%,
+    var(--color-surface-base) 70%
+  );
+}
+
+/* ==========================================================================
+ * Achievement Modal - Hero Image Wrapper (120px with optional ring)
+ * ========================================================================== */
+
+[data-app] .achievement-modal__image-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 120px;
+  block-size: 120px;
+}
+
+[data-app] .achievement-modal__image-wrapper > svg {
+  position: absolute;
+  inset: 0;
+}
+
+[data-app] .achievement-modal__icon {
+  inline-size: 96px;
+  block-size: 96px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+}
+
+[data-app] .achievement-modal__icon--locked {
+  border: var(--border-thin) solid var(--color-border-default);
+  filter: grayscale(0.8) brightness(0.6);
+}
+
+[data-app] .achievement-modal__icon--in_progress {
+  border: var(--border-thin) solid var(--color-cyan-400);
+  filter: saturate(0.5);
+}
+
+[data-app] .achievement-modal__icon--tiered {
+  border: var(--border-default) solid var(--color-border-focus);
+}
+
+[data-app] .achievement-modal__icon--completed {
+  border: var(--border-default) solid var(--color-gold);
+  box-shadow: 0 0 16px oklch(from var(--color-prize-gold) l c h / 0.35);
+}
+
+[data-app] .achievement-modal__icon-image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+[data-app] .achievement-modal__icon-text {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+}
+
+/* ==========================================================================
+ * Achievement Modal - State Badge Pill
+ * ========================================================================== */
+
+[data-app] .achievement-modal__state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-app] .achievement-modal__state-badge--locked {
+  background: oklch(from var(--color-quest-locked) l c h / 0.4);
+  color: var(--color-text-muted);
+}
+
+[data-app] .achievement-modal__state-badge--in_progress {
+  background: oklch(from var(--color-cyan-400) l c h / 0.15);
+  color: var(--color-cyan-400);
+}
+
+[data-app] .achievement-modal__state-badge--tiered {
+  background: oklch(from var(--color-cyan-400) l c h / 0.15);
+  color: var(--color-cyan-400);
+}
+
+[data-app] .achievement-modal__state-badge--completed {
+  background: oklch(from var(--color-gold) l c h / 0.18);
+  color: var(--color-gold);
+}
+
+/* ==========================================================================
+ * Achievement Modal - Title Block
+ * ========================================================================== */
+
+[data-app] .achievement-modal__title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0 var(--spacing-md);
+}
+
+[data-app] .achievement-modal__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  text-align: center;
+  text-transform: uppercase;
+  line-height: var(--leading-tight);
+}
+
+[data-app] .achievement-modal__subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* ==========================================================================
+ * Achievement Modal - Body
+ * ========================================================================== */
+
+[data-app] .achievement-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-md) 0;
+}
+
+/* -- Section heading inside modal body ---- */
+[data-app] .achievement-modal__body-heading {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+/* -- Description text ---- */
+[data-app] .achievement-modal__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* ==========================================================================
+ * Achievement Modal - Locked: Requirement Checklist
+ * ========================================================================== */
+
+[data-app] .achievement-modal__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+[data-app] .achievement-modal__checklist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+[data-app] .achievement-modal__checklist-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+[data-app] .achievement-modal__checklist-icon--done {
+  background: var(--color-cyan-400);
+  color: var(--color-base-0);
+}
+
+[data-app] .achievement-modal__checklist-icon--pending {
+  border: var(--border-thin) solid var(--color-border-default);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+ * Achievement Modal - Progress section (in_progress + tiered)
+ * ========================================================================== */
+
+[data-app] .achievement-modal__progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+[data-app] .achievement-modal__progress-numbers {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+[data-app] .achievement-modal__progress-current {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+}
+
+[data-app] .achievement-modal__progress-target {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+[data-app] .achievement-modal__progress-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  text-align: end;
+}
+
+/* ==========================================================================
+ * Achievement Modal - Tier pills row (tiered + completed)
+ * ========================================================================== */
+
+[data-app] .achievement-modal__tier-pills {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+[data-app] .achievement-modal__tier-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Earned tier: filled cyan */
+[data-app] .achievement-modal__tier-pill--earned {
+  background: var(--color-cyan-400);
+  color: var(--color-base-0);
+}
+
+/* Current tier: outlined cyan */
+[data-app] .achievement-modal__tier-pill--current {
+  border: var(--border-thin) solid var(--color-cyan-400);
+  color: var(--color-cyan-400);
+  background: oklch(from var(--color-cyan-400) l c h / 0.1);
+}
+
+/* Future tier: muted outline */
+[data-app] .achievement-modal__tier-pill--future {
+  border: var(--border-thin) solid var(--color-border-default);
+  color: var(--color-text-muted);
+  background: transparent;
+}
+
+/* All tiers earned in completed state */
+[data-app] .achievement-modal__tier-pill--all-earned {
+  background: var(--color-gold);
+  color: var(--color-base-0);
+}
+
+/* ==========================================================================
+ * Achievement Modal - Completed: Earned date
+ * ========================================================================== */
+
+[data-app] .achievement-modal__earned-date {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+ * Achievement Modal - Footer
+ * ========================================================================== */
+
+[data-app] .achievement-modal__footer {
+  margin: 0;
+  padding: var(--spacing-md);
+  border-block-start: var(--border-thin) solid var(--color-border-subtle);
+}

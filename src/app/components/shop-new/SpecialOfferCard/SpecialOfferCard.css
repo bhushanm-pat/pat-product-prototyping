@@ -1,0 +1,294 @@
+/**
+ * SpecialOfferCard - single top-of-shop featured package.
+ */
+
+[data-app] .sn-socard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(128px, 0.92fr) minmax(0, 1.08fr);
+  gap: 0 10px;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 212px;
+  padding: 0 12px 14px;
+  border: 1.5px solid var(--shop-new-so-welcome-border);
+  border-radius: 10px;
+  background:
+    linear-gradient(145deg, color-mix(in oklch, var(--shop-new-gold) 13%, transparent), transparent 52%),
+    var(--color-shop-special-gradient);
+  box-shadow:
+    0 10px 24px color-mix(in oklch, var(--color-base-0) 42%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 8%, transparent);
+  overflow: hidden;
+}
+
+[data-app][data-brand='jackpota'] .sn-socard {
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, color-mix(in oklch, var(--shop-new-gold) 18%, transparent), transparent 58%),
+    color-mix(in oklch, var(--color-shop-card-bg) 86%, var(--color-base-0));
+}
+
+[data-app] .sn-socard__header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 40px;
+  margin-inline: -12px;
+  padding: 9px 12px;
+  background: var(--shop-new-so-header-welcome);
+}
+
+[data-app] .sn-socard__header-text {
+  overflow: hidden;
+  min-inline-size: 0;
+  color: var(--color-base-100);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .sn-socard__header-save {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--shop-new-daily-btn-bg);
+  color: var(--shop-new-daily-btn-color);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+[data-app] .sn-socard__art {
+  grid-column: 1;
+  grid-row: 2 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  overflow: visible;
+}
+
+[data-app] .sn-socard__coins {
+  block-size: 132px;
+  inline-size: auto;
+  max-inline-size: 155%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px color-mix(in oklch, var(--color-base-0) 62%, transparent));
+}
+
+[data-app] .sn-socard__coins--xainflow-featured {
+  block-size: 154px;
+  max-inline-size: 176%;
+}
+
+[data-app][data-brand='jackpota'] .sn-socard__coins--xainflow-featured {
+  block-size: 166px;
+}
+
+[data-app] .sn-socard__gc {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  padding-block-start: 10px;
+}
+
+[data-app] .sn-socard__gc-amount {
+  overflow: hidden;
+  color: var(--shop-new-gold);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 8px color-mix(in oklch, var(--shop-new-gold) 38%, transparent);
+  white-space: nowrap;
+}
+
+[data-app] .sn-socard__gc-label {
+  color: var(--color-base-80);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-socard__bonuses {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-inline-size: 0;
+  margin-block-start: 8px;
+}
+
+[data-app] .sn-socard__sc-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+[data-app] .sn-socard__sc-tag {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--color-sc);
+  color: var(--shop-new-text-on-green);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-socard__sc-amount,
+[data-app] .sn-socard__spins {
+  color: var(--color-sc);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+[data-app] .sn-socard__spins {
+  color: var(--color-base-80);
+}
+
+[data-app] .sn-socard__footer {
+  grid-column: 2;
+  align-self: end;
+  inline-size: 100%;
+  margin-block-start: 10px;
+}
+
+[data-app] .sn-socard__cta-area {
+  inline-size: 100%;
+}
+
+[data-app] .sn-socard__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--shop-new-so-cta-radius);
+  background: var(--shop-new-buy-bg);
+  color: var(--shop-new-buy-color);
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-socard__price {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+[data-app] .sn-socard__old-price {
+  color: color-mix(in oklch, var(--shop-new-buy-color) 62%, transparent);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+[data-app] .sn-socard__cta:focus-visible {
+  outline: 2px solid var(--color-gc);
+  outline-offset: 2px;
+}
+
+@container shop-page (inline-size < 430px) {
+  [data-app] .sn-socard {
+    grid-template-columns: minmax(76px, 0.56fr) minmax(0, 1.44fr);
+    gap: 0 8px;
+    min-block-size: 166px;
+    padding: 0 10px 11px;
+  }
+
+  [data-app] .sn-socard__header {
+    min-block-size: 34px;
+    margin-inline: -10px;
+    padding-block: 7px;
+    padding-inline: 10px;
+  }
+
+  [data-app] .sn-socard__header-text {
+    font-size: 0.66rem;
+  }
+
+  [data-app] .sn-socard__header-save {
+    padding-block: 2px;
+    padding-inline: 6px;
+    font-size: 0.66rem;
+  }
+
+  [data-app] .sn-socard__coins {
+    block-size: 86px;
+    max-inline-size: 112%;
+  }
+
+  [data-app] .sn-socard__gc {
+    padding-inline-end: 0.2rem;
+    padding-block-start: 7px;
+  }
+
+  [data-app] .sn-socard__gc-amount {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    font-size: clamp(1.14rem, 5.9cqi, 1.34rem);
+  }
+
+  [data-app] .sn-socard__gc-label {
+    font-size: 0.66rem;
+  }
+
+  [data-app] .sn-socard__bonuses {
+    gap: 3px;
+    margin-block-start: 5px;
+  }
+
+  [data-app] .sn-socard__sc-amount,
+  [data-app] .sn-socard__spins {
+    font-size: 0.68rem;
+  }
+
+  [data-app] .sn-socard__footer {
+    margin-block-start: 7px;
+  }
+
+  [data-app] .sn-socard__cta {
+    min-block-size: 38px;
+    padding-block: 5px;
+  }
+
+  [data-app] .sn-socard__price {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-app] .sn-socard {
+    transition: none;
+  }
+}

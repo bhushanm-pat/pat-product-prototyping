@@ -1,0 +1,558 @@
+/**
+ * Demo UI Styles
+ * All styles scoped to [data-demo-ui] for complete isolation from PlayFame
+ */
+
+@import '../../styles/fonts.css';
+@import './theme.css';
+
+/* GLASSMORPHISM UTILITIES - scoped to demo UI */
+[data-demo-ui] .glass-panel {
+  background-color: var(--bg-panel);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 0 oklch(100% 0 0 / 0.05),
+    inset 0 0 0 1px oklch(100% 0 0 / 0.02);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+[data-demo-ui] .glass-panel-dark {
+  background-color: color-mix(in oklch, var(--bg-panel), var(--bg-app) 35%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-demo-ui] .glass-input {
+  background-color: var(--color-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 2px oklch(0% 0 0 / 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+}
+
+[data-demo-ui] .glass-input:hover {
+  border-color: var(--border-default);
+  background-color: color-mix(in oklch, var(--color-glass), var(--text-primary) 5%);
+}
+
+[data-demo-ui] .glass-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+[data-demo-ui] .glass-input:focus {
+  outline: none;
+  border-color: var(--theme-accent);
+  background-color: color-mix(in oklch, var(--color-glass), var(--theme-accent) 5%);
+  box-shadow:
+    inset 0 1px 2px oklch(0% 0 0 / 0.05),
+    0 0 0 1px var(--theme-accent),
+    0 0 12px -2px color-mix(in oklch, var(--theme-accent-glow) 30%, transparent);
+}
+
+/* ============================================
+   BUTTON COMPONENTS - Outline & Active Toggle Style
+   ============================================ */
+
+[data-demo-ui] .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  border: 1px solid transparent; /* Maintain size consistency */
+  letter-spacing: 0.01em;
+}
+
+[data-demo-ui] .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+[data-demo-ui] .btn:active {
+  transform: translateY(1px);
+}
+
+/* --- VARIANTS --- */
+
+/* Primary Button - "Active Toggle" Look (Outline + Subtle Fill) */
+[data-demo-ui] .btn-primary {
+  background-color: var(--accent-subtle); /* ~15% opacity accent */
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+  box-shadow: 0 0 0 1px var(--theme-accent) inset; /* Double border effect for "active" feel? Or just simple? Let's stick to simple first. */
+  box-shadow: none;
+}
+
+[data-demo-ui] .btn-primary:hover {
+  background-color: color-mix(in oklch, var(--theme-accent) 25%, transparent);
+  box-shadow: 0 0 12px var(--accent-subtle);
+  transform: translateY(-0.5px);
+}
+
+[data-demo-ui] .btn-primary:active {
+  background-color: var(--accent-subtle);
+  transform: translateY(0);
+}
+
+/* Secondary Button - Grayish Adaptive Outline */
+[data-demo-ui] .btn-secondary {
+  background-color: transparent;
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+}
+
+[data-demo-ui] .btn-secondary:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--text-primary); /* Darker border on hover (light mode) / Lighter (dark mode) */
+  color: var(--text-primary);
+  transform: translateY(-0.5px);
+}
+
+[data-demo-ui] .btn-secondary:active {
+  background-color: var(--bg-active);
+  transform: translateY(0);
+}
+
+/* Ghost Button - Minimal */
+[data-demo-ui] .btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+[data-demo-ui] .btn-ghost:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+[data-demo-ui] .btn-ghost:active {
+  background-color: var(--bg-active);
+}
+
+/* Danger Button - Outline Red */
+[data-demo-ui] .btn-danger {
+  background-color: transparent;
+  border-color: var(--border-danger);
+  color: var(--text-danger);
+}
+
+[data-demo-ui] .btn-danger:hover {
+  background-color: var(--bg-danger);
+  border-color: var(--text-danger);
+}
+
+[data-demo-ui] .btn-danger:active {
+  background-color: color-mix(in oklch, var(--bg-danger), black 10%);
+}
+
+/* --- SIZES --- */
+
+[data-demo-ui] .btn-sm {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem; /* 12px */
+  height: 1.75rem;
+}
+
+[data-demo-ui] .btn-md {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem; /* 14px */
+  height: 2.25rem;
+}
+
+[data-demo-ui] .btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem; /* 16px */
+  height: 2.75rem;
+}
+
+[data-demo-ui] .btn-icon {
+  padding: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+[data-demo-ui] .btn-icon.btn-sm {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* TEXT UTILITIES */
+[data-demo-ui] .text-glow {
+  text-shadow: 0 0 12px var(--theme-accent-glow);
+}
+
+[data-demo-ui] .text-glow-subtle {
+  text-shadow: 0 0 8px color-mix(in oklch, var(--theme-accent-glow) 40%, transparent);
+}
+
+/* COLOR UTILITIES - Override Tailwind to use Demo UI variables */
+[data-demo-ui] .text-text-primary {
+  color: var(--text-primary) !important;
+}
+[data-demo-ui] .text-text-secondary {
+  color: var(--text-secondary) !important;
+}
+[data-demo-ui] .text-text-tertiary {
+  color: var(--text-tertiary) !important;
+}
+[data-demo-ui] .text-text-quaternary {
+  color: var(--text-muted) !important;
+}
+[data-demo-ui] .text-accent {
+  color: var(--theme-accent) !important;
+}
+
+[data-demo-ui] .bg-panel {
+  background-color: var(--bg-panel) !important;
+}
+[data-demo-ui] .bg-surface {
+  background-color: var(--bg-surface) !important;
+}
+[data-demo-ui] .bg-elevated {
+  background-color: var(--bg-elevated) !important;
+}
+[data-demo-ui] .bg-\[var\(--bg-panel\)\] {
+  background-color: var(--bg-panel) !important;
+}
+[data-demo-ui] .bg-\[var\(--bg-hover\)\] {
+  background-color: var(--bg-hover) !important;
+}
+[data-demo-ui] .bg-\[var\(--bg-active\)\] {
+  background-color: var(--bg-active) !important;
+}
+
+[data-demo-ui] .border-border-subtle {
+  border-color: var(--border-subtle) !important;
+}
+[data-demo-ui] .border-border-default {
+  border-color: var(--border-default) !important;
+}
+[data-demo-ui] .border-\[var\(--border-subtle\)\] {
+  border-color: var(--border-subtle) !important;
+}
+[data-demo-ui] .border-\[var\(--border-default\)\] {
+  border-color: var(--border-default) !important;
+}
+
+/* Hover states */
+[data-demo-ui] .hover\:text-text-primary:hover {
+  color: var(--text-primary) !important;
+}
+[data-demo-ui] .hover\:bg-\[var\(--bg-hover\)\]:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* STATUS UTILITIES - Danger/Error */
+[data-demo-ui] .text-text-danger {
+  color: var(--text-danger) !important;
+}
+[data-demo-ui] .bg-bg-danger {
+  background-color: var(--bg-danger) !important;
+}
+[data-demo-ui] .border-border-danger {
+  border-color: var(--border-danger) !important;
+}
+[data-demo-ui] .hover\:text-text-danger:hover {
+  color: var(--text-danger) !important;
+}
+[data-demo-ui] .hover\:bg-bg-danger:hover {
+  background-color: var(--bg-danger) !important;
+}
+
+/* STATUS UTILITIES - Success */
+[data-demo-ui] .text-text-success {
+  color: var(--text-success) !important;
+}
+[data-demo-ui] .bg-bg-success {
+  background-color: var(--bg-success) !important;
+}
+[data-demo-ui] .border-border-success {
+  border-color: var(--border-success) !important;
+}
+
+/* STATUS UTILITIES - Warning */
+[data-demo-ui] .text-text-warning {
+  color: var(--text-warning) !important;
+}
+[data-demo-ui] .bg-bg-warning {
+  background-color: var(--bg-warning) !important;
+}
+[data-demo-ui] .border-border-warning {
+  border-color: var(--border-warning) !important;
+}
+
+/* STATUS UTILITIES - Muted */
+[data-demo-ui] .text-text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* BANNER COMPONENTS - Status feedback containers */
+[data-demo-ui] .banner {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+[data-demo-ui] .banner-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+[data-demo-ui] .banner-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[data-demo-ui] .banner-success {
+  padding: 0.75rem;
+  border-radius: var(--radius-md, 0.5rem);
+  background-color: var(--bg-success);
+  border: 1px solid var(--border-success);
+  color: var(--text-success);
+}
+
+[data-demo-ui] .banner-danger {
+  padding: 0.75rem;
+  border-radius: var(--radius-md, 0.5rem);
+  background-color: var(--bg-danger);
+  border: 1px solid var(--border-danger);
+  color: var(--text-danger);
+}
+
+[data-demo-ui] .status-danger {
+  background-color: var(--bg-danger);
+  border: 1px solid var(--border-danger);
+  color: var(--text-danger);
+}
+
+[data-demo-ui] .banner-warning {
+  padding: 0.75rem;
+  border-radius: var(--radius-md, 0.5rem);
+  background-color: var(--bg-warning);
+  border: 1px solid var(--border-warning);
+  color: var(--text-warning);
+}
+
+[data-demo-ui] .banner-info {
+  padding: 0.75rem;
+  border-radius: var(--radius-md, 0.5rem);
+  background-color: var(--accent-subtle);
+  border: 1px solid color-mix(in oklch, var(--theme-accent) 30%, transparent);
+  color: var(--theme-accent);
+}
+
+/* VALIDATION PANEL - Diagnostic badges */
+[data-demo-ui] .validation-badge {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  border-radius: var(--radius-xs, 0.25rem);
+  border: 1px solid var(--border-subtle);
+  padding: 0.125rem 0.375rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+[data-demo-ui] .validation-badge-error {
+  background-color: var(--bg-danger);
+  border-color: var(--border-danger);
+  color: var(--text-danger);
+}
+
+[data-demo-ui] .validation-badge-warning {
+  background-color: var(--bg-warning);
+  border-color: var(--border-warning);
+  color: var(--text-warning);
+}
+
+[data-demo-ui] .validation-badge-info {
+  background-color: var(--accent-subtle);
+  border-color: var(--accent-muted);
+  color: var(--theme-accent);
+}
+
+[data-demo-ui] .validation-badge-default {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+/* INDICATOR DOT - Status indicator */
+[data-demo-ui] .status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+[data-demo-ui] .status-indicator::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+[data-demo-ui] .status-indicator-success {
+  color: var(--text-success);
+}
+
+[data-demo-ui] .status-indicator-warning {
+  color: var(--text-warning);
+}
+
+[data-demo-ui] .status-indicator-danger {
+  color: var(--text-danger);
+}
+
+/* PRIZE PREVIEW COMPONENT */
+[data-demo-ui] .prize-preview-card {
+  background-color: var(--preview-bg, var(--bg-surface));
+  border-color: var(--preview-accent, var(--theme-accent));
+}
+
+[data-demo-ui] .prize-preview-title {
+  color: var(--preview-accent, var(--theme-accent));
+}
+
+[data-demo-ui] .prize-preview-indicator {
+  color: var(--preview-text, var(--text-secondary));
+}
+
+[data-demo-ui] .prize-label-glow {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* Prize type colors */
+[data-demo-ui] .text-prize-gc {
+  color: var(--token-prize-gc); /* Gold coin yellow */
+}
+
+[data-demo-ui] .text-prize-sc {
+  color: var(--token-prize-sc); /* Sweeps coin green */
+}
+
+/* SURFACE UTILITIES */
+[data-demo-ui] .bg-surface {
+  background-color: var(--bg-surface) !important;
+}
+
+[data-demo-ui] .bg-elevated {
+  background-color: var(--bg-elevated) !important;
+}
+
+/* SECTION LABEL - Consistent labeling across sections */
+[data-demo-ui] .section-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+}
+
+/* Accent with opacity */
+[data-demo-ui] .bg-accent\/10 {
+  background-color: color-mix(in oklch, var(--theme-accent) 10%, transparent) !important;
+}
+[data-demo-ui] .from-accent\/5 {
+  --tw-gradient-from: color-mix(in oklch, var(--theme-accent) 5%, transparent) !important;
+}
+
+/* Spacing utilities - CRITICAL for section content */
+[data-demo-ui] .space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.25rem;
+}
+[data-demo-ui] .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+[data-demo-ui] .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.75rem;
+}
+[data-demo-ui] .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+[data-demo-ui] .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.25rem;
+}
+[data-demo-ui] .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.5rem;
+}
+[data-demo-ui] .gap-2 {
+  gap: 0.5rem;
+}
+[data-demo-ui] .gap-3 {
+  gap: 0.75rem;
+}
+
+/* SCROLLBAR UTILITIES */
+[data-demo-ui] .scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+[data-demo-ui] .scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+[data-demo-ui] .scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+[data-demo-ui] .scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-demo-ui] .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 9999px;
+}
+
+[data-demo-ui] .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-strong);
+}
+
+/* RESET POPOVER DEFAULTS */
+[data-demo-ui] [popover] {
+  border: none;
+  background: transparent;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+/* BASE STYLES FOR DEMO UI */
+[data-demo-ui] {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

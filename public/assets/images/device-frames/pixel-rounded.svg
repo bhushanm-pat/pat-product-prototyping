@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2200" preserveAspectRatio="none">
+  <defs>
+    <mask id="screen-cutout">
+      <rect width="1000" height="2200" fill="white" />
+      <rect x="34" y="50" width="932" height="2108" rx="74" fill="black" />
+    </mask>
+  </defs>
+  <rect x="8" y="6" width="984" height="2188" rx="118" fill="#15171d" mask="url(#screen-cutout)" />
+  <rect x="24" y="22" width="952" height="2156" rx="98" fill="none" stroke="#2a2f3b" stroke-width="20" mask="url(#screen-cutout)" />
+  <circle cx="500" cy="82" r="28" fill="#020308" />
+  <circle cx="500" cy="82" r="9" fill="#293347" />
+</svg>

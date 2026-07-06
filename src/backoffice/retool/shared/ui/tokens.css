@@ -1,0 +1,130 @@
+/* ── Design tokens ──────────────────────────────────────────────────────
+ *
+ * Single source of truth for the shared UI library. Consumed via
+ * var(--token) in primitive / composite / editor / feature CSS. The
+ * `no-hardcoded-design-values` lint rule rejects raw hex / px in
+ * feature code — put shared values here.
+ *
+ * Scales
+ *   space    xs=4   sm=8   md=12  lg=16  xl=24  2xl=32
+ *   text     xs=11  sm=12  md=13  lg=14  xl=15  2xl=18
+ *   radius   sm=4   md=6   lg=8   xl=10
+ *
+ * Colors (cool-neutral oklch palette). "ink" = text levels, "surface" =
+ * panels, "border" = dividers, plus semantic accent / danger / warn / ok
+ * trios in strong/weak/ink form.
+ *
+ * Imported as a side-effect from Retool entry points so tokens are present
+ * on :root regardless of which primitive mounts first.
+ */
+
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 14px;
+  --text-xl: 15px;
+  --text-2xl: 18px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  /* Minimum height for top-level page surfaces (ListShell, EditorSurface).
+   * The mock BO renders these components directly in-page; tune the shared
+   * shell height here instead of per feature. */
+  --min-shell-height: 720px;
+
+  /* Retool theme aliases. Production custom components receive these values
+   * from Retool bindings like `{{ theme.canvas }}` / `{{ theme.primary }}`.
+   * Defaults preserve the demo palette until a component bridge overrides
+   * the aliases on its root. */
+  --retool-theme-canvas: oklch(0.985 0.003 250);
+  --retool-theme-default-text: oklch(0.22 0.015 260);
+  --retool-theme-primary: oklch(0.55 0.15 255);
+  --retool-theme-success: oklch(0.62 0.13 155);
+  --retool-theme-warning: oklch(0.72 0.14 75);
+  --retool-theme-danger: oklch(0.58 0.18 25);
+  --retool-theme-default-font:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --retool-theme-label-font: var(--retool-theme-default-font);
+  --retool-theme-default-font-weight: 400;
+  --retool-theme-label-font-weight: 600;
+
+  --bg: var(--retool-theme-canvas);
+  --surface: #ffffff;
+  --surface-2: oklch(0.975 0.004 250);
+  --surface-3: oklch(0.955 0.005 250);
+  --surface-inverse: oklch(0.22 0.015 260);
+  --surface-inverse-ink: oklch(0.92 0.008 250);
+  --surface-overlay: oklch(0.15 0.02 260 / 0.55);
+
+  --border: oklch(0.905 0.006 250);
+  --border-2: oklch(0.86 0.008 250);
+  --border-strong: oklch(0.78 0.012 260);
+  --border-soft-alpha: oklch(0.86 0.008 260 / 0.35);
+  --border-medium-alpha: oklch(0.86 0.008 260 / 0.55);
+
+  --ink: var(--retool-theme-default-text);
+  --ink-2: oklch(0.42 0.012 260);
+  --ink-3: oklch(0.58 0.01 260);
+  --ink-4: oklch(0.72 0.008 260);
+  --ink-tint: oklch(0.22 0.015 260 / 0.06);
+
+  --accent: var(--retool-theme-primary);
+  --accent-weak: oklch(0.96 0.03 255);
+  --accent-ink: oklch(0.38 0.14 255);
+  --accent-ring: oklch(0.55 0.15 255 / 0.14);
+  --accent-border: oklch(0.88 0.06 255);
+  --accent-ring-strong: oklch(0.55 0.15 255 / 0.25);
+
+  --danger: var(--retool-theme-danger);
+  --danger-weak: oklch(0.97 0.025 25);
+  --danger-ink: oklch(0.42 0.16 25);
+  --danger-ring: oklch(0.58 0.18 25 / 0.1);
+  --danger-border: oklch(0.88 0.08 25);
+  --danger-border-soft: oklch(0.92 0.05 25);
+  --danger-border-strong: oklch(0.85 0.08 25);
+
+  --warn: var(--retool-theme-warning);
+  --warn-weak: oklch(0.975 0.04 85);
+  --warn-ink: oklch(0.45 0.12 70);
+  --warn-border: oklch(0.88 0.06 75);
+  --warn-strong: oklch(0.88 0.1 75);
+  --warn-ink-strong: oklch(0.38 0.12 70);
+  --warn-decoration: oklch(0.45 0.12 70 / 0.4);
+
+  --ok: var(--retool-theme-success);
+  --ok-weak: oklch(0.97 0.03 155);
+  --ok-ink: oklch(0.38 0.1 155);
+  --ok-border: oklch(0.88 0.05 155);
+
+  --font: var(--retool-theme-default-font);
+  --mono: var(--font);
+  --font-mono: var(--font);
+  --json-editor-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --shadow-sm: 0 1px 0 oklch(0.9 0.01 260 / 0.5);
+  --shadow-md: 0 1px 2px oklch(0.2 0.02 260 / 0.06), 0 4px 12px oklch(0.2 0.02 260 / 0.04);
+  --shadow-control: 0 1px 2px oklch(0.22 0.015 260 / 0.12);
+  --shadow-popover: 0 12px 28px -8px oklch(0.22 0.015 260 / 0.18);
+  --shadow-floating: 0 1px 2px oklch(0.15 0.02 260 / 0.06), 0 16px 48px oklch(0.15 0.02 260 / 0.16);
+  --shadow-floating-drag: 0 2px 8px oklch(0.15 0.02 260 / 0.08), 0 22px 64px oklch(0.15 0.02 260 / 0.22);
+  --shadow-modal: 0 1px 2px oklch(0.15 0.02 260 / 0.06), 0 16px 48px oklch(0.15 0.02 260 / 0.22);
+}
+
+:where(html, body) {
+  font-family: var(--font);
+}
+
+:where(button, input, select, textarea, pre, code, kbd, samp) {
+  font-family: inherit;
+}

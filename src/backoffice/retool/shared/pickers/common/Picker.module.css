@@ -1,0 +1,601 @@
+/*
+ * Generic picker styles — trigger button, selected (left) pane, available
+ * (right) pane, pager, footer. Consumed by every domain picker in
+ * src/shared/pickers/<name>/ via CSS-module imports.
+ *
+ * Design tokens come from src/backoffice/retool/shared/ui/tokens.css. Hex values that
+ * remain here are bespoke state colors (unavailable red, highlighted
+ * yellow, skeleton shimmer greys) not covered by the shared palette —
+ * promote to tokens only if another consumer needs them.
+ */
+
+/* ── Trigger ────────────────────────────────────────────────────────── */
+
+.triggerWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.triggerWrapOpen {
+  z-index: 1000;
+}
+.triggerWrap > button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  text-align: left;
+  font-weight: 500;
+}
+.triggerWrap[aria-invalid='true'] > button {
+  border-color: var(--danger);
+  color: var(--danger-ink);
+}
+.triggerLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.triggerPlaceholder {
+  color: var(--ink-4);
+  font-weight: 400;
+}
+.triggerCaret {
+  color: var(--ink-3);
+  flex-shrink: 0;
+  font-size: 10px;
+  line-height: 1;
+  margin-left: auto;
+}
+.triggerError {
+  /* marker class for tests — visual handled via [aria-invalid] above */
+}
+
+/* ── Anchored picker panel ─────────────────────────────────────────── */
+
+.popover {
+  container-type: inline-size;
+  position: absolute;
+  isolation: isolate;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  width: min(960px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: min(430px, calc(100vh - 32px));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-floating);
+}
+.popoverDragging {
+  box-shadow: var(--shadow-floating-drag);
+  user-select: none;
+}
+
+.popoverHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 24px;
+  padding: 20px 24px 14px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.popoverDragging .popoverHeader {
+  cursor: grabbing;
+}
+
+.popoverTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.popoverClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.popoverClose:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.popoverClose:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.popoverContent {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 24px;
+}
+
+.popoverActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: 14px 24px 20px;
+}
+
+/* ── Modal body grid ───────────────────────────────────────────────── */
+
+.modalBody {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--space-lg);
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .modalBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 720px) {
+  .modalBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Selected (left) pane ──────────────────────────────────────────── */
+
+.selectedPane {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  min-height: 0;
+  max-height: 560px;
+  min-width: 0;
+  overflow: hidden;
+}
+.selectedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--space-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.selectedCount {
+  display: inline-flex;
+  align-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 var(--space-sm);
+  border-radius: 10px;
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+.selectedCountFull {
+  background: var(--warn-weak);
+  color: var(--warn-ink);
+}
+.selectedCapacityNote {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--warn-ink);
+  background: var(--warn-weak);
+  border-top: 1px solid var(--warn-border);
+  text-align: center;
+  line-height: 1.35;
+}
+.selectedList {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.selectedEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  font-size: var(--text-md);
+  color: var(--ink-3);
+  font-style: italic;
+  text-align: center;
+  padding: var(--space-lg);
+}
+.selectedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+.selectedRow:hover {
+  border-color: var(--border-2);
+  box-shadow: var(--shadow-control);
+}
+.selectedRowContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.selectedName {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.selectedMeta {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.selectedRowUnavailable {
+  border-color: var(--danger-border);
+  background: var(--danger-weak);
+}
+.selectedRowUnavailable .selectedName {
+  color: var(--danger-ink);
+}
+.selectedRowUnavailable .selectedMeta {
+  color: var(--danger-ink);
+}
+.selectedRowLoading {
+  opacity: 0.65;
+}
+.selectedRowLoading .selectedName {
+  color: var(--ink-3);
+  font-style: italic;
+}
+/* ── Available (right) pane ────────────────────────────────────────── */
+
+.availablePane {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  min-height: 0;
+  max-height: 560px;
+  min-width: 0;
+  overflow: hidden;
+}
+.availableToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px var(--space-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.availableSearch {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+.availableSearch:focus-within {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--surface), var(--accent-weak));
+  box-shadow:
+    0 0 0 3px var(--accent-ring),
+    var(--shadow-sm);
+}
+.availableSearchInput {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-sm);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.availableSearchInput:hover:not(:disabled),
+.availableSearchInput:focus {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.availableSearchButton {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.availableCount {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.availableScrollRegion {
+  flex: 1;
+  overflow: auto;
+  min-width: 0;
+}
+
+/* ── Table ─────────────────────────────────────────────────────────── */
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+}
+
+/* Column widths — domain adapters apply the ones they need via ColumnDef.
+   Game picker: colCode / colName / colSupplier / colRoute / colActions.
+   Offer picker: colCode / colTitle / colType / colPrice / colActions.
+   Random-reward picker: colId / colCode / colName / colStatus / colActions.
+   XP-variant picker: colId / colCode / colName / colDisplayName / colAbbreviation / colActions. */
+.colId {
+  width: 10%;
+}
+.colCode {
+  width: 22%;
+}
+.colName {
+  width: 28%;
+}
+.colDisplayName {
+  width: 26%;
+}
+.colStatus {
+  width: 12%;
+}
+.colAbbreviation {
+  width: 12%;
+}
+.colSupplier {
+  width: 24%;
+}
+.colRoute {
+  width: 18%;
+}
+.colTitle {
+  width: 40%;
+}
+.colType {
+  width: 16%;
+}
+.colPrice {
+  width: 14%;
+}
+.colActions {
+  width: 8%;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-3);
+  text-align: left;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+.tableHeadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: 10px var(--space-md);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.tableHeadButton:hover {
+  background: var(--border);
+}
+.tableHeadButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.sortCaret {
+  font-size: 10px;
+  color: var(--accent);
+  margin-left: auto;
+  font-weight: 700;
+}
+.sortCaretInactive {
+  color: var(--ink-4);
+  font-weight: 500;
+}
+.table tbody tr {
+  border-bottom: 1px solid var(--surface-3);
+  transition: background-color 120ms ease;
+}
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+.table td {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--ink);
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cellId {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.cellCode {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.cellSubdued {
+  color: var(--ink-3);
+}
+.cellPrice {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+.cellActions {
+  width: 44px;
+  text-align: right;
+}
+.cellActions button {
+  scroll-margin-block: 96px;
+}
+.mark {
+  background: var(--warn-weak);
+  color: var(--warn-ink);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.hiddenNote {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  background: var(--surface-2);
+  border-top: 1px solid var(--surface-3);
+}
+
+.emptyState {
+  padding: 48px var(--space-xl);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: var(--text-md);
+}
+.emptyStateTitle {
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: var(--space-xs);
+}
+
+/* ── Skeleton shimmer ──────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+.skeletonRow td {
+  padding: 14px var(--space-md);
+}
+.skeletonCell {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface-3) 0, var(--border) 40px, var(--surface-3) 80px);
+  background-size: 200px 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+.skeletonCellNarrow {
+  width: 70%;
+}
+.skeletonCellMid {
+  width: 55%;
+}
+
+/* ── Pager ─────────────────────────────────────────────────────────── */
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px var(--space-md);
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.pagerRange {
+  flex: 1;
+  color: var(--ink-3);
+}
+.pagerPageSize {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Footer actions + dirty badge ─────────────────────────────────── */
+
+.footerDirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  font-size: var(--text-sm);
+  color: var(--accent-ink);
+}

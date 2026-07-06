@@ -1,0 +1,740 @@
+[data-app][data-brand='spindoo'] {
+  --color-base-0: oklch(19.6% 0.073 304.7);
+  --color-base-5: oklch(29.2% 0.125 303.7);
+  --color-base-10: oklch(35.4% 0.157 303.6);
+  --color-base-20: oklch(48.6% 0.124 315.9);
+  --color-base-25: oklch(62.9% 0.084 312);
+  --color-base-30: oklch(69.8% 0.168 314.6);
+  --color-base-40: oklch(77.6% 0.139 314.7);
+  --color-base-50: oklch(87.2% 0.092 315);
+  --color-base-60: oklch(90.9% 0.053 315.3);
+  --color-base-70: oklch(80.7% 0.054 316);
+  --color-base-80: oklch(84.5% 0 89.9);
+  --color-base-90: oklch(92.2% 0 89.9);
+  --color-base-95: oklch(96.1% 0 89.9);
+  --color-base-100: oklch(100% 0 89.9);
+
+  --color-accent-primary: oklch(35.4% 0.157 303.6);
+  --color-accent-primary-75: oklch(29.2% 0.125 303.7);
+  --color-accent-primary-50: oklch(19.6% 0.073 304.7);
+  --color-accent-primary-40: oklch(21.4% 0.066 306);
+  --color-accent-primary-25: oklch(10.9% 0.033 310.4);
+
+  --color-accent-secondary: oklch(80.2% 0.192 130.7);
+  --color-accent-secondary-75: oklch(64.8% 0.152 130.4);
+  --color-accent-secondary-50: oklch(39.8% 0.088 129.9);
+  --color-accent-secondary-25: oklch(18% 0.029 127.4);
+
+  --color-cyan-50: oklch(93.9% 0.092 189.8);
+  --color-cyan-400: oklch(90.9% 0.143 188.9);
+  --color-cyan-500: oklch(73.9% 0.122 205.8);
+  --color-cyan-600: oklch(57.9% 0.112 228.1);
+  --color-cyan-bright: oklch(86.3% 0.143 205.5);
+
+  --color-green-400: oklch(93.3% 0.176 128.3);
+  --color-green-500: oklch(80.2% 0.192 130.7);
+  --color-green-600: oklch(64.8% 0.152 130.4);
+  --color-primary-green: oklch(86.9% 0.278 144.5);
+
+  --color-pink-400: oklch(69.5% 0.202 9.6);
+  --color-pink-500: oklch(73.3% 0.171 7.5);
+  --color-pink-600: oklch(56.1% 0.183 11.8);
+  --color-pink-bright: oklch(66.8% 0.225 11.6);
+  --color-claim-button: oklch(62.8% 0.247 17.2);
+
+  --color-gold: oklch(91.3% 0.172 99);
+  --color-sweep: oklch(93.3% 0.176 128.3);
+
+  --color-gold-primary: #ffd700;
+  --color-gold-accent: #ffa500;
+  --color-yellow-bright: #ffeb3b;
+  --color-yellow-pale: #fff9c4;
+  --color-sparkle-white: #ffffff;
+
+  --color-payline-1: #ef4444;
+  --color-payline-2: #22c55e;
+  --color-payline-3: #f59e0b;
+  --color-payline-4: #3b82f6;
+  --color-payline-5: #a855f7;
+  --color-payline-6: #ec4899;
+  --color-payline-7: #14b8a6;
+  --color-payline-8: #f97316;
+  --color-payline-9: #06b6d4;
+
+  --color-error: oklch(67.9% 0.209 24.7);
+  --color-success: oklch(78.4% 0.262 142.7);
+  --color-info: oklch(68% 0.176 250.1);
+  --color-warning: oklch(74.3% 0.158 72.9);
+  --color-destructive: oklch(58.4% 0.186 11);
+
+  --color-coverage-excellent: oklch(70% 0.18 142);
+  --color-coverage-excellent-light: oklch(78% 0.16 142);
+  --color-coverage-good: oklch(75% 0.17 125);
+  --color-coverage-good-light: oklch(82% 0.15 125);
+  --color-coverage-limited: oklch(78% 0.15 85);
+  --color-coverage-limited-light: oklch(85% 0.13 85);
+  --color-coverage-restricted: oklch(62% 0.22 25);
+  --color-coverage-restricted-light: oklch(70% 0.2 25);
+
+  --color-quest-completed: oklch(80.2% 0.192 130.7);
+  --color-quest-active: oklch(90.9% 0.143 188.9);
+  --color-quest-locked: oklch(35.4% 0.157 303.6);
+  --color-quest-pending: oklch(62.9% 0.084 312);
+
+  --color-questline-background: oklch(29.2% 0.125 303.7 / 0.85);
+  --color-questline-border: oklch(34.2% 0.15 303.5);
+  --color-questline-claimed-overlay: oklch(25.1% 0.081 290.6 / 0.6);
+  --color-questline-progress-bg: oklch(35.4% 0.157 303.6);
+  --color-questline-progress-border: oklch(48.6% 0.124 315.9);
+  --color-questline-header-bg: oklch(48.6% 0.124 315.9);
+  --color-questline-step-completed: #02fc42;
+  --color-questline-gradient-start: #64697f;
+  --color-questline-gradient-end: #02fc42;
+
+  --color-draw-countdown-green: oklch(85% 0.18 140);
+  --color-draw-countdown-yellow: oklch(88% 0.16 90);
+  --color-draw-countdown-red: oklch(62% 0.22 25);
+  --color-draw-live: oklch(65% 0.18 300);
+  --color-ticket-bg: oklch(45% 0.12 280);
+  --color-ticket-border: oklch(55% 0.14 285);
+  --color-ticket-text: oklch(95% 0.02 0);
+  --color-prize-gold: oklch(85% 0.16 85);
+  --color-prize-silver: oklch(78% 0.02 0);
+  --color-prize-bronze: oklch(65% 0.12 55);
+  --draw-dialog-bg: oklch(18% 0.08 290);
+  --draw-dialog-card-bg: oklch(25% 0.1 285);
+  --draw-dialog-border: oklch(40% 0.1 290);
+  --draw-pool-gradient-start: oklch(45% 0.15 290);
+  --draw-pool-gradient-end: oklch(35% 0.12 300);
+  --draw-timer-border-radius: 12px;
+
+  --gradient-jackpot-gc: linear-gradient(315.58deg, #512a00 1.45%, #201000 99.37%);
+  --gradient-jackpot-sc: linear-gradient(315.12deg, #101d42 2.35%, #0d1317 99.77%);
+
+  --color-loyalty-dark-gray: #3a125d;
+  --color-loyalty-gray: #4e187c;
+  --color-loyalty-white: #e6d4f5;
+  --color-loyalty-yellow: #c7ff50;
+  --color-loyalty-gold: #d79af3;
+  --color-loyalty-red: #ff4081;
+  --gradient-loyalty-progress: linear-gradient(90deg, #c7ff50 0%, #47d631 100%);
+
+  --color-tag-new-bg: #3ae5e6;
+  --color-tag-new-fg: #3a125d;
+  --color-tag-exclusive-bg: #5da8ff;
+  --color-tag-exclusive-fg: #3a125d;
+  --color-tag-hot-bg: #ff6b4a;
+  --color-tag-hot-fg: #ffffff;
+  --color-tag-jackpot-bg: #ffd700;
+  --color-tag-jackpot-fg: #3a125d;
+  --color-tag-border-radius: 3px;
+
+  --color-tournament-card-border: oklch(48.6% 0.124 315.9);
+  --color-tournament-card-bg-start: #471176;
+  --color-tournament-card-bg-end: #17002b;
+  --color-tournament-gradient-start: #471176;
+  --color-tournament-gradient-end: #17002b;
+  --color-tournament-finished-overlay: #17002b;
+  --color-tournament-limits-bg: rgba(29, 9, 47, 0.5);
+  --color-tournament-position-bg: oklch(21.4% 0.066 306);
+  --color-tournament-position-text: oklch(19.6% 0.073 304.7);
+  --color-tournament-stats-bg: oklch(29.2% 0.125 303.7);
+  --color-tournament-stats-label: rgba(255, 255, 255, 0.6);
+  --color-tournament-stats-value: oklch(100% 0 89.9);
+  --color-tournament-prize-pool-value: oklch(93.3% 0.176 128.3);
+  --color-tournament-timer-bg: oklch(93.3% 0.176 128.3);
+  --color-tournament-timer-text: oklch(19.6% 0.073 304.7);
+  --color-tournament-status-running: #5da8ff;
+  --color-tournament-status-upcoming: oklch(21.4% 0.066 306);
+  --color-tournament-status-ended: oklch(90.9% 0.053 315.3);
+  --color-tournament-modal-bg: oklch(19.6% 0.073 304.7);
+  --color-tournament-slider-bg: oklch(35.4% 0.157 303.6);
+  --color-tournament-slider-active: oklch(77.6% 0.139 314.7);
+  --color-tournament-slider-active-text: oklch(29.2% 0.125 303.7);
+  --color-tournament-widget-bg: oklch(29.2% 0.125 303.7 / 0.9);
+
+  --color-timer-bg: oklch(18% 0.04 280);
+  --color-timer-text: oklch(95% 0.02 95);
+  --color-timer-urgent: oklch(62% 0.22 25);
+  --color-timer-offer-chain: oklch(55% 0.18 10);
+  --color-tag-offer: oklch(68% 0.16 5);
+  --color-tag-bonus: oklch(78% 0.18 130);
+  --color-tag-featured: oklch(90% 0.14 185);
+
+  --color-hover-overlay: oklch(100% 0 0 / 0.1);
+  --color-active-overlay: oklch(0% 0 0 / 0.1);
+
+  --color-jackpot-mini: oklch(62% 0.22 295);
+  --color-jackpot-minor: oklch(80% 0.12 210);
+  --color-jackpot-major: oklch(88% 0.18 145);
+  --color-jackpot-grand: oklch(65% 0.2 25);
+  --color-jackpot-background: oklch(25% 0.12 295);
+  --color-jackpot-border: oklch(28% 0.12 290);
+  --color-jackpot-last-won: oklch(78% 0.04 305);
+
+  --color-bigwin-gc-card-border: oklch(45% 0.15 295);
+  --color-bigwin-gc-card-gradient-start: oklch(25% 0.12 295 / 0.13);
+  --color-bigwin-gc-card-gradient-end: oklch(40% 0.18 295 / 0.25);
+  --color-bigwin-gc-badge-border: #ffd700;
+  --color-bigwin-gc-badge-title: #3a125d;
+  --color-bigwin-gc-badge-bg: #ffd700;
+  --color-bigwin-sc-card-border: oklch(55% 0.18 300);
+  --color-bigwin-sc-card-gradient-start: oklch(35% 0.14 295 / 0.1);
+  --color-bigwin-sc-card-gradient-end: oklch(50% 0.16 300 / 0.15);
+  --color-bigwin-sc-badge-border: #47d631;
+  --color-bigwin-sc-badge-title: #ffffff;
+  --color-bigwin-sc-badge-bg: #47d631;
+
+  --color-raf-gradient-start: oklch(35% 0.14 295);
+  --color-raf-gradient-end: oklch(28% 0.12 295 / 0.66);
+  --color-raf-stat-label: oklch(90% 0.05 315);
+  --color-raf-stat-background: oklch(28% 0.12 290);
+
+  --color-header-background: oklch(18% 0.08 285);
+  --color-header-border: oklch(38% 0.12 280);
+
+  --color-bottom-tab-icon: oklch(78% 0.1 290);
+  --color-bottom-tab-icon-active: oklch(86% 0.14 190);
+
+  --color-menu-link: #b78ece;
+  --color-menu-link-selected: #ecc3ff;
+  --color-menu-link-bg-selected: rgba(236, 195, 255, 0.2);
+  --color-menu-link-bg-hover: rgba(236, 195, 255, 0.1);
+  --color-menu-divider: #7a468e;
+  --color-menu-icon: #e3e3e3;
+  --color-menu-version: rgba(255, 255, 255, 0.54);
+
+  --color-surface-canvas: oklch(0% 0 0);
+  --color-surface-app: oklch(10% 0.04 300);
+  --color-surface-base: oklch(20% 0.1 295);
+  --color-surface-elevated: oklch(28% 0.12 290);
+  --color-surface-card: oklch(20% 0.1 295);
+  --color-surface-header: oklch(12.5% 0.06 300);
+  --color-surface-overlay: oklch(18% 0.05 280 / 0.55);
+  --color-dialog-backdrop: oklch(19.6% 0.073 304.7 / 0.9);
+  --color-surface-locked: oklch(16% 0.04 280);
+  --color-surface-toast: oklch(25% 0.02 0);
+  --color-surface-alert: #2a1c4d;
+
+  --color-close-icon: #6e54b0;
+
+  --color-border-default: oklch(42% 0.08 305);
+  --color-border-subtle: oklch(28% 0.12 290);
+  --color-border-focus: oklch(90% 0.14 185);
+  --color-border-success: oklch(92% 0.16 128);
+  --color-border-error: oklch(62% 0.22 25);
+
+  --color-text-primary: oklch(91% 0.01 0);
+  --color-text-secondary: oklch(84% 0.08 315);
+  --color-text-muted: oklch(78% 0.04 305);
+  --color-text-accent: oklch(86% 0.14 190);
+  --color-text-success: oklch(92% 0.16 128);
+  --color-text-error: oklch(62% 0.22 25);
+  --color-text-on-dark: oklch(100% 0 0);
+
+  --color-gc: oklch(90% 0.15 95);
+  --color-sc: oklch(92% 0.16 128);
+
+  --gradient-cta: var(--spindoo-primary-cta-bg);
+  --color-cta-bg: var(--spindoo-primary-cta-bg);
+  --color-cta-text: var(--spindoo-primary-cta-fg);
+  --gradient-action: var(--spindoo-primary-cta-bg);
+  --color-action-bg: var(--spindoo-primary-cta-bg);
+  --color-action-border: transparent;
+  --btn-action-border-width: 0;
+  --color-action-text: var(--spindoo-primary-cta-fg);
+  --gradient-gc: linear-gradient(180deg, oklch(90% 0.15 95) 0%, oklch(75% 0.14 85) 100%);
+  --gradient-sc: linear-gradient(180deg, oklch(85% 0.18 140) 0%, oklch(65% 0.16 135) 100%);
+  --gradient-vip: linear-gradient(180deg, oklch(55% 0.18 300) 0%, oklch(35% 0.14 295) 100%);
+  --gradient-header: linear-gradient(180deg, oklch(28% 0.12 290) 0%, oklch(20% 0.1 295 / 0.85) 100%);
+  --gradient-progress: linear-gradient(90deg, oklch(48% 0.12 290), oklch(62% 0.12 300));
+  --gradient-scrollbar: linear-gradient(180deg, oklch(48% 0.06 300) 0%, oklch(38% 0.08 290) 100%);
+  --gradient-raf: linear-gradient(180deg, oklch(35% 0.14 295) 6.67%, oklch(28% 0.12 295 / 0.66) 100%);
+  --gradient-sidebar: linear-gradient(180deg, #2a124c 0%, #451668 40%, #1a1038 100%);
+  --color-sidebar-bg: oklch(28% 0.14 295);
+
+  --shadow-glow-cyan: 0 -4px 20px 0 oklch(90% 0.14 185 / 0.8), 0 4px 20px 0 oklch(52% 0.1 200 / 0.8);
+  --shadow-card: 0 0 20px oklch(0% 0 0 / 0.5);
+  --shadow-text: 0 1px 2px oklch(0% 0 0 / 0.8);
+  --shadow-text-soft: 0 0.5px 0.5px oklch(0% 0 0 / 0.45);
+
+  --font-display: 'DaysOne', 'Lato', 'Helvetica', 'Arial', sans-serif;
+  --font-body: 'Lato', 'Helvetica', 'Arial', sans-serif;
+
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 200px;
+  --radius-button: var(--b2-brand-control-radius, 10px);
+  --radius-full: 9999px;
+
+  --input-border-radius: 0;
+  --input-border-width: 0;
+  --input-border-bottom-width: 1px;
+  --input-bg: oklch(20% 0.1 295);
+  --input-color: oklch(91% 0.01 0);
+  --input-border-color: oklch(42% 0.08 305);
+  --input-placeholder-color: oklch(62% 0.12 315);
+  --input-hover-border-color: oklch(72% 0.1 315);
+  --input-focus-border-color: oklch(90% 0.14 185);
+  --input-error-border-color: oklch(62% 0.22 25);
+  --input-success-border-color: oklch(75% 0.28 140);
+
+  --profile-section-radius: 16px;
+  --profile-section-bg: #3a125d;
+  --profile-section-border: #4e187c;
+  --profile-title-color: #d79af3;
+  --profile-input-border-radius: 16px;
+  --color-profile-text: #ecc3ff;
+  --color-profile-input-bg: #4e197d;
+  --color-profile-input-text: #ecc3ff;
+  --color-profile-divider: #7a468e;
+  --color-profile-placeholder: #efd7fa;
+  --color-profile-disabled: #7a468e;
+  --color-profile-label-disabled: rgba(122, 70, 142, 0.8);
+  --color-profile-copy-btn: #ecc3ff;
+  --color-profile-user-id: #d79af3;
+
+  --color-badge-green: oklch(0.72 0.15 155);
+  --color-badge-gold: oklch(0.78 0.14 75);
+  --color-badge-silver: oklch(0.7 0.02 260);
+  --color-badge-purple: oklch(0.65 0.18 290);
+  --color-badge-pink: oklch(0.7 0.18 340);
+  --color-badge-blue: oklch(0.65 0.16 240);
+  --color-badge-teal: oklch(0.7 0.14 185);
+
+  --color-in-play-progress-bg: oklch(28% 0.12 290 / 0.5);
+  --color-in-play-progress-fill: oklch(92% 0.16 128);
+  --color-in-play-timer-bg: oklch(18% 0.08 285 / 0.9);
+  --color-in-play-timer-text: oklch(91% 0.01 0);
+
+  --home-icon-progress-border-radius: 4px;
+  --home-icon-progress-fill-radius: 4px;
+  --home-icon-timer-border-radius: 20px;
+  --color-home-icon-timer-bg: oklch(92% 0.16 128);
+  --color-home-icon-timer-text: oklch(12.5% 0.06 300);
+  --color-home-icon-progress-bg: oklch(42% 0.08 305);
+  --color-home-icon-progress-fill: oklch(92% 0.16 128);
+  --color-home-icon-progress-border: oklch(42% 0.08 305);
+  --color-home-icon-progress-before-bg: oklch(20% 0.1 295);
+  --color-home-icon-button-border: oklch(72% 0.14 10);
+
+  --swimlane-link-border-radius: 60px;
+  --color-swimlane-link-border: var(--color-base-50);
+
+  --tile-border-radius: 4px;
+
+  --sidebar-link-border-radius: 50px;
+
+  --color-get-coins-gradient-1: oklch(68% 0.22 10);
+  --color-get-coins-gradient-2: oklch(52% 0.18 10);
+  --get-coins-text-shadow: -1px 0 5px rgba(0, 0, 0, 0.8);
+
+  --color-random-reward-backdrop: oklch(12.5% 0.06 300 / 0.9);
+
+  --color-offer-chain-backdrop: oklch(19.6% 0.073 304.7 / 0.9);
+
+  --shop-tile-border-radius: 30px;
+  --color-shop-tile-bg: #3a125d;
+  --color-shop-tile-border: #9d5bbd;
+  --color-shop-tile-border-vip: #ffed66;
+  --color-shop-label: #3b234f;
+  --color-shop-amount: #25ecff;
+  --color-shop-vip-text: #fff070;
+  --color-shop-old-price: #601f2e;
+
+  --gradient-shop-header: linear-gradient(137deg, #f0d0ff 20%, #f3d7ff 40%, #f3daff 50%, #e7b3ff 60%, #d57aff 80%);
+  --gradient-shop-header-vip: linear-gradient(137deg, #fff070 20%, #ffd30f 40%, #e7d20b 50%, #ffb500 60%, #f49818 80%);
+  --gradient-shop-sc: linear-gradient(90deg, #c7ff50 0%, #47d631 100%);
+  --gradient-shop-fs: linear-gradient(90deg, #5beffe 0%, #00b3c4 100%);
+  --gradient-shop-button: var(--spindoo-primary-cta-bg);
+
+  --creator-card-border-radius: 8px;
+  --color-creator-card-border: var(--color-base-5);
+  --color-creator-card-border-live: var(--color-primary-green);
+  --color-creator-card-border-starting: var(--color-cyan-bright);
+  --color-creator-card-border-upcoming: var(--color-base-30);
+  --color-creator-card-bg: linear-gradient(
+    180deg,
+    oklch(0% 0 0 / 0.4) 9.13%,
+    oklch(0% 0 0 / 0.1) 35.58%,
+    oklch(0% 0 0 / 0.1) 48.08%,
+    oklch(15% 0.06 290 / 0.85) 80.29%
+  );
+  --color-creator-card-title: var(--color-base-95);
+  --color-creator-card-date: var(--color-base-40);
+
+  --creator-status-badge-border-radius: 150px;
+  --color-creator-status-bg: #666666;
+  --color-creator-status-backdrop: oklch(12.5% 0.06 300 / 0.4);
+  --color-creator-status-text: var(--color-base-90);
+  --color-creator-status-live-bg: var(--color-primary-green);
+  --color-creator-status-live-text: var(--color-base-0);
+  --color-creator-status-starting-bg: var(--color-cyan-bright);
+  --color-creator-status-starting-text: var(--color-base-0);
+  --color-creator-status-upcoming-bg: var(--color-base-40);
+  --color-creator-status-upcoming-text: var(--color-base-0);
+
+  --color-shop-special-offers-blur: color-mix(in oklch, var(--color-accent-primary) 35%, transparent);
+
+  --shop-new-card-radius: 24px;
+  --shop-new-buy-radius: var(--b2-brand-control-radius, 10px);
+  --shop-new-pill-radius: 10px;
+  --shop-new-badge-radius: 12px;
+
+  --shop-new-buy-bg: var(--spindoo-primary-cta-bg);
+  --shop-new-sc-pill-bg: linear-gradient(180deg, oklch(72% 0.18 145) 0%, oklch(60% 0.2 140) 100%);
+  --shop-new-fs-pill-bg: linear-gradient(180deg, oklch(75% 0.14 220) 0%, oklch(62% 0.16 215) 100%);
+  --shop-new-card-bg: var(--color-base-10);
+  --shop-new-card-border-color: var(--color-base-20);
+  --shop-new-section-divider: color-mix(in oklch, var(--color-border-subtle) 45%, transparent);
+  --shop-new-card-surface-bg:
+    linear-gradient(180deg, color-mix(in oklch, var(--shop-new-gold) 7%, transparent), transparent 44%),
+    var(--shop-new-card-bg);
+  --shop-new-card-shadow: 0 8px 20px oklch(0% 0 0 / 0.38), inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  --shop-new-card-best-value-shadow:
+    0 0 0 1px color-mix(in oklch, var(--shop-new-best-value-border-color) 40%, transparent),
+    0 10px 24px oklch(0% 0 0 / 0.42), inset 0 1px 0 oklch(100% 0 0 / 0.08);
+  --shop-new-card-selected-shadow:
+    0 0 0 2px color-mix(in oklch, var(--shop-new-gold) 34%, transparent), 0 12px 26px oklch(0% 0 0 / 0.45),
+    inset 0 1px 0 oklch(100% 0 0 / 0.08);
+  --shop-new-badge-shadow: 0 3px 8px oklch(0% 0 0 / 0.42);
+  --shop-new-card-gc-text-shadow: 0 2px 7px var(--shop-new-gc-text-shadow);
+  --shop-new-card-art-shadow: drop-shadow(0 7px 13px oklch(0% 0 0 / 0.56));
+  --shop-new-daily-border: color-mix(in oklch, var(--shop-new-daily-accent) 32%, transparent);
+  --shop-new-daily-bg:
+    linear-gradient(135deg, color-mix(in oklch, var(--shop-new-daily-accent) 13%, transparent), transparent 72%),
+    var(--color-shop-card-bg, var(--shop-new-card-bg));
+  --shop-new-daily-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  --shop-new-daily-icon-shadow: drop-shadow(0 4px 9px oklch(0% 0 0 / 0.42));
+  --shop-new-daily-check-border: color-mix(in oklch, var(--shop-new-daily-accent) 34%, transparent);
+  --shop-new-daily-check-bg: color-mix(in oklch, var(--shop-new-daily-accent) 12%, transparent);
+  --shop-new-daily-burst-shadow: 0 0 6px color-mix(in oklch, var(--shop-new-gold) 55%, transparent);
+  --shop-new-upsell-surface-bg:
+    linear-gradient(135deg, color-mix(in oklch, var(--shop-new-gold) 10%, transparent), transparent 46%),
+    color-mix(in oklch, var(--color-shop-card-bg, var(--shop-new-card-bg)) 90%, var(--color-base-0));
+  --shop-new-upsell-shadow: 0 14px 34px oklch(0% 0 0 / 0.58);
+  --shop-new-upsell-dismiss-border: oklch(100% 0 0 / 0.12);
+  --shop-new-upsell-dismiss-bg: oklch(100% 0 0 / 0.08);
+  --shop-new-rarity-common-color: oklch(60% 0.02 250);
+  --shop-new-rarity-rare-color: oklch(65% 0.15 250);
+  --shop-new-rarity-epic-color: oklch(58% 0.18 300);
+  --shop-new-rarity-legendary-color: oklch(80% 0.17 85);
+
+  --shop-new-best-value-border-color: oklch(80.2% 0.192 130.7);
+  --shop-new-best-value-glow-color: oklch(80.2% 0.192 130.7 / 0.35);
+
+  --shop-new-premium-border-color: oklch(91.3% 0.172 99);
+  --shop-new-premium-glow-color: oklch(91.3% 0.172 99 / 0.35);
+
+  --shop-new-timer-normal: var(--color-base-100);
+  --shop-new-timer-warning: oklch(89% 0.17 90);
+  --shop-new-timer-urgent: oklch(65% 0.25 25);
+
+  --shop-new-badge-best-value: oklch(80.2% 0.192 130.7);
+  --shop-new-badge-premium: oklch(91.3% 0.172 99);
+  --shop-new-badge-popular: var(--color-cyan-bright);
+  --shop-new-badge-starter: var(--color-base-40);
+  --shop-new-badge-limited: oklch(65% 0.25 25);
+  --shop-new-badge-best-bundle: oklch(91.3% 0.172 99);
+
+  --shop-new-daily-reward-bg: oklch(30% 0.12 300);
+  --shop-new-daily-reward-claim-bg: var(--spindoo-primary-cta-bg);
+  --shop-new-daily-accent: oklch(50% 0.14 300);
+  --shop-new-buy-color: var(--spindoo-primary-cta-fg);
+  --shop-new-daily-btn-bg: var(--spindoo-primary-cta-bg);
+  --shop-new-daily-btn-color: var(--spindoo-primary-cta-fg);
+  --shop-new-daily-btn-border-color: var(--spindoo-primary-cta-bg);
+  --shop-new-daily-btn-radius: var(--radius-button);
+  --shop-new-daily-btn-shadow: none;
+  --shop-new-daily-btn-text-shadow: none;
+
+  --shop-new-sc-text-color: oklch(72% 0.18 145);
+
+  --shop-new-overlay-bg: oklch(0% 0 0 / 0.85);
+  --shop-new-bundle-overlay-bg: linear-gradient(90deg, oklch(0% 0 0 / 0.7) 0%, oklch(0% 0 0 / 0.3) 100%);
+
+  --shop-new-savings-color: oklch(80.2% 0.192 130.7);
+
+  --shop-new-upsell-bg: linear-gradient(90deg, oklch(35.4% 0.157 303.6) 0%, oklch(40% 0.14 310) 100%);
+  --shop-new-upsell-border-color: oklch(91.3% 0.172 99 / 0.3);
+
+  --shop-new-gold: oklch(91.3% 0.172 99);
+  --shop-new-gold-dim: oklch(78% 0.15 85);
+
+  --shop-new-cta-border: oklch(40% 0.14 360 / 0.5);
+
+  --shop-new-text-on-green: oklch(18% 0.1 140);
+  --shop-new-text-on-gold: oklch(25% 0.06 55);
+  --shop-new-text-on-cyan: oklch(18% 0.06 230);
+
+  --shop-new-popular-glow: oklch(69.5% 0.202 9.6 / 0.3);
+  --shop-new-starter-glow: oklch(86% 0.14 205 / 0.25);
+
+  --shop-new-gc-text-shadow: oklch(90% 0.15 95 / 0.4);
+
+  --shop-new-timer-warning-border: oklch(89% 0.17 90 / 0.25);
+  --shop-new-timer-warning-bg: oklch(89% 0.17 90 / 0.06);
+  --shop-new-timer-urgent-border: oklch(65% 0.25 25 / 0.3);
+  --shop-new-timer-urgent-bg: oklch(65% 0.25 25 / 0.07);
+
+  --shop-new-daily-claim-border: oklch(75% 0.15 200 / 0.5);
+
+  --shop-new-spins-pill-bg: color-mix(in oklch, oklch(70% 0.18 210) 18%, transparent);
+  --shop-new-spins-pill-border: color-mix(in oklch, oklch(70% 0.18 210) 35%, transparent);
+  --shop-new-spins-pill-color: oklch(85% 0.14 205);
+
+  --shop-new-daily-bg-tint: oklch(22% 0.1 300);
+
+  --shop-new-bundle-starter-bg: linear-gradient(
+    160deg,
+    oklch(22% 0.08 290) 0%,
+    oklch(20% 0.06 300) 40%,
+    var(--color-base-5) 100%
+  );
+  --shop-new-bundle-starter-border: oklch(50% 0.12 290 / 0.3);
+  --shop-new-bundle-vip-bg: linear-gradient(
+    160deg,
+    oklch(25% 0.12 300) 0%,
+    oklch(21% 0.09 310) 35%,
+    var(--color-base-5) 100%
+  );
+  --shop-new-bundle-vip-border: oklch(65% 0.17 310 / 0.4);
+  --shop-new-bundle-vip-glow: oklch(65% 0.17 310 / 0.06);
+
+  --shop-new-bundle-spins-bg: oklch(20% 0.12 230 / 0.5);
+  --shop-new-bundle-spins-border: oklch(55% 0.18 210 / 0.3);
+  --shop-new-bundle-spins-color: oklch(90% 0.12 205);
+  --shop-new-bundle-wheel-bg: oklch(22% 0.1 300 / 0.5);
+  --shop-new-bundle-wheel-border: oklch(60% 0.16 310 / 0.35);
+
+  --shop-new-card-premium-bg: color-mix(in oklch, oklch(90% 0.15 95) 12%, var(--color-base-0));
+  --shop-new-card-premium-border: color-mix(in oklch, oklch(90% 0.15 95) 55%, transparent);
+  --shop-new-card-popular-bg: color-mix(in oklch, oklch(69.5% 0.202 9.6) 10%, var(--color-base-0));
+  --shop-new-card-popular-border: color-mix(in oklch, oklch(69.5% 0.202 9.6) 45%, transparent);
+
+  --shop-new-upsell-gold-border: oklch(91.3% 0.172 99 / 0.3);
+
+  --shop-new-coin-particle-bg: linear-gradient(135deg, oklch(91.3% 0.172 99) 0%, oklch(78% 0.15 80) 100%);
+
+  --shop-new-so-header-default: linear-gradient(135deg, oklch(35% 0.16 300) 0%, oklch(28% 0.12 290) 100%);
+  --shop-new-so-header-welcome: linear-gradient(135deg, oklch(45% 0.2 350) 0%, oklch(35% 0.18 330) 100%);
+  --shop-new-so-header-deal: linear-gradient(135deg, oklch(40% 0.16 280) 0%, oklch(30% 0.14 300) 100%);
+  --shop-new-so-header-vip: linear-gradient(135deg, oklch(45% 0.14 80) 0%, oklch(35% 0.12 60) 100%);
+  --shop-new-so-header-flash: linear-gradient(135deg, oklch(50% 0.22 25) 0%, oklch(40% 0.2 15) 100%);
+
+  --shop-new-so-save-text: oklch(18% 0.1 140);
+
+  --shop-new-so-cta-border: transparent;
+  --shop-new-so-cta-radius: var(--radius-button);
+
+  --shop-new-so-welcome-border: color-mix(in oklch, oklch(69.5% 0.202 9.6) 45%, transparent);
+  --shop-new-so-welcome-glow: oklch(69.5% 0.2 9.6 / 0.2);
+  --shop-new-so-vip-border: color-mix(in oklch, oklch(91.3% 0.172 99) 45%, transparent);
+  --shop-new-so-vip-glow: oklch(91% 0.17 99 / 0.2);
+  --shop-new-so-flash-border: color-mix(in oklch, oklch(65% 0.25 25) 40%, transparent);
+
+  --star-core: oklch(82% 0.16 85);
+  --star-light: oklch(92% 0.14 90);
+  --star-dark: oklch(55% 0.18 75);
+  --star-glow: oklch(85% 0.18 85 / 40%);
+  --star-surface: oklch(22% 0.07 305 / 80%);
+  --gradient-star: linear-gradient(135deg, oklch(78% 0.18 80) 0%, oklch(88% 0.16 90) 50%, oklch(82% 0.18 95) 100%);
+
+  --color-progress-track: oklch(32% 0.05 300 / 80%);
+  --color-progress-text: oklch(100% 0 0);
+  --color-progress-text-shadow: rgb(0 0 0 / 50%);
+  --color-card-disabled-bg: oklch(25% 0.03 300);
+  --gradient-album-page-bg: linear-gradient(
+    180deg,
+    rgb(200 80 120 / 25%) 0%,
+    rgb(120 60 160 / 15%) 50%,
+    var(--color-surface-base) 100%
+  );
+
+  /* Album surface migration tokens (currently-hardcoded chromatic values) */
+  --color-album-star-glow: oklch(85% 0.18 85 / 60%); /* star balance drop-shadow glow */
+  --color-album-pack-glow-strong: oklch(95.29% 0.0781 95.7 / 50%); /* = rgb(255 240 180 / 50%) pack radial inner */
+  --color-album-pack-glow-soft: oklch(85.94% 0.1588 85.9 / 25%); /* = rgb(255 200 60 / 25%) pack radial outer */
+  --color-album-pack-shadow: oklch(89.98% 0.1575 94.8 / 30%); /* = rgb(255 220 80 / 30%) pack gold drop-shadow */
+  --color-success-tint: oklch(75.37% 0.206 146.8 / 25%); /* = rgb(52 208 88 / 25%) completed badge tint */
+
+  /* Structural white-alpha utility tokens */
+  --color-white-alpha-10: rgb(255 255 255 / 10%);
+  --color-white-alpha-25: rgb(255 255 255 / 25%);
+  --color-white-alpha-70: rgb(255 255 255 / 70%);
+
+  --color-base-35: oklch(56% 0.11 314);
+
+  --color-brand-accent-secondary-100: oklch(80.2% 0.192 130.7);
+
+  --color-primary: oklch(90.9% 0.143 188.9);
+
+  --color-white-alpha-15: rgb(255 255 255 / 15%);
+  --color-white-alpha-40: rgb(255 255 255 / 40%);
+  --color-white-alpha-45: rgb(255 255 255 / 45%);
+  --color-white-alpha-50: rgb(255 255 255 / 50%);
+  --color-black-alpha-30: rgb(0 0 0 / 30%);
+  --color-transparent: transparent;
+
+  --color-gold-dark: oklch(63% 0.17 78);
+  --color-gold-medium: oklch(78% 0.18 75);
+
+  --loyalty-in-game-icon-level-up-animation-primary-color: oklch(88% 0.22 130);
+  --loyalty-in-game-icon-level-up-animation-secondary-color: oklch(55% 0.24 295);
+
+  --gradient-rarity-2: linear-gradient(
+    180deg,
+    oklch(75% 0.14 155) 0%,
+    oklch(58% 0.12 155) 45%,
+    oklch(44% 0.1 155) 100%
+  );
+  --gradient-rarity-3: linear-gradient(180deg, oklch(58% 0.2 295) 0%, oklch(44% 0.2 290) 45%, oklch(30% 0.18 285) 100%);
+  --gradient-rarity-4: linear-gradient(180deg, oklch(78% 0.14 75) 0%, oklch(60% 0.14 60) 45%, oklch(45% 0.12 55) 100%);
+  --gradient-rarity-5: linear-gradient(
+    180deg,
+    oklch(62% 0.2 335) 0%,
+    oklch(50% 0.18 330) 45%,
+    oklch(35% 0.15 325) 100%
+  );
+
+  --color-action-glow: var(--spindoo-primary-cta-bg);
+
+  --gradient-badge-new-star: linear-gradient(160deg, oklch(60% 0.24 25) 0%, oklch(47% 0.22 25) 100%);
+
+  --gradient-badge-check: linear-gradient(135deg, oklch(78% 0.17 150) 0%, oklch(55% 0.15 155) 100%);
+  --gradient-badge-new-card: linear-gradient(135deg, oklch(68% 0.2 40) 0%, oklch(55% 0.22 25) 100%);
+  --gradient-progress-complete: linear-gradient(180deg, oklch(72% 0.18 150) 0%, oklch(55% 0.14 155) 100%);
+
+  --gradient-gold-shimmer: linear-gradient(
+    90deg,
+    oklch(88% 0.15 95) 0%,
+    oklch(97% 0.04 95) 40%,
+    oklch(88% 0.15 95) 60%,
+    oklch(80% 0.15 75) 100%
+  );
+
+  --color-dupe-badge-text: oklch(25% 0.07 60);
+  --gradient-dupe-badge: linear-gradient(180deg, oklch(90% 0.12 90) 0%, oklch(80% 0.15 75) 100%);
+  --color-dupe-badge-border: oklch(97% 0.04 90);
+  --color-recycle-badge-border: oklch(92% 0.14 90 / 60%);
+
+  --gradient-prismatic: conic-gradient(
+    from 0deg,
+    oklch(63% 0.26 29),
+    oklch(75% 0.18 60),
+    oklch(97% 0.21 110),
+    oklch(87% 0.29 145),
+    oklch(62% 0.16 240),
+    oklch(45% 0.24 300),
+    oklch(63% 0.26 29)
+  );
+
+  --color-star-gold: oklch(92% 0.14 90);
+  --color-star-gold-warm: oklch(90% 0.12 85);
+  --color-star-cyan: oklch(90% 0.1 200);
+  --color-star-blue: oklch(86% 0.14 205);
+  --color-star-glow: oklch(85% 0.18 85);
+
+  --color-flash-offer-savings: oklch(93.4% 0.233 126.1);
+  --color-flash-offer-stroke: oklch(56.9% 0.291 307.2);
+
+  --color-rr-loyalty-backdrop: oklch(15% 0.08 260 / 0.9);
+  --color-rr-loyalty-accent: oklch(60% 0.18 260);
+  --color-rr-loyalty-secondary: oklch(30% 0.14 265);
+  --color-rr-birthday-backdrop: oklch(25% 0.12 50 / 0.9);
+  --color-rr-birthday-accent: oklch(75% 0.18 75);
+  --color-rr-birthday-secondary: oklch(55% 0.18 45);
+
+  --color-creator-stat-value: oklch(72% 0.2 340);
+}
+
+[data-app][data-brand='spindoo'] {
+  --color-base-0: oklch(72% 0.23 318);
+  --color-base-5: oklch(55% 0.24 292);
+  --color-base-10: oklch(45% 0.28 285);
+  --color-base-20: oklch(42% 0.22 290);
+  --color-base-25: oklch(30% 0.18 294);
+  --color-base-30: oklch(24% 0.16 295);
+  --color-base-40: oklch(16% 0.1 296);
+  --color-base-50: oklch(91% 0.18 98);
+  --color-base-60: oklch(74% 0.16 84);
+  --color-base-70: oklch(80% 0.17 73);
+  --color-base-80: oklch(84% 0.27 144);
+  --color-base-90: oklch(92% 0.02 100);
+  --color-base-95: oklch(96% 0.01 100);
+  --color-base-100: oklch(100% 0 0);
+
+  --color-accent-primary: oklch(91% 0.18 118);
+  --color-accent-primary-75: oklch(82% 0.16 118);
+  --color-accent-primary-50: oklch(60% 0.12 118);
+  --color-accent-primary-40: oklch(46% 0.1 118);
+  --color-accent-primary-25: oklch(28% 0.07 118);
+  --color-accent-secondary: oklch(100% 0 0);
+  --color-accent-secondary-75: oklch(92% 0.02 100);
+  --color-accent-secondary-50: oklch(84% 0.03 100);
+  --color-accent-secondary-25: oklch(62% 0.05 296);
+
+  --color-cyan-400: oklch(91% 0.18 98);
+  --color-green-400: oklch(85% 0.18 135);
+  --color-green-500: oklch(84% 0.27 144);
+  --color-pink-400: oklch(65% 0.22 24);
+  --color-pink-500: oklch(59% 0.22 24);
+  --color-claim-button: oklch(91% 0.18 98);
+  --color-gold: oklch(91% 0.18 98);
+  --color-sweep: oklch(85% 0.18 135);
+
+  --font-family-brand: Ubuntu, Inter, system-ui, sans-serif;
+  --brand-radius-card: 10px;
+  --b2-brand-tile-aspect-ratio: 3 / 4;
+  --b2-brand-banner-aspect-ratio: 2 / 1;
+  --b2-brand-header-bg: var(--color-base-5);
+  --b2-brand-page-bg: var(--color-base-40);
+  --b2-brand-surface: var(--color-base-20);
+  --b2-brand-surface-strong: var(--color-base-30);
+  --spindoo-primary-cta-bg: var(--color-base-50);
+  --spindoo-primary-cta-fg: oklch(0% 0 0);
+  --b2-brand-cta-bg: var(--spindoo-primary-cta-bg);
+  --b2-brand-cta-fg: var(--spindoo-primary-cta-fg);
+  --b2-brand-cta-border-width: 0;
+  --b2-brand-banner-accent: var(--color-accent-primary);
+}
+
+[data-app][data-brand='spindoo'] {
+  /* Source: /Volumes/Intenso/repos/frontend/web-spindoo/src/styles/variables/_common.scss */
+  --color-primary: var(--color-accent-primary);
+  --color-gc: var(--color-gold);
+  --color-sc: var(--color-sweep);
+  --color-header-background: var(--color-base-5);
+  --color-bottom-tab-bg: var(--color-base-5);
+  --color-bottom-tab-text: var(--color-base-100);
+  --color-menu-bg: var(--color-base-40);
+  --color-menu-link: var(--color-base-100);
+  --color-sidebar-bg: var(--color-base-40);
+  --color-surface-canvas: var(--color-base-40);
+  --color-surface-base: var(--color-base-40);
+  --color-surface-card: var(--color-base-20);
+  --color-surface-elevated: var(--color-base-30);
+  --color-surface-header: var(--color-base-5);
+  --color-surface-modal: var(--color-base-5);
+  --color-modal-card-bg: var(--color-base-5);
+  --color-text-primary: var(--color-base-100);
+  --color-text-secondary: var(--color-base-90);
+  --color-text-muted: var(--color-base-80);
+  --color-text-accent: var(--color-accent-primary);
+  --color-text-on-dark: var(--color-base-100);
+  --color-border-default: color-mix(in oklch, var(--color-base-100) 14%, transparent);
+  --color-border-strong: color-mix(in oklch, var(--color-accent-primary) 50%, transparent);
+  --input-background: var(--color-base-20);
+  --input-color: var(--color-base-100);
+  --input-border-color: color-mix(in oklch, var(--color-base-100) 14%, transparent);
+  --input-focus-border-color: var(--color-accent-primary);
+  --gradient-header: linear-gradient(180deg, var(--color-base-5) 0%, var(--color-base-40) 100%);
+  --gradient-sidebar: linear-gradient(180deg, var(--color-base-5) 0%, var(--color-base-40) 100%);
+  --gradient-gc: linear-gradient(180deg, var(--color-gold) 0%, var(--color-base-70) 100%);
+  --gradient-sc: linear-gradient(180deg, var(--color-sweep) 0%, var(--color-green-500) 100%);
+}

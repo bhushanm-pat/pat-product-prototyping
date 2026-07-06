@@ -1,0 +1,72 @@
+.root {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: 0;
+  background: transparent;
+  padding: 4px var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-2);
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.segment:hover:not(:disabled):not([aria-pressed='true']) {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.segment:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring-strong);
+}
+
+.segment:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.segmentNeutral[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-control);
+}
+
+.segmentPrimary[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: var(--shadow-control);
+}
+
+.segmentSuccess[aria-pressed='true'] {
+  background: var(--ok);
+  color: var(--surface);
+  box-shadow: var(--shadow-control);
+}
+
+.segmentDanger[aria-pressed='true'] {
+  background: var(--danger);
+  color: var(--surface);
+  box-shadow: var(--shadow-control);
+}
+
+.segmentWarning[aria-pressed='true'] {
+  background: var(--warn);
+  color: var(--surface);
+  box-shadow: var(--shadow-control);
+}

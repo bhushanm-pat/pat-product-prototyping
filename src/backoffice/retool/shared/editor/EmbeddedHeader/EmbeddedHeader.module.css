@@ -1,0 +1,47 @@
+.embeddedHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  background: var(--surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.embeddedHeaderDivider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.embeddedHeaderTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  min-width: min(100%, 240px);
+  margin: 0;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.embeddedHeaderSub {
+  color: var(--ink-3);
+  font-weight: 400;
+  margin-left: 8px;
+  font-size: var(--text-md);
+}
+
+.embeddedHeaderSpacer {
+  flex: 1 1 auto;
+  min-width: 16px;
+}
+
+.embeddedHeaderRight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  min-width: min(100%, 220px);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

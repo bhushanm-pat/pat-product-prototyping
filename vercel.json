@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets|images|audio|favicon.ico|icon.*|apple-touch-icon.png|manifest.webmanifest|chain-offer-list.json).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

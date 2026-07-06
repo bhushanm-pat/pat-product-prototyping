@@ -1,0 +1,339 @@
+/**
+ * LOBBY STYLES - PlayFame Mock (Mobile-First)
+ * 
+ * Ported from production frontend/b2-playfame-ui:
+ * - src/pageContainers/Home/components/SlotsRow/styles.module.scss
+ * - src/components/ProductTile/ProductTile.module.scss
+ * - src/components/ProductTile/components/ProductTileTags/ProductTileTags.module.scss
+ *
+ * All values are MOBILE breakpoint values (max-width: 480px)
+ * since this mock simulates a mobile application.
+ */
+
+/* ============================================
+   TOURNAMENT SWIMLANE
+   ============================================ */
+
+[data-app] .tournament-swimlane {
+  margin-bottom: 26px;
+}
+
+/* ============================================
+   GAME ROW COMPONENT (Swimlane Container)
+   From: SlotsRow/styles.module.scss .root
+   ============================================ */
+
+[data-app] .game-row {
+  position: relative;
+  padding-bottom: 26px;
+}
+
+/* ============================================
+   GAME ROW HEADER
+   From: GameRowHeader styles
+   ============================================ */
+
+[data-app] .game-row__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 16px 8px;
+  padding-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+[data-app] .game-row__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-base-50);
+}
+
+[data-app] .game-row__link {
+  display: flex;
+  font-size: 14px;
+  font-weight: 600;
+  height: 24px;
+  margin: 0 0 0 16px;
+  padding: 0 10px;
+  color: var(--color-base-50);
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  border-radius: 60px;
+  border: 1px solid var(--color-base-50);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+[data-app] .game-row__link:hover {
+  background-color: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+}
+
+/* ============================================
+   SWIMLANE - Horizontal Scroll Grid
+   From: SlotsRow/styles.module.scss .tilesGrid
+   ============================================ */
+
+[data-app] .game-row__swimlane {
+  position: relative;
+  overflow: visible;
+}
+
+[data-app] .game-row__tiles {
+  display: grid;
+  gap: var(--tile-gap);
+  grid-auto-flow: column;
+  /* Mobile: fixed 100px tile width, shows ~3.5 tiles on 390px viewport */
+  grid-auto-columns: 100px;
+
+  /* Horizontal scroll */
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  /* Inset padding that scrolls with content:
+   * Content starts at 16px matching header margin, but can scroll to x=0 */
+  padding-inline-start: 16px;
+  padding-inline-end: 16px;
+}
+
+[data-app] .game-row__tiles::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   STYLE VARIANTS - Column Width
+   From: SlotsRow/styles.module.scss @media (max-width: 480px)
+   ============================================ */
+
+/* Large tiles: ~2.5 items visible on 390px viewport */
+[data-app] .game-row__tiles.style-large {
+  grid-auto-columns: 140px;
+}
+
+/* Small tiles: ~4.5 items visible on 390px viewport */
+[data-app] .game-row__tiles.style-small {
+  grid-auto-columns: 76px;
+}
+
+/* ============================================
+   MULTI-LINE LAYOUTS (2-3 rows)
+   From: SlotsRow/styles.module.scss .lines-2, .lines-3
+   ============================================ */
+
+[data-app] .game-row__tiles.lines-2 {
+  grid-template-rows: 1fr 1fr;
+}
+
+[data-app] .game-row__tiles.lines-3 {
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+/* ============================================
+   GAME TILE (ProductTile)
+   From: ProductTile/ProductTile.module.scss
+   ============================================ */
+
+[data-app] .game-tile {
+  cursor: pointer;
+  position: relative;
+}
+
+[data-app] .game-tile__image-container {
+  position: relative;
+  aspect-ratio: var(--tile-aspect-ratio);
+}
+
+/* Placeholder/loading background */
+[data-app] .game-tile__image-container::before {
+  content: '';
+  position: absolute;
+  overflow: hidden;
+  display: block;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  top: 20px;
+  left: 10px;
+  border-radius: 2px;
+  background-color: var(--color-base-20);
+  opacity: 0.5;
+}
+
+[data-app] .game-tile__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  transition: all 0.3s;
+  /* Hide alt text for failed images */
+  text-indent: -10000px;
+}
+
+/* ============================================
+   GAME TILE TAGS
+   From: ProductTileTags/ProductTileTags.module.scss
+   Mobile values: font-size collapses to 7px
+   ============================================ */
+
+[data-app] .game-tile__tags {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 3px;
+  letter-spacing: normal;
+}
+
+[data-app] .game-tile__tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xs);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-base-5);
+
+  /* Skewed tag style */
+  margin-bottom: 1px;
+  padding: 3px 4px;
+  transform: skewX(-15deg);
+  border-radius: 2px;
+}
+
+/* Text inside tag needs counter-skew */
+[data-app] .game-tile__tag > span {
+  display: block;
+  transform: skewX(15deg);
+}
+
+/* Tag color variants from production */
+[data-app] .game-tile__tag--primary {
+  background-color: var(--color-tag-new-bg);
+}
+
+[data-app] .game-tile__tag--secondary {
+  background-color: var(--color-pink-400);
+}
+
+[data-app] .game-tile__tag--exclusive {
+  background-color: var(--color-tag-exclusive-bg);
+  color: var(--color-base-100);
+}
+
+[data-app] .game-tile__tag--tournament {
+  background-color: var(--color-warning);
+  color: var(--color-base-100);
+}
+
+/* ============================================
+   LEGACY STYLES - Backwards Compatibility
+   ============================================ */
+
+[data-app] .HomeContent_slotsRowContainerstyles_root {
+  margin-block-start: 0 !important;
+}
+
+[data-app] .lobby-header-gradient {
+  background: var(--gradient-header);
+  padding-block-end: 128px;
+}
+
+/* Legacy tile grid using same mobile calculations */
+[data-app] .styles_tilesGrid {
+  display: grid;
+  grid-gap: 8px;
+  grid-auto-flow: column;
+  scroll-behavior: smooth;
+}
+
+[data-app] .styles_tilesGrid.styles_tilesContainer {
+  grid-auto-columns: calc(29.4117647059% - 6px);
+}
+
+[data-app] .styles_tilesGrid.styles_tilesContainer.style-large {
+  grid-auto-columns: calc(41.6666666667% - 5.3333333333px);
+}
+
+[data-app] .styles_tilesGrid.styles_tilesContainer.style-small {
+  grid-auto-columns: calc(22.7272727273% - 6.4px);
+}
+
+[data-app] .styles_tilesGrid.styles_tilesContainer.lines-2 {
+  grid-template-rows: 1fr 1fr;
+}
+
+[data-app] .styles_tilesGrid.styles_tilesContainer.lines-3 {
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+[data-app] .styles_scrollContainer {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  z-index: 1;
+  padding-inline: 16px;
+  margin-inline: -16px;
+}
+
+[data-app] .styles_scrollContainer::-webkit-scrollbar {
+  display: none;
+}
+
+[data-app] .styles_scrollWrap {
+  position: relative;
+  overflow: visible;
+}
+
+/* Legacy ProductTile classes */
+[data-app] .ProductTile_root {
+  cursor: pointer;
+  position: relative;
+}
+
+[data-app] .ProductTile_imageContainer {
+  position: relative;
+  aspect-ratio: var(--tile-aspect-ratio);
+}
+
+[data-app] .ProductTile_image {
+  box-shadow: var(--shadow-card);
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  transition: all 0.3s;
+}
+
+[data-app] .ProductTileTags_tags {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 3px;
+  letter-spacing: normal;
+}

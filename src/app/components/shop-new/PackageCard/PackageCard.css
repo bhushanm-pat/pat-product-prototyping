@@ -1,0 +1,315 @@
+/**
+ * PackageCard - brand-native Gold Coin package card.
+ *
+ * The component is shared; brand expression comes from scoped tokens and
+ * brand-specific asset choices.
+ */
+
+[data-app] .sn-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-block-size: 218px;
+  padding: 14px 10px 10px;
+  gap: 7px;
+  border: 1.5px solid var(--shop-new-card-border-color);
+  border-radius: var(--radius-lg);
+  background: var(--shop-new-card-surface-bg);
+  box-shadow: var(--shop-new-card-shadow);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-card > :not(.sn-card__select) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-app] .sn-card__select {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-card__select:focus-visible {
+  outline: 2px solid var(--shop-new-gold);
+  outline-offset: 2px;
+}
+
+[data-app][data-brand='megabonanza'] .sn-card {
+  border-radius: 10px;
+}
+
+[data-app][data-brand='jackpota'] .sn-card {
+  border-radius: 8px;
+}
+
+[data-app] .sn-card--best-value {
+  border-color: var(--shop-new-best-value-border-color);
+  box-shadow: var(--shop-new-card-best-value-shadow);
+}
+
+[data-app] .sn-card--premium {
+  border-color: var(--shop-new-premium-border-color);
+}
+
+[data-app] .sn-card--selected {
+  border-color: var(--shop-new-gold);
+  box-shadow: var(--shop-new-card-selected-shadow);
+}
+
+[data-app] .sn-card__badge-wrap {
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-app] .sn-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 18px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--shop-new-daily-btn-bg);
+  color: var(--shop-new-daily-btn-color);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--shop-new-badge-shadow);
+}
+
+[data-app] .sn-card__gc {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+[data-app] .sn-card__gc-amount {
+  overflow: hidden;
+  color: var(--shop-new-gold);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-shadow: var(--shop-new-card-gc-text-shadow);
+  white-space: nowrap;
+}
+
+[data-app] .sn-card__gc-label {
+  color: var(--color-base-80);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-card__value {
+  color: var(--color-base-60);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+[data-app] .sn-card__image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-block-size: 72px;
+  margin-inline: -8px;
+  overflow: hidden;
+}
+
+[data-app] .sn-card__coins {
+  block-size: 86px;
+  inline-size: auto;
+  max-inline-size: 118%;
+  object-fit: contain;
+  filter: var(--shop-new-card-art-shadow);
+}
+
+[data-app] .sn-card--premium .sn-card__coins--xainflow-premium {
+  block-size: 104px;
+  max-inline-size: 136%;
+}
+
+[data-app][data-brand='jackpota'] .sn-card--premium .sn-card__coins--xainflow-premium {
+  block-size: 112px;
+}
+
+[data-app] .sn-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-block-start: auto;
+}
+
+[data-app] .sn-card__sc-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-block-size: 20px;
+  padding: 4px 5px;
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--color-sc) 10%, transparent);
+}
+
+[data-app] .sn-card__sc-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--color-sc);
+  color: var(--shop-new-text-on-green);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app] .sn-card__sc-amount {
+  overflow: hidden;
+  color: var(--color-sc);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-app] .sn-card__sc-rate {
+  flex-basis: 100%;
+  color: var(--color-base-70);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+[data-app] .sn-card__buy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 42px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--shop-new-buy-radius);
+  background: var(--shop-new-buy-bg);
+  color: var(--shop-new-buy-color);
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-app] .sn-card__buy-price {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+[data-app] .sn-card__old-price {
+  color: color-mix(in oklch, var(--shop-new-buy-color) 62%, transparent);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+@container shop-page (inline-size < 430px) {
+  [data-app] .sn-card {
+    min-block-size: 202px;
+    gap: 5px;
+    padding: 12px 8px 9px;
+  }
+
+  [data-app] .sn-card__gc-amount {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    font-size: clamp(1.04rem, 5.6cqi, 1.25rem);
+  }
+
+  [data-app] .sn-card__value {
+    font-size: 0.66rem;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  [data-app] .sn-card__image-wrap {
+    min-block-size: 58px;
+    margin-inline: -6px;
+  }
+
+  [data-app] .sn-card__coins {
+    block-size: 72px;
+    max-inline-size: 112%;
+  }
+
+  [data-app] .sn-card__footer {
+    gap: 5px;
+  }
+
+  [data-app] .sn-card__sc-row {
+    min-block-size: 21px;
+    padding-block: 3px;
+    padding-inline: 4px;
+  }
+
+  [data-app] .sn-card__sc-amount {
+    font-size: 0.68rem;
+  }
+
+  [data-app] .sn-card__sc-rate {
+    font-size: 0.66rem;
+    line-height: 1.05;
+  }
+
+  [data-app] .sn-card__buy {
+    min-block-size: 38px;
+  }
+
+  [data-app] .sn-card__buy-price {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-app] .sn-card {
+    transition: none;
+  }
+}

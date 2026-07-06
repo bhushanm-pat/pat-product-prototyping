@@ -1,0 +1,224 @@
+/**
+ * FOLLOWING SWIMLANE STYLES
+ * Web-only feature for sidebar drawer - shows followed creators
+ *
+ * Based on production implementation:
+ * @see frontend/patrianna-ui-features/packages/creators-core/src/components/FollowingSwimlane/
+ *
+ * Design specs:
+ * - Circular avatars (68-76px depending on viewport)
+ * - Horizontal scrolling with hidden scrollbar
+ * - Gradient fade edges for scroll indication
+ * - Semi-transparent handles with hover effect
+ */
+
+/* ============================================
+   ROOT CONTAINER
+   ============================================ */
+
+[data-app] .following-swimlane {
+  --following-swimlane-gap: 1rem;
+  --following-swimlane-item-size: 68px;
+  --following-swimlane-padding-inline: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--following-swimlane-gap);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+[data-app] .following-swimlane__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-end: var(--following-swimlane-padding-inline);
+}
+
+[data-app] .following-swimlane__title {
+  margin: 0;
+  margin-inline-start: var(--following-swimlane-padding-inline);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  line-height: 1.4;
+  color: var(--color-menu-link);
+}
+
+[data-app] .following-swimlane__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 21px;
+  padding-inline: 10px;
+  padding-block: 2px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-menu-link);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--color-menu-link);
+  border-radius: 60px;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .following-swimlane__link:hover {
+  background-color: color-mix(in oklch, var(--color-menu-link) 15%, transparent);
+}
+
+/* ============================================
+   SCROLL WRAPPER (with gradient edges)
+   ============================================ */
+
+[data-app] .following-swimlane__wrapper {
+  position: relative;
+  overflow: hidden;
+
+  /* Gradient fade on left edge */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 50px;
+    background: linear-gradient(
+      to right,
+      oklch(from var(--color-sidebar-bg) l c h) 0%,
+      oklch(from var(--color-sidebar-bg) l c h / 0) 100%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-default);
+  }
+
+  /* Gradient fade on right edge */
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 50px;
+    background: linear-gradient(
+      to left,
+      oklch(from var(--color-sidebar-bg) l c h) 0%,
+      oklch(from var(--color-sidebar-bg) l c h / 0) 100%
+    );
+    pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-default);
+  }
+
+  /* Show/hide gradients based on scroll position */
+  &:has(.following-swimlane__scroll:not([data-scroll-start='true']))::before {
+    opacity: 1;
+  }
+
+  &:has(.following-swimlane__scroll[data-scroll-end='true'])::after {
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   SCROLL CONTAINER
+   ============================================ */
+
+[data-app] .following-swimlane__scroll {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================
+   INDIVIDUAL ITEM
+   ============================================ */
+
+[data-app] .following-swimlane__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: var(--following-swimlane-item-size);
+  max-inline-size: var(--following-swimlane-item-size);
+  inline-size: var(--following-swimlane-item-size);
+  flex-shrink: 0;
+  text-decoration: none;
+  cursor: pointer;
+
+  /* First item has left margin */
+  &:first-child {
+    margin-inline-start: var(--following-swimlane-padding-inline);
+  }
+
+  /* Last item has right margin */
+  &:last-child {
+    margin-inline-end: var(--following-swimlane-padding-inline);
+  }
+
+  &:hover .following-swimlane__handle {
+    opacity: 1;
+    text-decoration: underline;
+  }
+}
+
+/* ============================================
+   AVATAR
+   ============================================ */
+
+[data-app] .following-swimlane__avatar {
+  inline-size: 100%;
+  block-size: var(--following-swimlane-item-size);
+  border: 2px solid color-mix(in oklch, var(--color-menu-link) 30%, transparent);
+  border-radius: 50%;
+  object-fit: cover;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
+}
+
+[data-app] .following-swimlane__item:hover .following-swimlane__avatar {
+  border-color: var(--color-menu-link);
+  transform: scale(1.05);
+}
+
+/* ============================================
+   HANDLE TEXT
+   ============================================ */
+
+[data-app] .following-swimlane__handle {
+  /* Match production exactly */
+  --following-swimlane-handle-font-size: 12px;
+  --following-swimlane-handle-line-height: 16.8px;
+  --following-swimlane-handle-font-weight: 700;
+  --following-swimlane-handle-color: var(--color-base-50);
+  --following-swimlane-handle-opacity: 0.7;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  inline-size: 100%;
+  max-inline-size: var(--following-swimlane-item-size);
+  font-size: var(--following-swimlane-handle-font-size);
+  font-weight: var(--following-swimlane-handle-font-weight);
+  line-height: var(--following-swimlane-handle-line-height);
+  color: var(--following-swimlane-handle-color);
+  text-align: center;
+  word-wrap: break-word;
+  opacity: var(--following-swimlane-handle-opacity);
+  transition: opacity var(--duration-fast) var(--ease-default);
+}

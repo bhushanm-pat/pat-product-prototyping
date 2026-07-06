@@ -1,0 +1,81 @@
+.banner {
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: var(--text-md);
+  border: 1px solid transparent;
+}
+
+.bannerError {
+  background: var(--danger-weak);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.bannerWarning {
+  background: var(--warn-weak);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.bannerInfo {
+  background: var(--accent-weak);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.bannerChecklist {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--warn-weak);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.bannerChecklistIcon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--warn-strong);
+  color: var(--warn-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.bannerChecklistBody {
+  min-width: 0;
+}
+
+.bannerChecklistHeading {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--warn-ink);
+}
+
+.bannerChecklistList {
+  margin: 0;
+  padding-left: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--warn-ink);
+}
+
+.bannerChecklistList li {
+  margin: 2px 0;
+}
+
+.bannerChecklistLink {
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+}

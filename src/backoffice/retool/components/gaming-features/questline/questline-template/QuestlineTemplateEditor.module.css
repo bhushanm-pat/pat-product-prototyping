@@ -1,0 +1,117 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.cardStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.flagsRow {
+  display: flex;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  padding-top: var(--space-xs);
+}
+
+.flagRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.flagHint {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.subSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.subSectionTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+.subSectionHint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.placementDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.placementDetailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.placementDetailTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.placementToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.placementInactive {
+  padding: var(--space-md);
+  border: 1px dashed var(--border-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.milestoneDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.actionTargetToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.actionTargetToolbarLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.hint {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}

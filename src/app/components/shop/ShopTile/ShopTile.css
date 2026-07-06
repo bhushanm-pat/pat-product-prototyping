@@ -1,0 +1,464 @@
+/**
+ * ShopTile V2 Styles (Web Redesign)
+ *
+ * EXACT match to production PlayFame web.
+ * Values sourced from semantic search of:
+ *   - ShopTile/redesign/styles.module.scss
+ *   - Tags/styles.module.scss
+ *   - FreeSCBlock/styles.module.scss
+ *   - FreeSpinsBlock/styles.module.scss
+ *   - OldPrice/styles.module.scss
+ *   - Offers/redesign/styles.module.scss ($offer-height: 249px, $offer-min-width: 173px)
+ */
+
+/* ============================================
+   ROOT TILE
+   Production: border-radius 30px 30px 38px 38px, border 2px solid var(--base-20)
+   background var(--base-10), height 249px in grid
+   ============================================ */
+
+[data-app] .stv2 {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-base-10); /* #4e187c - production $offer-bg: var(--base-10) */
+  border: 2px solid var(--color-base-20); /* #7a468e - production $offer-border: var(--base-20) */
+  border-radius: 30px 30px 38px 38px; /* exact production value */
+  block-size: 249px; /* production $offer-height */
+  min-inline-size: 0;
+  overflow: visible; /* production does NOT clip root — icon overflows at left: -12px */
+}
+
+/* Carousel variant */
+[data-app] .stv2--carousel {
+  min-inline-size: 220px; /* production $card-width */
+  inline-size: 220px;
+  block-size: 265px; /* production $card-height */
+  flex-shrink: 0;
+  border-width: 4px; /* production carousel has 4px border */
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-primary) 0%,
+    var(--color-accent-primary-75) 100%
+  ); /* production special tile bg */
+}
+
+/* VIP variant */
+[data-app] .stv2--vip {
+  border-color: var(--color-shop-tile-border-vip); /* production $vip-offer-border */
+  background: var(--gradient-vip); /* production $vip-offer-gradient */
+}
+
+[data-app] .stv2--vip.stv2--carousel {
+  min-inline-size: 280px; /* production $vip-card-width */
+  inline-size: 280px;
+}
+
+/* Special variant */
+[data-app] .stv2--special {
+  border-color: var(--color-base-40); /* production $special-occasion-offer-border */
+  background: linear-gradient(
+    217.62deg,
+    var(--color-base-40) 3.94%,
+    var(--color-base-30) 95.74%
+  ); /* production $special-occasion-offer-gradient */
+}
+
+/* ============================================
+   ICON - overlapping top-left of tag header
+   Production: position absolute, top 2px/-4px, left -12px, width 32-36px, z-index 2
+   ============================================ */
+
+[data-app] .stv2__icon {
+  position: absolute;
+  inset-block-start: 2px; /* production .baseImage top: 2px */
+  inset-inline-start: -12px; /* production .baseImage left: -12px */
+  z-index: 2;
+  inline-size: 32px; /* production .baseImage width: 32px */
+  block-size: auto;
+  filter: drop-shadow(0 3.5px 3.5px color-mix(in oklch, var(--color-base-0) 15%, transparent)); /* production filter */
+  object-fit: contain;
+}
+
+[data-app] .stv2--vip .stv2__icon {
+  inset-block-start: 1px; /* production .vipImage top: 1px */
+  inset-inline-start: -12px;
+  inline-size: 38px; /* production .vipImage width: 38px */
+  block-size: 28px; /* production .vipImage height: 28px */
+}
+
+[data-app] .stv2--special .stv2__icon {
+  inset-block-start: -2px; /* production .specialImage top: -2px */
+  inline-size: 36px; /* production .specialImage width: 36px */
+}
+
+/* ============================================
+   TAG HEADER BAND
+   Production Tags/styles.module.scss .root:
+   - background: var(--base-20) = #7a468e
+   - border-radius: 26px 26px 0 0 (28px for inStore)
+   - min-height: 56px (48px for inStore)
+   - border-bottom: 2px solid #8F55C9
+   - text centered, uppercase, display font
+   ============================================ */
+
+[data-app] .stv2__tag-header {
+  position: relative;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  background: var(--color-base-20); /* #7a468e - production var(--base-20) */
+  border-radius: 26px 26px 0 0; /* production .root border-radius */
+  border-bottom: 2px solid var(--color-base-30); /* production border-bottom */
+  padding-block: 0;
+  padding-inline: 16px; /* production calc(var(--spacing) * 4.1) ≈ 16px */
+  min-block-size: 56px; /* production min-height: 56px for carousel */
+}
+
+/* In-store (grid) variant: smaller header */
+[data-app] .stv2__tag-header--instore {
+  border-radius: 28px 28px 0 0; /* production .inStoreTag */
+  min-block-size: 48px; /* production .inStoreTag min-height: 48px */
+}
+
+/* VIP tag: golden gradient */
+[data-app] .stv2__tag-header--vip {
+  background: var(--gradient-shop-header-vip);
+  border-color: var(--color-shop-tile-border-vip); /* production $vip-offer-border */
+}
+
+[data-app] .stv2__tag-header--vip.stv2__tag-header--instore {
+  border-radius: 28px 28px 0 0; /* production .vipTag.inStoreTag */
+  border-color: var(--color-shop-tile-border-vip);
+}
+
+/* Special tag: purple gradient */
+[data-app] .stv2__tag-header--special {
+  background: linear-gradient(
+    93.74deg,
+    var(--color-base-40) 6.17%,
+    var(--color-accent-primary) 98.95%
+  ); /* production .isSpecialOccasionOffer */
+  border-color: var(--color-base-40);
+}
+
+/* ============================================
+   TAG TEXT
+   Production .tag: fontFamily daysone, color var(--base-100), font-size 16px,
+   uppercase, text-wrap balance
+   ============================================ */
+
+[data-app] .stv2__tag-text {
+  font-family: var(--font-display); /* daysone equivalent */
+  color: var(--color-base-100); /* white */
+  font-size: 16px; /* production .tag font-size */
+  font-weight: 400; /* production font-weight-normal for daysone */
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance; /* production text-wrap: balance */
+  padding: 0;
+}
+
+/* separateRows: applied to ALL non-VIP tiles (production: isApplySeparateRows: !isVip)
+   Uses ::first-line pseudo-element to make first line larger than subsequent lines.
+   Production Tags/styles.module.scss .tag.separateRows */
+[data-app] .stv2__tag-text--rows {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  inline-size: 100%;
+  font-size: 14px; /* production .separateRows font-size (inStore) */
+  line-height: 1.15; /* production .separateRows line-height */
+}
+
+/* In-store separateRows: first line slightly larger */
+[data-app] .stv2__tag-text--rows::first-line {
+  font-size: 16px; /* production .separateRows::first-line (inStore) */
+}
+
+/* Carousel (non-inStore, non-VIP) separateRows: larger first line */
+[data-app] .stv2__tag-header:not(.stv2__tag-header--instore):not(.stv2__tag-header--vip) .stv2__tag-text--rows {
+  padding-inline: 4px; /* production padding: 0 var(--spacing) */
+  font-size: 15px; /* production carousel .separateRows font-size: 15px */
+}
+
+[data-app]
+  .stv2__tag-header:not(.stv2__tag-header--instore):not(.stv2__tag-header--vip)
+  .stv2__tag-text--rows::first-line {
+  font-size: 22px; /* production carousel .separateRows::first-line: 22px */
+}
+
+/* Non-inStore, non-VIP (carousel): base tag font-size when NOT separateRows */
+[data-app]
+  .stv2__tag-header:not(.stv2__tag-header--instore):not(.stv2__tag-header--vip)
+  .stv2__tag-text:not(.stv2__tag-text--rows) {
+  font-size: 22px; /* production :not(&.inStoreTag, &.vipTag) .tag font-size: 22px */
+}
+
+/* Carousel border-bottom is 4px, not 2px — production :not(&.inStoreTag, &.vipTag) */
+[data-app] .stv2__tag-header:not(.stv2__tag-header--instore):not(.stv2__tag-header--vip) {
+  border-bottom-width: 4px; /* production border-bottom: 4px solid #8F55C9 */
+  border-radius: 28px 28px 0 0; /* production value */
+}
+
+/* VIP tag text: dark on gold, larger */
+[data-app] .stv2__tag-header--vip .stv2__tag-text {
+  color: var(--color-base-0); /* dark text - production var(--base-0) */
+  font-size: 28px; /* production .vipTag .tag font-size: 28px */
+}
+
+/* VIP in-store: slightly smaller */
+[data-app] .stv2__tag-header--vip.stv2__tag-header--instore .stv2__tag-text {
+  font-size: 20px; /* production .vipTag.inStoreTag .tag font-size: 20px */
+  letter-spacing: 0;
+}
+
+/* ============================================
+   OFFER INFORMATION SECTION
+   Production .offerInformation:
+   - flex column, center, padding calc(var(--spacing)*2.5) ≈ 10px
+   - border-radius: 0 0 36px 36px
+   - height 100%, width 100%
+   ============================================ */
+
+[data-app] .stv2__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  flex: 1;
+  padding: 10px; /* production calc(var(--spacing) * 2.5) = 10px */
+  border-radius: 0 0 36px 36px; /* production value */
+}
+
+/* Wave overlay for VIP/special variants */
+[data-app] .stv2--vip .stv2__info::before,
+[data-app] .stv2--special .stv2__info::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 12px,
+    color-mix(in oklch, var(--color-base-100) 6%, transparent) 12px,
+    color-mix(in oklch, var(--color-base-100) 6%, transparent) 14px
+  );
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* ============================================
+   GC AMOUNT
+   Production .offerPrice:
+   - color var(--base-100), font-size 34px (26px on xxs)
+   - font-weight black (900), line-height 1
+   - text-stroke 1px #3B0764
+   - margin auto 0
+   ============================================ */
+
+[data-app] .stv2__gc-amount {
+  color: var(--color-base-100); /* white */
+  font-size: 34px; /* production .offerPrice font-size */
+  line-height: 1;
+  font-weight: 900; /* production var(--font-weight-black) */
+  text-align: center;
+  margin: auto 0; /* production margin: auto 0 - pushes to vertical center */
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: var(--color-base-0); /* production $offer-price-stroke-color */
+}
+
+[data-app] .stv2__gc-amount--vip {
+  -webkit-text-stroke-color: var(--color-accent-secondary-75); /* production $vip-offer-price-stroke-color */
+}
+
+/* Carousel variant: 32px for regular, 38px for VIP */
+[data-app] .stv2--carousel .stv2__gc-amount {
+  font-size: 32px; /* production SpecialShopTile .offerPrice font-size: 32px */
+}
+
+[data-app] .stv2--vip.stv2--carousel .stv2__gc-amount {
+  font-size: 38px; /* production .vipContainer .offerPrice font-size: 38px */
+}
+
+/* GC sublabel - production .offerPriceSubLabel */
+[data-app] .stv2__gc-label {
+  display: block;
+  text-transform: uppercase;
+  font-size: 16px; /* production .offerPriceSubLabel font-size */
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke-width: 0.75px; /* production value */
+}
+
+/* ============================================
+   FREE SC PILL
+   Production FreeSCBlock/styles.module.scss .root:
+   - background: linear-gradient(180deg, #C7FF50, #47D631)
+   - border: 1px solid #63B62499
+   - color: var(--base-5) = #3a125d
+   - font-size: 14px, font-weight 900 (black)
+   - border-radius: var(--radius-md) = 8px
+   - width: fit-content
+   - padding: 0 var(--spacing) = 0 4px
+   - icon: 22px width, 18px height
+   ============================================ */
+
+[data-app] .stv2__sc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px; /* production gap: 3px */
+  color: var(--color-accent-primary-75); /* #3a125d - production var(--base-5) */
+  background: var(--gradient-shop-sc); /* exact production value */
+  border: 1px solid color-mix(in oklch, var(--color-green-500) 60%, transparent); /* exact production value with alpha */
+  font-size: 14px; /* production font-size */
+  font-weight: 900; /* production var(--font-weight-black) */
+  line-height: 1.6; /* production line-height */
+  text-transform: uppercase;
+  padding-block: 0;
+  padding-inline: 4px; /* production padding: 0 var(--spacing) = 0 4px */
+  margin: auto 0 2px; /* production margin: auto 0 2px */
+  border-radius: 8px; /* production var(--radius-md) ≈ 8px */
+  inline-size: fit-content;
+}
+
+[data-app] .stv2__sc-icon {
+  inline-size: 22px; /* production .icon width: calc(var(--spacing)*5.5) = 22px */
+  block-size: 18px; /* production .icon height: 18px */
+  margin-block-end: -2px; /* production .icon margin-bottom: -2px */
+  object-fit: contain;
+}
+
+/* ============================================
+   FREE SPINS PILL
+   Production FreeSpinsBlock/styles.module.scss .root:
+   - background: linear-gradient(180deg, #5BEFFE, #00B3C4)
+   - border: 1px solid var(--brand-accent-primary-40) = #210f31
+   - color: var(--base-10) = #4e187c
+   - font-size: 14px, font-weight 900
+   - border-radius: var(--radius-md) = 8px
+   - width: fit-content, text-align center
+   - padding: 0 var(--spacing), margin: 0 0 2px
+   ============================================ */
+
+[data-app] .stv2__fs-pill {
+  display: block;
+  color: var(--color-base-10); /* #4e187c - production var(--base-10) */
+  background: var(--gradient-shop-fs); /* exact production value */
+  border: 1px solid var(--color-accent-primary-40); /* #210f31 - production var(--brand-accent-primary-40) */
+  font-size: 14px; /* production font-size */
+  font-weight: 900; /* production var(--font-weight-black) */
+  line-height: 1.45; /* production line-height */
+  text-transform: uppercase;
+  text-align: center;
+  padding-block: 0;
+  padding-inline: 4px; /* production padding: 0 var(--spacing) */
+  margin: 0 0 2px; /* production margin */
+  border-radius: 8px; /* production var(--radius-md) */
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+   BUY BUTTON
+   Production .button:
+   - width 100%, height 50px
+   - font-size 16px, font-weight 900
+   - margin: calc(var(--spacing)*3) auto 0 = 12px auto 0
+   - padding: 5px 10px
+   - flex column, gap 2px
+   ============================================ */
+
+[data-app] .stv2__buy-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px; /* production gap */
+  inline-size: 100%; /* production width: 100% */
+  block-size: 50px; /* production height: 50px */
+  margin-block-start: 12px; /* production calc(var(--spacing)*3) = 12px */
+  padding: 5px 10px; /* production padding */
+  border-radius: var(--radius-pill);
+  background: var(--gradient-shop-button);
+  border: 2px solid var(--color-pink-500);
+  cursor: pointer;
+  z-index: 1;
+  transition: filter var(--duration-fast) var(--ease-default);
+}
+
+[data-app][data-brand='spindoo'] .stv2__buy-btn {
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--spindoo-primary-cta-bg);
+  color: var(--spindoo-primary-cta-fg);
+}
+
+[data-app] .stv2__buy-btn:hover {
+  filter: brightness(1.1);
+}
+
+[data-app] .stv2__buy-btn:active {
+  filter: brightness(0.95);
+}
+
+/* Carousel button: larger */
+[data-app] .stv2--carousel .stv2__buy-btn {
+  block-size: 58px; /* production SpecialShopTile min-height: 58px */
+  font-size: 24px;
+}
+
+/* ============================================
+   PRICE TEXT
+   ============================================ */
+
+[data-app] .stv2__price {
+  font-size: 16px; /* production .button font-size */
+  font-weight: 900;
+  color: var(--shop-new-buy-color);
+  text-shadow: 0 1px 3px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  line-height: 1.2;
+}
+
+[data-app][data-brand='spindoo'] .stv2__price {
+  color: var(--spindoo-primary-cta-fg);
+  text-shadow: none;
+}
+
+[data-app] .stv2--carousel .stv2__price {
+  font-size: 24px; /* production carousel button font-size */
+}
+
+/* ============================================
+   OLD PRICE
+   Production OldPrice/styles.module.scss:
+   - color: #601f2e
+   - text-decoration: line-through
+   - font-size: 12px, font-weight bold (700)
+   - text-shadow: none
+   ============================================ */
+
+[data-app] .stv2__old-price {
+  color: var(--color-shop-old-price); /* exact production value */
+  text-decoration: line-through;
+  text-transform: capitalize;
+  font-size: 12px; /* production font-size */
+  line-height: 1;
+  font-weight: 700; /* production var(--font-weight-bold) */
+  text-shadow: none; /* production text-shadow: none */
+}
+
+[data-app][data-brand='spindoo'] .stv2__old-price {
+  color: color-mix(in oklch, var(--spindoo-primary-cta-fg) 60%, transparent);
+}

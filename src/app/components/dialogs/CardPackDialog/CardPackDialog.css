@@ -1,0 +1,508 @@
+/* Card Pack Dialog — fullscreen overlay with ready screen + animation stage */
+
+.card-pack-dialog__content {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ─── Close button — positioned near the visible content area, not viewport top ─── */
+
+.card-pack-dialog__close {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(50% - 260px);
+  inset-inline-end: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: none;
+  background: color-mix(in oklch, var(--color-base-100) 12%, transparent);
+  backdrop-filter: blur(6px);
+  color: color-mix(in oklch, var(--color-base-100) 80%, transparent);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.card-pack-dialog__close:hover {
+  background: color-mix(in oklch, var(--color-base-100) 22%, transparent);
+  color: var(--color-base-100);
+}
+
+/* ─── Ready screen — pack preview + Open button + queue ─── */
+
+.card-pack-dialog__ready {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-pack-stage-center, color-mix(in oklch, var(--color-accent-primary) 22%, var(--color-base-0))) 0%,
+    var(--color-pack-stage-edge, color-mix(in oklch, var(--color-base-0) 90%, var(--color-surface-base))) 100%
+  );
+}
+
+.card-pack-dialog__ready-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-block-end: 2rem;
+}
+
+/* Pack preview image with glow */
+.card-pack-dialog__preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-end: 16px;
+}
+
+.card-pack-dialog__preview-glow {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 200px;
+  block-size: 200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-pack-stage-glow, color-mix(in oklch, var(--color-accent-primary) 25%, transparent)) 0%,
+    var(--color-pack-stage-glow-soft, color-mix(in oklch, var(--color-accent-primary) 10%, transparent)) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.card-pack-dialog__preview-img {
+  position: relative;
+  z-index: 1;
+  inline-size: 140px;
+  block-size: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px color-mix(in oklch, var(--color-base-0) 60%, transparent))
+    drop-shadow(
+      0 0 30px var(--color-pack-stage-drop-glow, color-mix(in oklch, var(--color-accent-primary) 20%, transparent))
+    );
+}
+
+/* Pack name */
+.card-pack-dialog__pack-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-base-100);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px color-mix(in oklch, var(--color-base-0) 50%, transparent);
+}
+
+/* Card count subtitle */
+.card-pack-dialog__pack-subtitle {
+  margin-block-start: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in oklch, var(--color-base-100) 80%, transparent);
+  letter-spacing: 0.03em;
+}
+
+/* Open button — matches PlayFame red CTA style */
+.card-pack-dialog__open-btn {
+  margin-block-start: 24px;
+  padding: 12px 52px;
+  border-radius: var(--radius-button);
+  border: 2px solid var(--color-action-border);
+  background: var(--gradient-action);
+  color: var(--color-action-text);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--color-base-0) 40%, transparent);
+  cursor: pointer;
+  box-shadow:
+    0 0 20px 6px oklch(from var(--color-action-glow) l c h / 30%),
+    0 4px 12px color-mix(in oklch, var(--color-base-0) 30%, transparent);
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.card-pack-dialog__open-btn:hover {
+  border-color: var(--color-action-border);
+  box-shadow:
+    0 0 28px 9px oklch(from var(--color-action-glow) l c h / 45%),
+    0 4px 14px color-mix(in oklch, var(--color-base-0) 35%, transparent);
+}
+
+/* ─── Queue display — visual row of upcoming packs ─── */
+
+.card-pack-dialog__queue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 32px;
+}
+
+.card-pack-dialog__queue-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in oklch, var(--color-base-100) 35%, transparent);
+}
+
+.card-pack-dialog__queue-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: color-mix(in oklch, var(--color-base-100) 6%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 8%, transparent);
+}
+
+.card-pack-dialog__queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-pack-dialog__queue-img {
+  inline-size: 36px;
+  block-size: auto;
+  object-fit: contain;
+  opacity: 0.75;
+  filter: drop-shadow(0 2px 6px color-mix(in oklch, var(--color-base-0) 40%, transparent));
+  transition: opacity 150ms ease;
+}
+
+.card-pack-dialog__queue-item:hover .card-pack-dialog__queue-img {
+  opacity: 1;
+}
+
+/* ─── Ambient floating particles ─── */
+
+.card-pack-dialog__particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-pack-dialog__particles span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--color-base-100);
+  will-change: transform;
+}
+
+.card-pack-dialog__particles span:nth-child(1) {
+  inline-size: 3px;
+  block-size: 3px;
+  opacity: 0.2;
+  inset-inline-start: 15%;
+  inset-block-end: -5%;
+  animation: pf-particle-float 12s linear infinite;
+}
+
+.card-pack-dialog__particles span:nth-child(2) {
+  inline-size: 2px;
+  block-size: 2px;
+  opacity: 0.15;
+  inset-inline-start: 40%;
+  inset-block-end: -5%;
+  animation: pf-particle-float 9s linear infinite 2s;
+}
+
+.card-pack-dialog__particles span:nth-child(3) {
+  inline-size: 4px;
+  block-size: 4px;
+  opacity: 0.12;
+  inset-inline-start: 65%;
+  inset-block-end: -5%;
+  animation: pf-particle-float 14s linear infinite 4s;
+}
+
+.card-pack-dialog__particles span:nth-child(4) {
+  inline-size: 2px;
+  block-size: 2px;
+  opacity: 0.25;
+  inset-inline-start: 85%;
+  inset-block-end: -5%;
+  animation: pf-particle-float 10s linear infinite 1s;
+}
+
+.card-pack-dialog__particles span:nth-child(5) {
+  inline-size: 3px;
+  block-size: 3px;
+  opacity: 0.18;
+  inset-inline-start: 30%;
+  inset-block-end: -5%;
+  animation: pf-particle-float 11s linear infinite 6s;
+}
+
+@keyframes pf-particle-float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.2);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.2);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+/* ─── Animation stage — plays CardPackOpen ─── */
+
+.card-pack-dialog__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  overflow: hidden;
+  contain: layout paint;
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-pack-stage-center, color-mix(in oklch, var(--color-accent-primary) 22%, var(--color-base-0))) 0%,
+    var(--color-pack-stage-edge, color-mix(in oklch, var(--color-base-0) 90%, var(--color-surface-base))) 100%
+  );
+}
+
+/* ─── Card Pack Toast — slide-down notification ─── */
+
+.card-pack-toast {
+  position: absolute;
+  z-index: 210;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: var(--color-surface-card);
+  border: var(--border-thin) solid var(--color-border-default);
+  box-shadow: 0 4px 20px color-mix(in oklch, var(--color-base-0) 25%, transparent);
+  pointer-events: auto;
+}
+
+.card-pack-toast__img {
+  inline-size: 40px;
+  block-size: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.card-pack-toast__text {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-pack-toast__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.card-pack-toast__extra {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* ─── Session outro ("One Away") ─── */
+
+.card-pack-dialog__outro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  inline-size: min(340px, calc(100% - 32px));
+  margin-inline: auto;
+  block-size: 100%;
+  padding-block: 32px;
+}
+
+.card-pack-dialog__outro-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 26px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.card-pack-dialog__outro-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  inline-size: 100%;
+}
+
+.card-pack-dialog__outro-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 10px 12px;
+  border: var(--border-thin) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-card);
+}
+
+.card-pack-dialog__outro-row--completed {
+  border-color: var(--color-action-border);
+}
+
+.card-pack-dialog__outro-icon-wrap {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--color-base-100) 6%, transparent);
+}
+
+.card-pack-dialog__outro-icon-wrap--glow {
+  box-shadow: 0 0 14px 3px oklch(from var(--color-action-glow) l c h / 35%);
+}
+
+.card-pack-dialog__outro-icon {
+  inline-size: 36px;
+  block-size: 36px;
+  object-fit: contain;
+}
+
+.card-pack-dialog__outro-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.card-pack-dialog__outro-set-name {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-pack-dialog__outro-caption {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card-pack-dialog__outro-claimed {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-pack-dialog__outro-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-pack-dialog__outro-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-text-primary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-pack-dialog__outro-reward img {
+  inline-size: 14px;
+  block-size: 14px;
+  object-fit: contain;
+}
+
+.card-pack-dialog__outro-claim-btn {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border-radius: var(--radius-button);
+  border: 2px solid var(--color-action-border);
+  background: var(--gradient-action);
+  color: var(--color-action-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.card-pack-dialog__outro-link {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.card-pack-dialog__outro-overflow {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.card-pack-dialog__outro-done {
+  inline-size: 100%;
+  margin-block-start: 6px;
+  padding: 12px;
+  border: var(--border-thin) solid var(--color-border-default);
+  border-radius: var(--radius-button);
+  background: color-mix(in oklch, var(--color-base-100) 6%, transparent);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.card-pack-dialog__outro-live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

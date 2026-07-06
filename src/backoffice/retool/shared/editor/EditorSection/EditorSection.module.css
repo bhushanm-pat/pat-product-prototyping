@@ -1,0 +1,65 @@
+.editorSection {
+  /* Plain block — children stack vertically and inherit width naturally. */
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.editorSectionFlushTop {
+  border-top: 0;
+}
+
+.editorSectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 20px;
+}
+
+.editorSectionHeadTight {
+  padding-bottom: 0;
+}
+
+.editorSectionTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.editorSectionTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.editorSectionSubtitle {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  margin: 0;
+}
+
+.editorSectionActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.editorSectionBody {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.editorSectionBodyFlush {
+  padding: 0;
+}

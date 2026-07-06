@@ -1,0 +1,209 @@
+/**
+ * MegaBonanza questline dialog parity styles.
+ * Source: web-megabonanza QuestLines.module.scss + @patrianna-ui-features/quest-lines.
+ */
+
+[data-app][data-brand='megabonanza'] .questline-timer {
+  padding-block: 0.3125rem;
+  padding-inline: 1rem;
+  color: var(--color-base-0);
+  background: var(--color-game-details-accent);
+  border-radius: 999px;
+}
+
+[data-app][data-brand='megabonanza'] .questline-timer--claim {
+  color: var(--color-base-100);
+  background: var(--color-pink-bright);
+}
+
+[data-app][data-brand='megabonanza'] .questline-timer--expired {
+  color: var(--color-base-70);
+  background: var(--color-base-40);
+}
+
+[data-app][data-brand='megabonanza'] .questline-timer__text {
+  color: currentcolor;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+[data-app][data-brand='megabonanza'] .quest-line-dialog__content,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__content {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .quest-line-dialog,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog {
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .quest-line-dialog__close {
+  color: var(--color-base-80);
+  background: oklch(from var(--color-base-0) l c h / 0.78);
+  border: 1px solid var(--color-base-20);
+}
+
+[data-app][data-brand='megabonanza'] .quest-line-dialog__close:hover {
+  color: var(--color-game-details-accent);
+}
+
+[data-app][data-brand='megabonanza'] .quest-line-dialog__description,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__description {
+  color: var(--color-base-100);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-app][data-brand='megabonanza'] .quest-line-dialog__terms,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__terms {
+  color: var(--color-base-60);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+[data-app][data-brand='megabonanza'] .bonus-rewards__card,
+[data-app][data-brand='megabonanza'] .quest-card__frame,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__card {
+  background: var(--color-base-0);
+  border-color: var(--color-base-20) !important;
+  border-radius: 0.5rem;
+}
+
+[data-app][data-brand='megabonanza'] .bonus-rewards__title,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__section-title {
+  color: var(--color-base-100) !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+[data-app][data-brand='megabonanza'] .bonus-rewards__title {
+  background: var(--color-base-20) !important;
+}
+
+[data-app][data-brand='megabonanza'] .bonus-rewards__items {
+  background: var(--color-base-0);
+}
+
+[data-app][data-brand='megabonanza'] .bonus-rewards__reward-text,
+[data-app][data-brand='megabonanza'] .quest-card__title,
+[data-app][data-brand='megabonanza'] .quest-rewards__label,
+[data-app][data-brand='megabonanza'] .quest-rewards__amount,
+[data-app][data-brand='megabonanza'] .quest-rewards__type {
+  color: var(--color-base-100) !important;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__description {
+  color: var(--color-base-90);
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__action,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__action {
+  min-inline-size: 4.125rem;
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  border: 0;
+  box-shadow: 0.1875rem 0.25rem 0 0 var(--color-pink-600);
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__action--in_progress,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__action--in_progress {
+  color: var(--color-pink-bright);
+  background: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__action--unclaimed,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__action--unclaimed {
+  color: var(--color-base-100);
+  background: var(--color-pink-bright);
+}
+
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__action--completed {
+  color: var(--color-base-0) !important;
+  background: var(--color-base-80) !important;
+  box-shadow: none;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__progress-track {
+  block-size: 1rem;
+  background: var(--color-questline-progress-bg);
+  border: 1px solid var(--color-questline-progress-bg);
+  border-radius: 0.25rem;
+}
+
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__progress-track {
+  background: var(--color-questline-progress-bg) !important;
+  border-radius: 0.5625rem;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__progress-fill,
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__progress-fill {
+  background: var(--gradient-loyalty-progress) !important;
+  border-radius: inherit;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__progress-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-base-100);
+}
+
+[data-app][data-brand='megabonanza'] .simple-quest-dialog__progress-text {
+  color: var(--color-base-100) !important;
+  font-weight: 600;
+}
+
+[data-app][data-brand='megabonanza'] .quest-rewards {
+  background: var(--color-base-20) !important;
+}
+
+[data-app][data-brand='megabonanza'] .quest-rewards__more-button,
+[data-app][data-brand='megabonanza'] .quest-card__details-toggle {
+  color: var(--color-game-details-accent) !important;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__completed-overlay {
+  background: oklch(from var(--color-base-0) l c h / 0.55);
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__completed-label,
+[data-app][data-brand='megabonanza'] .quest-card__complete-label {
+  color: var(--color-questline-step-completed);
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__locked-overlay {
+  gap: 0.5rem;
+  color: oklch(from var(--color-base-100) l c h / 0.8);
+  background: oklch(from var(--color-base-0) l c h / 0.85);
+  backdrop-filter: blur(2px);
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__locked-icon {
+  opacity: 0.8;
+}
+
+[data-app][data-brand='megabonanza'] .quest-card__locked-text {
+  color: oklch(from var(--color-base-100) l c h / 0.8);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='megabonanza'] .bonus-rewards__claim {
+  color: var(--color-base-100);
+  background: linear-gradient(180deg, var(--color-pink-400) 0%, var(--color-pink-bright) 100%);
+  border: 1px solid oklch(from var(--color-pink-bright) l c h / 0.7);
+  box-shadow: 0 0.25rem 0 var(--color-pink-600);
+}

@@ -1,0 +1,957 @@
+/**
+ * Jackpota Daily Login Reward view.
+ *
+ * Brand-owned prize board: oversized Jackpota sign typography, compact progress,
+ * integrated shield strip, and readable owned coin/chest/gift assets only.
+ */
+
+[data-app][data-brand='jackpota'] .jpdl__backdrop {
+  background:
+    radial-gradient(
+      82% 48% at 50% 0%,
+      color-mix(in oklch, var(--color-accent-primary) 22%, transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(180deg, var(--color-base-5) 0%, var(--color-base-0) 100%);
+}
+
+[data-app][data-brand='jackpota'] .jpdl__close {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.48rem;
+  z-index: 3;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 62%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-base-0) 72%, transparent);
+  color: var(--color-base-100);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--color-base-100) 10%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-accent-primary) 24%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl {
+  --jpdl-ribbon-gold: color-mix(in oklch, var(--color-accent-primary) 74%, var(--color-yellow-pale));
+  --jpdl-ribbon-bronze: color-mix(in oklch, var(--color-accent-secondary) 72%, var(--color-accent-primary-40));
+  --jpdl-board-bg: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--jpdl-ribbon-gold) 7%, var(--color-base-15)) 0%,
+    color-mix(in oklch, var(--color-base-0) 92%, var(--jpdl-ribbon-bronze)) 100%
+  );
+  --jpdl-board-border: color-mix(in oklch, var(--jpdl-ribbon-gold) 72%, var(--jpdl-ribbon-bronze));
+  --jpdl-board-shadow:
+    0 14px 28px color-mix(in oklch, var(--color-base-0) 76%, transparent),
+    0 0 18px color-mix(in oklch, var(--jpdl-ribbon-gold) 24%, transparent);
+  --jpdl-inset-hi: inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 16%, transparent);
+
+  container-type: inline-size;
+  inline-size: 100%;
+  max-inline-size: 27rem;
+  min-block-size: min(calc(var(--app-viewport-height, 100dvh) - 2rem), 50.6rem);
+  margin-inline: auto;
+  padding-block: clamp(0.78rem, 2.55cqi, 1.06rem) 0.96rem;
+  padding-inline: clamp(0.78rem, 3cqi, 1rem);
+  color: var(--color-base-95);
+  font-family: var(--font-body, inherit);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.42rem, 1.38cqi, 0.62rem);
+  text-align: center;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  padding-block-start: 0.18rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.04rem;
+  align-items: center;
+  max-inline-size: 22rem;
+  font-family: var(--font-display, inherit);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__title-main {
+  color: var(--color-base-100);
+  font-size: clamp(0.88rem, 3.9cqi, 1.04rem);
+  line-height: 1.04;
+  text-shadow: 0 3px 8px color-mix(in oklch, var(--color-base-0) 86%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl__title-accent {
+  background: linear-gradient(
+    180deg,
+    var(--color-base-100) 0%,
+    var(--color-yellow-bright) 26%,
+    var(--color-accent-primary) 58%,
+    var(--color-accent-secondary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--color-yellow-bright);
+  font-size: clamp(2rem, 9.86cqi, 2.55rem);
+  -webkit-text-stroke: 1px color-mix(in oklch, var(--color-base-100) 36%, transparent);
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 2px 0 var(--color-accent-secondary),
+    0 4px 0 var(--color-pink-600),
+    0 7px 10px color-mix(in oklch, var(--color-base-0) 78%, transparent),
+    0 0 10px color-mix(in oklch, var(--color-accent-primary) 24%, transparent);
+}
+
+/* Progress strip */
+
+[data-app][data-brand='jackpota'] .jpdl-stepper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  gap: 0.12rem;
+  padding-block: 0.38rem;
+  padding-inline: 0.5rem;
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 34%, transparent);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      70% 90% at 50% 50%,
+      color-mix(in oklch, var(--color-accent-primary) 14%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--color-accent-secondary) 30%, var(--color-base-20)) 0%,
+      color-mix(in oklch, var(--color-base-0) 82%, var(--color-accent-secondary)) 100%
+    ),
+    var(--color-base-0);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 18%, transparent),
+    inset 0 -2px 0 color-mix(in oklch, var(--color-base-0) 52%, transparent),
+    0 5px 12px color-mix(in oklch, var(--color-base-0) 36%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__connector {
+  display: block;
+  flex: 1 1 0.78rem;
+  min-inline-size: 0.42rem;
+  max-inline-size: 0.9rem;
+  block-size: 0.22rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-accent-primary) 34%, var(--color-base-0));
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 14%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__connector.is-filled {
+  background: linear-gradient(90deg, var(--color-primary-green), var(--color-accent-primary));
+  box-shadow: 0 0 8px color-mix(in oklch, var(--color-primary-green) 32%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__node {
+  position: relative;
+  flex: 0 0 clamp(1.88rem, 8.12cqi, 2.32rem);
+  min-inline-size: 0;
+  max-inline-size: 2.32rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklch, var(--color-accent-primary) 42%, transparent);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      85% 85% at 50% 24%,
+      color-mix(in oklch, var(--color-base-100) 12%, transparent) 0%,
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--color-accent-secondary) 24%, var(--color-base-15)) 0%,
+      var(--color-base-0) 100%
+    );
+  color: var(--color-base-80);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  box-shadow: var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__node.is-claimed {
+  border-color: color-mix(in oklch, var(--color-primary-green) 62%, transparent);
+  background: linear-gradient(180deg, var(--color-green-500) 0%, var(--color-green-600) 100%);
+  color: var(--color-base-0);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--color-base-100) 48%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-primary-green) 26%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__node.is-current {
+  border-color: var(--color-accent-primary);
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(
+      54% 52% at 50% 42%,
+      color-mix(in oklch, var(--color-primary-green) 42%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(circle at 50% 50%, var(--color-base-20) 0%, var(--color-base-0) 60%),
+    linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary));
+  color: var(--color-base-100);
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--color-accent-primary) 18%, transparent),
+    0 0 12px color-mix(in oklch, var(--color-accent-primary) 36%, transparent),
+    var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__node.is-mystery {
+  border-color: color-mix(in oklch, var(--color-base-100) 22%, var(--color-accent-primary));
+  background: linear-gradient(180deg, var(--color-accent-primary) 0%, var(--color-accent-secondary) 100%);
+  color: var(--color-base-0);
+  box-shadow:
+    0 0 12px color-mix(in oklch, var(--color-accent-primary) 34%, transparent),
+    var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__num {
+  font-size: 0.84rem;
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__ring {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--color-accent-primary);
+  border-radius: calc(var(--radius-md) + 4px);
+  pointer-events: none;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__lock {
+  position: absolute;
+  inset-block-start: -0.22rem;
+  inset-inline-end: -0.18rem;
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-base-20);
+  color: var(--color-accent-primary);
+  opacity: 0.78;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__star {
+  position: absolute;
+  inset-block-start: -0.28rem;
+  inset-inline-end: -0.22rem;
+  color: var(--color-primary-green);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-stepper__label {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-progress {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(4.72rem, 19.5cqi, 5.6rem) minmax(0, 1fr);
+  min-block-size: 5.18rem;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid color-mix(in oklch, var(--jpdl-ribbon-gold) 24%, transparent);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-base-25) 82%, var(--color-accent-primary)) 0%,
+    color-mix(in oklch, var(--color-base-10) 97%, var(--jpdl-ribbon-bronze)) 100%
+  );
+  box-shadow:
+    var(--jpdl-inset-hi),
+    0 5px 12px color-mix(in oklch, var(--color-base-0) 34%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__icon-cell {
+  display: grid;
+  place-items: center;
+  min-block-size: 100%;
+  border-inline-end: 1px solid color-mix(in oklch, var(--color-base-0) 40%, transparent);
+  background:
+    radial-gradient(
+      74% 58% at 50% 46%,
+      color-mix(in oklch, var(--color-primary-green) 10%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--color-base-20) 88%, var(--color-primary-green)) 0%,
+      color-mix(in oklch, var(--color-base-15) 96%, var(--color-base-0)) 100%
+    );
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__icon {
+  inline-size: clamp(3.76rem, 16.2cqi, 4.76rem);
+  block-size: clamp(3.76rem, 16.2cqi, 4.76rem);
+  object-fit: contain;
+  filter: saturate(1.04) drop-shadow(0 6px 9px color-mix(in oklch, var(--color-base-0) 68%, transparent))
+    drop-shadow(0 0 5px color-mix(in oklch, var(--color-primary-green) 10%, transparent));
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__content {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding-block: 0.52rem 0.5rem;
+  padding-inline: 0.68rem 0.66rem;
+  text-align: start;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.38rem;
+  min-inline-size: 0;
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  color: color-mix(in oklch, var(--color-accent-primary) 86%, var(--color-base-100));
+  font-size: clamp(0.68rem, 2.86cqi, 0.78rem);
+  font-weight: 900;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__dots {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__dots span {
+  inline-size: 0.44rem;
+  block-size: 0.22rem;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 30%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-base-0) 44%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-inline-size: 0;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__small-icon {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: 1.32rem;
+  block-size: 1.32rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-primary-green) 7%, var(--color-base-0));
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__small-icon img,
+[data-app][data-brand='jackpota'] .jpdl-shield__marker img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__pill {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.26rem;
+  padding-block: 0.14rem;
+  padding-inline: 0.52rem;
+  border: 1px solid color-mix(in oklch, var(--color-primary-green) 38%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-primary-green) 12%, var(--color-base-0));
+  color: var(--color-primary-green);
+  font-size: clamp(0.6rem, 2.56cqi, 0.68rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__pill--claimed {
+  box-shadow: 0 0 6px color-mix(in oklch, var(--color-primary-green) 12%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__marker {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: 1.42rem;
+  block-size: 1.42rem;
+  opacity: 0.42;
+  filter: grayscale(1) drop-shadow(0 3px 5px color-mix(in oklch, var(--color-base-0) 58%, transparent));
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__status {
+  color: var(--color-base-100);
+  font-size: clamp(0.72rem, 3cqi, 0.82rem);
+  font-weight: 900;
+  line-height: 1.08;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__caption {
+  color: var(--color-base-80);
+  font-size: clamp(0.62rem, 2.62cqi, 0.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__nudge {
+  margin: 0.04rem 0 0;
+  color: var(--color-accent-primary);
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 1.18;
+  text-align: center;
+}
+
+/* Prize panel */
+
+[data-app][data-brand='jackpota'] .jpdl-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 0.62rem 0.68rem;
+  padding-inline: 0.86rem;
+  border: 2px solid var(--jpdl-board-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      70% 52% at 50% 36%,
+      color-mix(in oklch, var(--jpdl-ribbon-gold) 20%, transparent) 0%,
+      transparent 72%
+    ),
+    var(--jpdl-board-bg);
+  box-shadow: var(--jpdl-board-shadow), var(--jpdl-inset-hi);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0.34rem;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 24% 42%,
+      color-mix(in oklch, var(--jpdl-ribbon-gold) 72%, transparent) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 72% 34%,
+      color-mix(in oklch, var(--jpdl-ribbon-gold) 60%, transparent) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 58% 64%,
+      color-mix(in oklch, var(--color-primary-green) 42%, transparent) 0 1px,
+      transparent 2px
+    );
+  opacity: 0.56;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero--bonus {
+  border-color: color-mix(in oklch, var(--jpdl-ribbon-gold) 86%, var(--color-primary-green));
+  box-shadow:
+    var(--jpdl-board-shadow),
+    0 0 12px color-mix(in oklch, var(--color-primary-green) 18%, transparent),
+    var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 1.28rem;
+  padding-inline: clamp(3.15rem, 13cqi, 4rem);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__label {
+  color: var(--color-base-100);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__ribbon {
+  position: absolute;
+  inset-block-start: calc(-0.22rem - 2px);
+  inset-inline-end: clamp(0.74rem, 3.2cqi, 1rem);
+  z-index: 3;
+  inline-size: clamp(3.45rem, 14.2cqi, 4.24rem);
+  block-size: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 8px 10px color-mix(in oklch, var(--color-base-0) 58%, transparent));
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__boost {
+  padding-block: 0.14rem;
+  padding-inline: 0.42rem;
+  border: 1px solid color-mix(in oklch, var(--color-primary-green) 54%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-primary-green) 18%, var(--color-base-0));
+  color: var(--color-primary-green);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__art {
+  position: relative;
+  inline-size: min(94%, 19rem);
+  aspect-ratio: 2.28;
+  display: grid;
+  place-items: center;
+  margin-block: -0.06rem -0.14rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__stage {
+  display: none;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__img {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: saturate(1.06) drop-shadow(0 8px 12px color-mix(in oklch, var(--color-base-0) 70%, transparent));
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 51%, var(--color-base-0) 0 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 51%, var(--color-base-0) 0 70%, transparent 100%);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__burst {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__burst-coin {
+  position: absolute;
+  inline-size: 0.72rem;
+  block-size: 0.72rem;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle at 35% 30%, var(--color-yellow-bright), var(--color-accent-secondary));
+  box-shadow: 0 0 6px color-mix(in oklch, var(--color-accent-primary) 58%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__amount {
+  position: relative;
+  z-index: 1;
+  margin: 0.04rem 0 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.14rem;
+  max-inline-size: 100%;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.54rem, 6.42cqi, 1.88rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.02;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__gc,
+[data-app][data-brand='jackpota'] .jpdl-hero__fs,
+[data-app][data-brand='jackpota'] .jpdl-hero__mystery {
+  color: var(--color-base-100);
+  text-shadow:
+    0 2px 0 var(--color-base-20),
+    0 4px 8px color-mix(in oklch, var(--color-base-0) 82%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__plus {
+  color: var(--color-base-80);
+  font-weight: 900;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__sc {
+  color: var(--color-primary-green);
+  text-shadow:
+    0 2px 0 color-mix(in oklch, var(--color-base-0) 88%, transparent),
+    0 0 8px color-mix(in oklch, var(--color-primary-green) 34%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__free {
+  align-self: center;
+  padding-block: 0.12rem;
+  padding-inline: 0.34rem;
+  border: 1px solid color-mix(in oklch, var(--color-primary-green) 50%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-primary-green) 18%, var(--color-base-0));
+  color: var(--color-primary-green);
+  font-family: var(--font-body, inherit);
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-hero__note {
+  position: relative;
+  z-index: 1;
+  margin: 0.02rem 0 0;
+  color: var(--color-base-90);
+  font-size: 0.76rem;
+  line-height: 1.18;
+}
+
+/* Upcoming cards */
+
+[data-app][data-brand='jackpota'] .jpdl-up {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__label {
+  color: var(--color-base-75);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.58rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__row::before {
+  content: '';
+  position: absolute;
+  inset-inline: -0.72rem;
+  inset-block-start: 48%;
+  block-size: clamp(2.8rem, 12.6cqi, 3.9rem);
+  border-radius: var(--radius-pill);
+  background: url('/assets/images/jackpota/daily-reward-electricity.png') center / 100% 100% no-repeat;
+  filter: saturate(1.26) drop-shadow(0 0 10px color-mix(in oklch, var(--jpdl-ribbon-gold) 48%, transparent));
+  mix-blend-mode: screen;
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__card {
+  position: relative;
+  min-block-size: 6.78rem;
+  padding-block: 0.4rem 0.44rem;
+  padding-inline: 0.36rem;
+  border: 1px solid color-mix(in oklch, var(--color-base-100) 48%, var(--jpdl-ribbon-gold));
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      70% 54% at 50% 26%,
+      color-mix(in oklch, var(--color-base-100) 24%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, color-mix(in oklch, var(--color-base-80) 20%, var(--color-base-20)), var(--color-base-5));
+  box-shadow:
+    0 0 17px color-mix(in oklch, var(--color-base-100) 18%, transparent),
+    0 7px 15px color-mix(in oklch, var(--color-base-0) 46%, transparent),
+    var(--jpdl-inset-hi);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.14rem;
+  isolation: isolate;
+  z-index: 1;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__card::after {
+  content: '';
+  position: absolute;
+  inset: 0.18rem;
+  z-index: -1;
+  border-radius: calc(var(--radius-md) - 2px);
+  background:
+    radial-gradient(
+      68% 46% at 50% 26%,
+      color-mix(in oklch, var(--color-base-100) 20%, transparent) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      74% 38% at 50% 100%,
+      color-mix(in oklch, var(--jpdl-ribbon-gold) 18%, transparent) 0%,
+      transparent 72%
+    );
+  opacity: 0.7;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__card--next {
+  border-color: color-mix(in oklch, var(--color-base-100) 64%, var(--jpdl-ribbon-gold));
+  box-shadow:
+    0 0 18px color-mix(in oklch, var(--color-base-100) 30%, transparent),
+    0 8px 16px color-mix(in oklch, var(--color-base-0) 50%, transparent),
+    var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__card:nth-child(2) {
+  border-color: color-mix(in oklch, var(--jpdl-ribbon-gold) 76%, var(--color-base-100));
+  background:
+    radial-gradient(
+      70% 54% at 50% 26%,
+      color-mix(in oklch, var(--jpdl-ribbon-gold) 30%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--jpdl-ribbon-bronze) 44%, var(--color-base-20)),
+      var(--color-base-5)
+    );
+  box-shadow:
+    0 0 20px color-mix(in oklch, var(--jpdl-ribbon-gold) 38%, transparent),
+    0 8px 16px color-mix(in oklch, var(--color-base-0) 52%, transparent),
+    var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__card:nth-child(3) {
+  border-color: color-mix(in oklch, var(--color-primary-green) 30%, var(--color-pink-bright));
+  background:
+    radial-gradient(
+      76% 60% at 50% 28%,
+      color-mix(in oklch, var(--color-pink-bright) 24%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, color-mix(in oklch, var(--color-pink-600) 38%, var(--color-base-15)), var(--color-base-5));
+  box-shadow:
+    0 0 22px color-mix(in oklch, var(--color-pink-bright) 42%, transparent),
+    0 8px 16px color-mix(in oklch, var(--color-base-0) 50%, transparent),
+    var(--jpdl-inset-hi);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__tag {
+  position: relative;
+  z-index: 1;
+  max-inline-size: 100%;
+  padding-block: 0.08rem;
+  padding-inline: 0.34rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-base-0) 72%, var(--color-accent-primary));
+  color: var(--color-accent-primary);
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__icon {
+  inline-size: clamp(2.94rem, 12.8cqi, 3.64rem);
+  block-size: clamp(2.94rem, 12.8cqi, 3.64rem);
+  margin-block-start: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px color-mix(in oklch, var(--color-base-0) 60%, transparent));
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__day {
+  color: var(--color-base-100);
+  font-size: 0.84rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__value {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.08rem;
+  min-inline-size: 0;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__reward {
+  max-inline-size: 100%;
+  color: var(--color-base-80);
+  font-size: clamp(0.68rem, 2.86cqi, 0.8rem);
+  font-weight: 900;
+  line-height: 1.02;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__reward--primary {
+  color: var(--color-base-100);
+  text-shadow: 0 2px 5px color-mix(in oklch, var(--color-base-0) 72%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__reward--sc {
+  color: var(--color-primary-green);
+  font-size: clamp(0.68rem, 2.86cqi, 0.78rem);
+  text-shadow: 0 0 7px color-mix(in oklch, var(--color-primary-green) 28%, transparent);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-up__reward--spins {
+  color: var(--color-accent-primary);
+}
+
+/* Claim / skip / legal */
+
+[data-app][data-brand='jackpota'] .jpdl__claim {
+  position: relative;
+  overflow: hidden;
+  inline-size: min(100%, 20.6rem);
+  margin-block-start: 0;
+  margin-inline: auto;
+  min-block-size: 3rem;
+  padding-block: 0.86rem;
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--shop-new-buy-bg, var(--color-accent-primary));
+  box-shadow: none;
+  color: var(--shop-new-buy-color, var(--color-base-0));
+  cursor: pointer;
+  font-family: var(--font-display, inherit);
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__claim-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__claimed-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-block-start: 0.06rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__claimed {
+  inline-size: min(100%, 20.6rem);
+  margin-inline: auto;
+  padding-block: 0.74rem;
+  border: 1px solid color-mix(in oklch, var(--color-primary-green) 40%, transparent);
+  border-radius: var(--radius-button);
+  background: color-mix(in oklch, var(--color-primary-green) 14%, var(--color-base-0));
+  color: var(--color-primary-green);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__play-now {
+  margin-block-start: 0;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__skip {
+  min-block-size: 2.28rem;
+  padding-block: 0.28rem;
+  padding-inline: 0.36rem;
+  border: none;
+  background: none;
+  color: var(--color-base-90);
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__legal {
+  margin: 0;
+  color: var(--color-base-80);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__legal a {
+  color: var(--color-accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.12rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__legal-links {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  max-inline-size: 100%;
+}
+
+[data-app][data-brand='jackpota'] .jpdl__legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.6rem;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__dots span.jpdl-shield__dot--filled {
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__reset {
+  color: var(--color-accent-secondary);
+  font-weight: 800;
+}
+
+[data-app][data-brand='jackpota'] .jpdl-shield__fs-cta {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-primary);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}

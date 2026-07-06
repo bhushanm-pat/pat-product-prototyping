@@ -1,0 +1,210 @@
+/**
+ * SoundManager - Premium Audio Feedback System
+ *
+ * Uses Web Audio API to generate synthesized UI sounds (no external assets needed).
+ * Features:
+ * - Spatial clicks
+ * - Sci-fi bleeps for interactions
+ * - Ambient hum (optional)
+ * - Throttling to prevent spam
+ */
+
+import { fillNoiseBuffer } from '@/demo-ui/lib/audio/soundBufferModel'
+
+class SoundManager {
+  private ctx: AudioContext | null = null
+  private enabled: boolean = true
+  private masterGain: GainNode | null = null
+  private initialized: boolean = false
+
+  constructor() {
+    // Lazy init on first interaction
+    if (typeof window !== 'undefined') {
+      window.addEventListener('click', this.init, { once: true })
+      window.addEventListener('keydown', this.init, { once: true })
+    }
+  }
+
+  private init = () => {
+    if (this.initialized) return
+    this.initialized = true
+
+    // Remove the other listener since we only need to init once
+    window.removeEventListener('click', this.init)
+    window.removeEventListener('keydown', this.init)
+
+    this.ctx = new AudioContext()
+    this.masterGain = this.ctx.createGain()
+    this.masterGain.gain.value = 0.15 // Low volume by default
+    this.masterGain.connect(this.ctx.destination)
+  }
+
+  public playClick() {
+    if (!this.ctx || !this.masterGain || !this.enabled) return
+
+    const now = this.ctx.currentTime
+    const duration = 0.02
+    const sampleRate = this.ctx.sampleRate
+    const bufferSize = Math.floor(sampleRate * duration)
+
+    // Create short noise burst
+    const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate)
+    const data = buffer.getChannelData(0)
+
+    // Sharp attack, fast decay - like a soft tap
+    fillNoiseBuffer(data, (progress) => Math.pow(1 - progress, 3))
+
+    const source = this.ctx.createBufferSource()
+    source.buffer = buffer
+
+    // Bandpass to give it body without being harsh
+    const filter = this.ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.value = 1000
+    filter.Q.value = 0.5
+
+    const gain = this.ctx.createGain()
+    gain.gain.value = 0.15
+
+    source.connect(filter)
+    filter.connect(gain)
+    gain.connect(this.masterGain)
+
+    source.start(now)
+    source.stop(now + duration)
+  }
+
+  public playHover() {
+    if (!this.ctx || !this.masterGain || !this.enabled) return
+
+    const osc = this.ctx.createOscillator()
+    const gain = this.ctx.createGain()
+
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(200, this.ctx.currentTime)
+
+    gain.gain.setValueAtTime(0, this.ctx.currentTime)
+    gain.gain.linearRampToValueAtTime(0.05, this.ctx.currentTime + 0.01)
+    gain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.05)
+
+    const filter = this.ctx.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = 400
+
+    osc.connect(filter)
+    filter.connect(gain)
+    gain.connect(this.masterGain)
+
+    osc.start()
+    osc.stop(this.ctx.currentTime + 0.05)
+  }
+
+  public playSnap() {
+    if (!this.ctx || !this.masterGain || !this.enabled) return
+
+    const now = this.ctx.currentTime
+    const duration = 0.025
+    const sampleRate = this.ctx.sampleRate
+    const bufferSize = Math.floor(sampleRate * duration)
+
+    // Short low-frequency thud
+    const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate)
+    const data = buffer.getChannelData(0)
+
+    fillNoiseBuffer(data, (progress) => Math.pow(1 - progress, 4))
+
+    const source = this.ctx.createBufferSource()
+    source.buffer = buffer
+
+    // Low bandpass for soft thud
+    const filter = this.ctx.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = 400
+
+    const gain = this.ctx.createGain()
+    gain.gain.value = 0.1
+
+    source.connect(filter)
+    filter.connect(gain)
+    gain.connect(this.masterGain)
+
+    source.start(now)
+    source.stop(now + duration)
+  }
+
+  public playSuccess() {
+    const ctx = this.ctx
+    const masterGain = this.masterGain
+    if (!ctx || !masterGain || !this.enabled) return
+
+    const now = ctx.currentTime
+
+    // Arpeggio
+    ;[440, 554, 659].forEach((freq, i) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+
+      osc.type = 'sine'
+      osc.frequency.value = freq
+
+      gain.gain.setValueAtTime(0, now + i * 0.05)
+      gain.gain.linearRampToValueAtTime(0.1, now + i * 0.05 + 0.05)
+      gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.05 + 0.4)
+
+      osc.connect(gain)
+      gain.connect(masterGain)
+
+      osc.start(now + i * 0.05)
+      osc.stop(now + i * 0.05 + 0.4)
+    })
+  }
+
+  /**
+   * Plays a soft "reverse hihat/cymbal tail" sound for opening UI elements.
+   * Very subtle - like a whisper of air.
+   */
+  public playSwish() {
+    if (!this.ctx || !this.masterGain || !this.enabled) return
+
+    const now = this.ctx.currentTime
+    const duration = 0.08
+    const sampleRate = this.ctx.sampleRate
+    const bufferSize = Math.floor(sampleRate * duration)
+
+    // Create noise buffer
+    const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate)
+    const data = buffer.getChannelData(0)
+
+    // Very gentle sine-shaped rise and fall
+    fillNoiseBuffer(data, (progress) => Math.sin(progress * Math.PI) * 0.5)
+
+    const source = this.ctx.createBufferSource()
+    source.buffer = buffer
+
+    // Soft bandpass - lower frequency, wider Q
+    const filter = this.ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.value = 1500
+    filter.Q.value = 0.3
+
+    const gain = this.ctx.createGain()
+    gain.gain.value = 0.06
+
+    source.connect(filter)
+    filter.connect(gain)
+    gain.connect(this.masterGain)
+
+    source.start(now)
+    source.stop(now + duration)
+  }
+
+  public toggle(enabled: boolean) {
+    this.enabled = enabled
+  }
+
+  public get isEnabled() {
+    return this.enabled
+  }
+}
+
+export const soundManager = new SoundManager()
